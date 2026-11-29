@@ -72,28 +72,28 @@ export function ChartPieDonutText({
   return (
     <Card className="flex flex-col py-0 h-full">
       <CardHeader className="flex flex-col items-stretch border-b p-0! sm:flex-row">
-        <div className="flex flex-1 flex-col justify-center gap-1 px-6 pt-4 pb-3 sm:py-0!">
+        <div className="flex flex-1 flex-col justify-center gap-1 px-4 pt-4 pb-3 sm:px-6 sm:py-0!">
           <CardTitle>Transaction Distribution</CardTitle>
           <CardDescription>
             Fraud Predicted vs Legitimate Predicted share
           </CardDescription>
         </div>
-        <div className="flex">
+        <div className="grid grid-cols-2 sm:flex">
           {(["fraud", "legitimate"] as const).map((key) => {
             const val = key === "fraud" ? fraudCount : legitimateCount
             return (
               <div
                 key={key}
-                className="relative z-30 flex flex-1 flex-col justify-center gap-1 border-t px-6 py-4 text-left even:border-l sm:border-t-0 sm:border-l sm:px-8 sm:py-6"
+                className="relative z-30 flex flex-1 flex-col justify-center gap-1 border-t px-4 py-3 text-left even:border-l sm:border-t-0 sm:border-l sm:px-6 sm:py-5"
               >
-                <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                <span className="flex items-center gap-1.5 text-[11px] sm:text-xs text-muted-foreground">
                   <span
-                    className="inline-block h-2 w-2 rounded-[2px]"
+                    className="inline-block h-2 w-2 shrink-0 rounded-[2px]"
                     style={{ backgroundColor: chartConfig[key].color }}
                   />
                   {chartConfig[key].label}
                 </span>
-                <span className="text-lg leading-none font-bold sm:text-3xl">
+                <span className="text-xl leading-none font-bold sm:text-3xl">
                   {val.toLocaleString()}
                 </span>
               </div>

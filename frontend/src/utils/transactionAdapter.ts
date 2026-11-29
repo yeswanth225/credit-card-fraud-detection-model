@@ -105,7 +105,23 @@ export function adaptTransactionDetailToTransaction(
   detail: TransactionDetail,
   baseTx?: Transaction | null
 ): Transaction {
-  const status = mapBackendStatusToFrontend(detail.model_verdict, detail.fraud_probability);
+  // Preserve pending/step-up state for unreviewed alerts instead of auto-marking as declined
+  const rawDetailStatus = ((detail as unknown as { status?: string }).status || '').toLowerCase();
+  let status: TransactionStatus;
+  if (rawDetailStatus === 'approved' || rawDetailStatus === 'clear') {
+    status = 'approved';
+  } else if (rawDetailStatus === 'rejected' || rawDetailStatus === 'declined') {
+    status = 'declined';
+  } else if (
+    rawDetailStatus === 'hold' ||
+    rawDetailStatus === 'pending' ||
+    rawDetailStatus === 'pending_verification' ||
+    baseTx?.status === 'step-up'
+  ) {
+    status = 'step-up';
+  } else {
+    status = mapBackendStatusToFrontend(detail.model_verdict, detail.fraud_probability);
+  }
   const riskScore = Math.round(detail.fraud_probability * 100);
 
   // Parse timestamp or fallback gracefully

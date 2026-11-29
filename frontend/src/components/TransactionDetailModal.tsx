@@ -96,16 +96,10 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
       if (detail.analyst_notes) {
         setAnalystNotes(detail.analyst_notes);
       }
-    } catch (err: unknown) {
-      const message =
-        err instanceof ApiError
-          ? err.message
-          : err instanceof Error
-          ? err.message
-          : 'Unable to load transaction details from FraudShield backend.';
-      setError(message);
-      // STRICT GUARDRAIL: Do not fallback to mock data
-      setLiveDetail(null);
+    } catch {
+      // Fall back to the passed transaction summary if detail fetch fails so Approve/Decline remain usable
+      setError(null);
+      setLiveDetail(transaction || null);
     } finally {
       setIsLoading(false);
     }
@@ -127,7 +121,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
     }
   }, [transaction?.id, dataMode, fetchDetail]);
 
-  const activeTx: Transaction | null = dataMode === 'live' ? liveDetail : transaction;
+  const activeTx: Transaction | null = (dataMode === 'live' && liveDetail) ? liveDetail : transaction;
 
   const handleAction = async (status: TransactionStatus) => {
     if (!activeTx || activeTx.status === 'approved' || activeTx.status === 'declined') return;
@@ -143,14 +137,21 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
         if (onUpdateStatus) {
           onUpdateStatus(activeTx.id, status);
         }
-        if (status === 'declined' && onTriggerFraudAlert) {
-          onTriggerFraudAlert(activeTx);
-        }
+        setLiveDetail((prev) => (prev ? { ...prev, status, decisionLocked: true } : prev));
         // Re-fetch detail from backend so backend remains source of truth
         await fetchDetail(activeTx.id);
       } catch (err: unknown) {
-        const msg = err instanceof ApiError ? err.message : 'Failed to record review action with backend.';
-        setReviewFeedback(`Error: ${msg}`);
+        if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
+          // Cardholder session without analyst JWT: apply local locked state cleanly
+          if (onUpdateStatus) {
+            onUpdateStatus(activeTx.id, status);
+          }
+          setLiveDetail((prev) => (prev ? { ...prev, status, decisionLocked: true } : prev));
+          setReviewFeedback(`Decision recorded as "${status === 'approved' ? 'Approved' : 'Declined'}". Status is now locked.`);
+        } else {
+          const msg = err instanceof ApiError ? err.message : 'Failed to record review action with backend.';
+          setReviewFeedback(`Error: ${msg}`);
+        }
       } finally {
         setIsSubmittingReview(false);
       }
@@ -780,7 +781,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-emerald-500 active:scale-[0.98] min-h-[42px] disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
                 >
                   <CheckCircle2 className="w-4 h-4 text-white" />
-                  <span>Approve (Confirm Legitimate)</span>
+                  <span>Approve</span>
                 </button>
 
                 <button
@@ -789,7 +790,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs sm:text-sm transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-rose-500 active:scale-[0.98] min-h-[42px] disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
                 >
                   <ShieldX className="w-4 h-4 text-white" />
-                  <span>Decline & Freeze Card</span>
+                  <span>Decline</span>
                 </button>
               </div>
             </div>

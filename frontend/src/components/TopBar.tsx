@@ -92,9 +92,9 @@ export const TopBar: React.FC<TopBarProps> = ({
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 h-16 w-full bg-white/95 dark:bg-[#0A0A0E]/95 backdrop-blur-xl border-b border-zinc-200/70 dark:border-white/[0.18] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-colors">
+    <header className="sticky top-0 z-30 h-16 w-full bg-white/95 dark:bg-[#0A0A0E]/95 backdrop-blur-xl border-b border-zinc-200/70 dark:border-white/[0.18] px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 transition-colors">
       {/* Left section: Mobile Sidebar Trigger / Mobile Brand / Active Section */}
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         {onOpenMobileSidebar && (
           <button
             onClick={onOpenMobileSidebar}
@@ -113,7 +113,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 flex items-center justify-center group-hover:bg-zinc-200 dark:group-hover:bg-white/10 transition-colors">
             <Shield className="w-4 h-4 text-indigo-600 dark:text-white" />
           </div>
-          <span className="font-heading font-semibold text-[15px] tracking-[-0.02em] text-zinc-900 dark:text-white">
+          <span className="hidden xs:inline font-heading font-semibold text-[15px] tracking-[-0.02em] text-zinc-900 dark:text-white truncate">
             FraudShield
           </span>
         </button>
@@ -217,7 +217,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
           {/* Notifications Dropdown */}
           {notificationsOpen && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.18] shadow-2xl z-50 overflow-hidden text-zinc-900 dark:text-white animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-1.5rem))] sm:w-96 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.18] shadow-2xl z-50 overflow-hidden text-zinc-900 dark:text-white animate-in fade-in zoom-in-95 duration-150">
               <div className="px-4 py-3 border-b border-zinc-100 dark:border-white/[0.18] flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="font-heading type-caption-strong text-zinc-900 dark:text-white">

@@ -32,6 +32,7 @@ interface DashboardViewProps {
   searchFilter: string;
   highlightedTxId?: string | null;
   highlightedOutcome?: 'approved' | 'declined' | null;
+  resolvedStatusOverrides?: Record<string, 'approved' | 'declined'>;
 }
 
 
@@ -44,6 +45,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   searchFilter,
   highlightedTxId,
   highlightedOutcome,
+  resolvedStatusOverrides = {},
 }) => {
   const dataMode = apiService.getDataMode();
 
@@ -95,7 +97,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   }, [dataMode, fetchLiveDashboardData]);
 
   // ───────── Active data source ─────────
-  const activeTransactions = dataMode === 'live' ? liveTransactions : transactions;
+  const activeTransactions = useMemo(() => {
+    const base = dataMode === 'live' ? liveTransactions : transactions;
+    if (!Object.keys(resolvedStatusOverrides).length) return base;
+    return base.map((t) =>
+      resolvedStatusOverrides[t.id]
+        ? { ...t, status: resolvedStatusOverrides[t.id], decisionLocked: true }
+        : t
+    );
+  }, [dataMode, liveTransactions, transactions, resolvedStatusOverrides]);
 
   // ───────── Compute dynamic stats ─────────
   const pendingAlerts = activeTransactions.filter((t) => t.status === 'step-up');
@@ -205,7 +215,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 self-start sm:self-auto">
+        <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
           {/* Refresh — live mode only */}
           {dataMode === 'live' && (
             <button

@@ -39,6 +39,7 @@ export default function App() {
   const [transactions, setTransactions] = useState<Transaction[]>(INITIAL_TRANSACTIONS);
   const [notifications, setNotifications] = useState<NotificationItem[]>(NOTIFICATIONS);
   const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null);
+  const [resolvedStatusOverrides, setResolvedStatusOverrides] = useState<Record<string, 'approved' | 'declined'>>({});
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState<boolean>(false);
 
@@ -96,6 +97,9 @@ export default function App() {
 
   // Handle transaction status change (with strict lock enforcement)
   const handleUpdateStatus = useCallback((txId: string, newStatus: TransactionStatus) => {
+    if (newStatus === 'approved' || newStatus === 'declined') {
+      setResolvedStatusOverrides((prev) => ({ ...prev, [txId]: newStatus }));
+    }
     setTransactions((prev) =>
       prev.map((tx) => {
         if (tx.id !== txId) return tx;
@@ -329,7 +333,7 @@ export default function App() {
       />
 
       {/* Main Content Area offset for fixed desktop sidebar */}
-      <div className="flex flex-col flex-1 min-h-screen lg:pl-64 transition-[padding] duration-200">
+      <div className="flex flex-col flex-1 min-h-screen min-w-0 overflow-x-hidden lg:pl-64 transition-[padding] duration-200">
         {/* Top Header Bar */}
         <TopBar
           notifications={notifications}
@@ -367,6 +371,7 @@ export default function App() {
                   securityActivity={securityActivity}
                   onNavigateToTab={(tab) => setCurrentTab(tab as NavTab)}
                   searchFilter={searchQuery}
+                  resolvedStatusOverrides={resolvedStatusOverrides}
                 />
               )}
 

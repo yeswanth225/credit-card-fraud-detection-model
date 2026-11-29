@@ -41,7 +41,18 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
   onLogSecurityEvent,
 }) => {
   const dataMode = apiService.getDataMode();
-  const [filterMode, setFilterMode] = useState<'pending' | 'all'>('pending');
+  const [filterMode, setFilterMode] = useState<'pending' | 'history' | 'all'>('pending');
+  const [stepUpTx, setStepUpTx] = useState<Transaction | null>(null);
+  const [stepUpConfirmed, setStepUpConfirmed] = useState<boolean>(false);
+  const [stepUpNote, setStepUpNote] = useState<string>('');
+  const [resolvedAuditLog, setResolvedAuditLog] = useState<
+    Array<{
+      tx: Transaction;
+      action: 'approved' | 'declined';
+      resolvedAt: string;
+      note: string;
+    }>
+  >([]);
 
   // Live mode state
   const [liveTransactions, setLiveTransactions] = useState<Transaction[]>([]);
@@ -90,15 +101,34 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
   const activeTransactions = dataMode === 'live' ? liveTransactions : transactions;
 
   // Filter for pending step-up / actionable alerts (exclude already finalized/locked items)
+  const resolvedIds = new Set(resolvedAuditLog.map((r) => r.tx.id));
   const pendingAlerts = activeTransactions.filter(
     (t) =>
       !t.decisionLocked &&
+      !resolvedIds.has(t.id) &&
       t.status !== 'approved' &&
       t.status !== 'declined' &&
       (t.status === 'step-up' || t.riskScore >= 60)
   );
 
-  const displayedList = filterMode === 'pending' ? pendingAlerts : activeTransactions.filter((t) => t.riskScore >= 50);
+  const historyAlerts = activeTransactions.filter(
+    (t) => t.decisionLocked || resolvedIds.has(t.id) || t.status === 'approved' || t.status === 'declined'
+  );
+
+  const displayedList =
+    filterMode === 'pending'
+      ? pendingAlerts
+      : filterMode === 'history'
+      ? historyAlerts
+      : activeTransactions.filter((t) => t.riskScore >= 50);
+
+  const openStepUpReview = (tx: Transaction, e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (tx.decisionLocked || tx.status === 'approved' || tx.status === 'declined') return;
+    setStepUpTx(tx);
+    setStepUpConfirmed(false);
+    setStepUpNote('');
+  };
 
   // Handle "This was me" — confirm legitimate
   const handleConfirmLegitimate = async (tx: Transaction, e: React.MouseEvent) => {
@@ -108,17 +138,24 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
       setReviewingId(tx.id);
       setActionFeedback(null);
       try {
-        await apiService.reviewTransaction(tx.id, 'approve', 'Cardholder confirmed as legitimate via Fraud Alerts');
+        const noteText = stepUpNote.trim() || 'Step-up review confirmed: Approved by user';
+        await apiService.reviewTransaction(tx.id, 'approve', noteText);
         setActionFeedback({
           type: 'success',
-          message: `Transaction ${tx.id} confirmed and finalized as Approved.`,
+          message: `Transaction ${tx.id} approved, permanently locked, and moved to Resolved History.`,
         });
+        const lockedTx: Transaction = { ...tx, status: 'approved', decisionLocked: true };
         setLiveTransactions((prev) =>
-          prev.map((t) => (t.id === tx.id ? { ...t, status: 'approved', decisionLocked: true } : t))
+          prev.map((t) => (t.id === tx.id ? lockedTx : t))
         );
+        setResolvedAuditLog((prev) => [
+          { tx: lockedTx, action: 'approved', resolvedAt: new Date().toLocaleString(), note: noteText },
+          ...prev.filter((item) => item.tx.id !== tx.id),
+        ]);
         if (onUpdateStatus) {
           onUpdateStatus(tx.id, 'approved');
         }
+        setStepUpTx(null);
         await fetchLiveAlerts();
       } catch (err: unknown) {
         if (err instanceof ApiError && (err.status === 409 || err.detail?.toLowerCase().includes('already finalized'))) {
@@ -132,6 +169,7 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
           if (onUpdateStatus) {
             onUpdateStatus(tx.id, 'approved');
           }
+          setStepUpTx(null);
           await fetchLiveAlerts();
         } else {
           const message = err instanceof ApiError ? err.detail : 'Failed to submit review';
@@ -144,10 +182,21 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
         setReviewingId(null);
       }
     } else {
-      // Demo mode: update local state via parent callback
+      // Demo mode: update local state via parent callback and lock permanently
+      const noteText = stepUpNote.trim() || 'Step-up review confirmed: Approved by user';
+      const lockedTx: Transaction = { ...tx, status: 'approved', decisionLocked: true };
+      setResolvedAuditLog((prev) => [
+        { tx: lockedTx, action: 'approved', resolvedAt: new Date().toLocaleString(), note: noteText },
+        ...prev.filter((item) => item.tx.id !== tx.id),
+      ]);
+      setActionFeedback({
+        type: 'success',
+        message: `Transaction ${tx.id} approved, permanently locked, and moved to Resolved History.`,
+      });
       if (onUpdateStatus) {
         onUpdateStatus(tx.id, 'approved');
       }
+      setStepUpTx(null);
     }
 
     if (onLogSecurityEvent) {
@@ -168,17 +217,24 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
       setReviewingId(tx.id);
       setActionFeedback(null);
       try {
-        await apiService.reviewTransaction(tx.id, 'reject', `Disputed unrecognized transaction at ${tx.merchant.name}`);
+        const noteText = stepUpNote.trim() || `Step-up review confirmed: Declined unrecognized charge at ${tx.merchant.name}`;
+        await apiService.reviewTransaction(tx.id, 'reject', noteText);
         setActionFeedback({
           type: 'success',
-          message: `Transaction ${tx.id} confirmed as fraud and locked. Card freeze initiated.`,
+          message: `Transaction ${tx.id} declined, permanently locked, and moved to Resolved History.`,
         });
+        const lockedTx: Transaction = { ...tx, status: 'declined', decisionLocked: true };
         setLiveTransactions((prev) =>
-          prev.map((t) => (t.id === tx.id ? { ...t, status: 'declined', decisionLocked: true } : t))
+          prev.map((t) => (t.id === tx.id ? lockedTx : t))
         );
+        setResolvedAuditLog((prev) => [
+          { tx: lockedTx, action: 'declined', resolvedAt: new Date().toLocaleString(), note: noteText },
+          ...prev.filter((item) => item.tx.id !== tx.id),
+        ]);
         if (onUpdateStatus) {
           onUpdateStatus(tx.id, 'declined');
         }
+        setStepUpTx(null);
         await fetchLiveAlerts();
       } catch (err: unknown) {
         if (err instanceof ApiError && (err.status === 409 || err.detail?.toLowerCase().includes('already finalized'))) {
@@ -192,6 +248,7 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
           if (onUpdateStatus) {
             onUpdateStatus(tx.id, 'declined');
           }
+          setStepUpTx(null);
           await fetchLiveAlerts();
         } else {
           const message = err instanceof ApiError ? err.detail : 'Failed to submit review';
@@ -204,10 +261,21 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
         setReviewingId(null);
       }
     } else {
-      // Demo mode: update local state via parent callback
+      // Demo mode: update local state via parent callback and lock permanently
+      const noteText = stepUpNote.trim() || `Step-up review confirmed: Declined unrecognized charge at ${tx.merchant.name}`;
+      const lockedTx: Transaction = { ...tx, status: 'declined', decisionLocked: true };
+      setResolvedAuditLog((prev) => [
+        { tx: lockedTx, action: 'declined', resolvedAt: new Date().toLocaleString(), note: noteText },
+        ...prev.filter((item) => item.tx.id !== tx.id),
+      ]);
+      setActionFeedback({
+        type: 'success',
+        message: `Transaction ${tx.id} declined, permanently locked, and moved to Resolved History.`,
+      });
       if (onUpdateStatus) {
         onUpdateStatus(tx.id, 'declined');
       }
+      setStepUpTx(null);
     }
 
     if (onFreezeCard) {
@@ -284,6 +352,17 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
               }`}
             >
               Needs Review ({isLoading ? '…' : pendingAlerts.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilterMode('history')}
+              className={`px-3 py-1.5 rounded-lg type-fine-print transition-colors cursor-pointer ${
+                filterMode === 'history'
+                  ? 'bg-white text-zinc-900 border border-zinc-200/80 dark:bg-white/10 dark:text-white dark:border-white/10 font-semibold shadow-xs'
+                  : 'text-zinc-600 dark:text-[#909099] hover:text-zinc-900 dark:hover:text-white'
+              }`}
+            >
+              Resolved History ({isLoading ? '…' : historyAlerts.length})
             </button>
             <button
               type="button"
@@ -458,14 +537,19 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
                     </div>
 
                     {/* Action Buttons / Locked State */}
-                    {tx.status === 'approved' || tx.status === 'declined' || tx.decisionLocked ? (
-                      <div className="flex items-center justify-between pt-2.5 border-t border-zinc-200 dark:border-white/[0.18] text-xs">
+                    {tx.status === 'approved' || tx.status === 'declined' || tx.decisionLocked || resolvedIds.has(tx.id) ? (
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2.5 border-t border-zinc-200 dark:border-white/[0.18] text-xs">
                         <span className="text-zinc-600 dark:text-[#909099] flex items-center gap-1.5">
                           <Lock className="w-3.5 h-3.5 text-zinc-500 dark:text-[#909099]" />
-                          <span>Decision Finalized & Locked</span>
+                          <span>
+                            Permanently Locked (No Undo)
+                            {resolvedAuditLog.find((r) => r.tx.id === tx.id)?.resolvedAt
+                              ? ` • ${resolvedAuditLog.find((r) => r.tx.id === tx.id)?.resolvedAt}`
+                              : ''}
+                          </span>
                         </span>
                         <span
-                          className={`px-2.5 py-0.5 rounded text-[10px] font-mono font-medium border ${
+                          className={`px-2.5 py-0.5 rounded text-[10px] font-mono font-medium border self-start sm:self-auto ${
                             tx.status === 'approved'
                               ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                               : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20'
@@ -476,39 +560,19 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
                       </div>
                     ) : (
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2.5 border-t border-zinc-200 dark:border-white/[0.18]">
-                        <span className="text-xs text-zinc-600 dark:text-[#5E5E68]">
-                          Did you authorize this transaction?
+                        <span className="text-xs text-zinc-600 dark:text-[#909099]">
+                          Manual step-up review required before resolution
                         </span>
 
-                        <div className="flex items-center gap-2.5">
-                          <button
-                            type="button"
-                            onClick={(e) => handleConfirmLegitimate(tx, e)}
-                            disabled={isReviewing}
-                            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer min-h-[38px] disabled:opacity-50"
-                          >
-                            {isReviewing ? (
-                              <Loader2 className="w-4 h-4 text-white animate-spin" />
-                            ) : (
-                              <CheckCircle2 className="w-4 h-4 text-white" />
-                            )}
-                            <span>Approve</span>
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={(e) => handleConfirmFraud(tx, e)}
-                            disabled={isReviewing}
-                            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer min-h-[38px] disabled:opacity-50"
-                          >
-                            {isReviewing ? (
-                              <Loader2 className="w-4 h-4 text-white animate-spin" />
-                            ) : (
-                              <ShieldX className="w-4 h-4 text-white" />
-                            )}
-                            <span>Decline & Freeze</span>
-                          </button>
-                        </div>
+                        <button
+                          type="button"
+                          onClick={(e) => openStepUpReview(tx, e)}
+                          disabled={isReviewing}
+                          className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer min-h-[38px] disabled:opacity-50"
+                        >
+                          <AlertTriangle className="w-3.5 h-3.5 text-white" />
+                          <span>Review</span>
+                        </button>
                       </div>
                     )}
                   </div>
@@ -517,6 +581,103 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
             </div>
           )}
         </>
+      )}
+
+      {/* Step-Up Authentication Manual Review Modal */}
+      {stepUpTx && (
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setStepUpTx(null)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.18] p-6 shadow-2xl space-y-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold">
+                  Step-Up Authentication Required
+                </span>
+                <h3 className="type-tagline text-zinc-900 dark:text-white">
+                  Manual Review: {stepUpTx.merchant.name}
+                </h3>
+                <p className="text-xs text-zinc-500 dark:text-[#909099] font-mono">
+                  {stepUpTx.id} • {formatINR(stepUpTx.amount)} • Risk {stepUpTx.riskScore}%
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setStepUpTx(null)}
+                className="text-xs text-zinc-500 hover:text-zinc-900 dark:text-[#909099] dark:hover:text-white px-2 py-1 rounded-lg cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-500/[0.06] border border-amber-200 dark:border-amber-500/20 text-xs text-zinc-700 dark:text-zinc-300 space-y-1.5">
+              <p className="font-semibold text-zinc-900 dark:text-white">One-Time Final Decision</p>
+              <p>
+                This transaction will not resolve automatically. Once you choose <strong>Approve</strong> or{' '}
+                <strong>Decline</strong>, the decision is permanently locked with no undo and logged to Resolved History.
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                Audit Note (optional)
+              </label>
+              <input
+                type="text"
+                value={stepUpNote}
+                onChange={(e) => setStepUpNote(e.target.value)}
+                placeholder="Reason for approval or decline..."
+                className="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.18] text-xs text-zinc-900 dark:text-white focus:outline-none"
+              />
+            </div>
+
+            <label className="flex items-start gap-2.5 text-xs text-zinc-700 dark:text-zinc-300 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={stepUpConfirmed}
+                onChange={(e) => setStepUpConfirmed(e.target.checked)}
+                className="mt-0.5"
+              />
+              <span>
+                I confirm step-up verification and understand this decision is permanent and cannot be undone.
+              </span>
+            </label>
+
+            <div className="grid grid-cols-2 gap-3 pt-1">
+              <button
+                type="button"
+                disabled={!stepUpConfirmed || reviewingId === stepUpTx.id}
+                onClick={(e) => handleConfirmLegitimate(stepUpTx, e)}
+                className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                {reviewingId === stepUpTx.id ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <CheckCircle2 className="w-4 h-4" />
+                )}
+                <span>Approve</span>
+              </button>
+
+              <button
+                type="button"
+                disabled={!stepUpConfirmed || reviewingId === stepUpTx.id}
+                onClick={(e) => handleConfirmFraud(stepUpTx, e)}
+                className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                {reviewingId === stepUpTx.id ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <ShieldX className="w-4 h-4" />
+                )}
+                <span>Decline</span>
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

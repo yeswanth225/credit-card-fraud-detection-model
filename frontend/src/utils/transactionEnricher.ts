@@ -423,17 +423,6 @@ export function getTransactionTimeline(tx: Transaction): TimelineEvent[] {
       detail: 'Customer has active 5-minute countdown window to authorize charge',
     });
   } else {
-    // Show step-up node as skipped for context
-    events.push({
-      id: 'tl_5',
-      step: 'Step-up sent',
-      subLabel: isApproved ? 'Not needed — low risk' : 'Not needed — high fraud block',
-      status: 'skipped',
-      timestamp: 'Skipped',
-      detail: isApproved
-        ? 'Corroboration signals strong; verification challenge skipped to prevent friction'
-        : 'Threat score critically high; transaction intercepted immediately without challenge',
-    });
     events.push({
       id: 'tl_6',
       step: 'Resolved',

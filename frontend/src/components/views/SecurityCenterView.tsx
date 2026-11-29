@@ -475,7 +475,7 @@ export const SecurityCenterView: React.FC<SecurityCenterViewProps> = ({
                         : 'bg-white hover:bg-zinc-100 text-zinc-700 hover:text-zinc-900 dark:bg-secondary dark:hover:bg-muted dark:text-foreground border border-border'
                     }`}
                   >
-                    {isBlocked ? 'Blocked' : 'Allow'}
+                    {isBlocked ? 'Blocked' : 'Block'}
                   </button>
                 </div>
               </div>
