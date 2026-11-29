@@ -65,28 +65,28 @@ export const QueueListItem: React.FC<QueueListItemProps> = ({
       tabIndex={0}
       role="option"
       aria-selected={isSelected}
-      className={`relative group list-none rounded-xl p-3.5 sm:p-4 cursor-pointer outline-none transition-all ${
+      className={`relative group list-none rounded-xl p-3.5 sm:p-4 cursor-pointer outline-none transition-all shadow-xs ${
         isSelected
-          ? 'bg-[#181822] border border-[#6366F1]/50 shadow-md shadow-black/40 ring-1 ring-[#6366F1]/30'
-          : 'bg-[#131317] border border-[#21212B] hover:bg-[#16161E] hover:border-[#2C2C3A]'
+          ? 'bg-zinc-100 dark:bg-[#181822] border border-zinc-900/40 dark:border-[#6366F1]/50 shadow-md ring-1 ring-zinc-900/20 dark:ring-[#6366F1]/30'
+          : 'bg-white dark:bg-[#131317] border border-zinc-200 dark:border-[#21212B] hover:bg-zinc-50 dark:hover:bg-[#16161E] hover:border-zinc-300 dark:hover:border-[#2C2C3A]'
       }`}
     >
       {/* Top Row: Merchant & Amount */}
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <span className="font-heading text-sm font-semibold text-white truncate">
+            <span className="font-heading text-sm font-semibold text-zinc-900 dark:text-white truncate">
               {transaction.merchant.name}
             </span>
-            <span className="text-[10px] font-mono text-[#78788C] shrink-0">
+            <span className="text-[10px] font-mono text-zinc-500 dark:text-[#78788C] shrink-0">
               {transaction.id.replace('tx_', '')}
             </span>
           </div>
-          <p className="text-[11px] text-[#808094] truncate">{transaction.merchant.category}</p>
+          <p className="text-[11px] text-zinc-500 dark:text-[#808094] truncate">{transaction.merchant.category}</p>
         </div>
 
         <div className="text-right shrink-0">
-          <div className="text-sm font-bold font-mono text-white">
+          <div className="text-sm font-bold font-mono text-zinc-900 dark:text-white">
             {formatINR(transaction.amount)}
           </div>
           <span
@@ -98,14 +98,14 @@ export const QueueListItem: React.FC<QueueListItemProps> = ({
       </div>
 
       {/* Middle Row: Risk Score & Corroboration Score Mini Bars */}
-      <div className="grid grid-cols-2 gap-3 mt-3 pt-2.5 border-t border-[#1C1C24] text-[11px]">
+      <div className="grid grid-cols-2 gap-3 mt-3 pt-2.5 border-t border-zinc-200 dark:border-[#1C1C24] text-[11px]">
         {/* Risk Score */}
         <div className="space-y-1">
-          <div className="flex items-center justify-between text-[#8E8EA2]">
+          <div className="flex items-center justify-between text-zinc-500 dark:text-[#8E8EA2]">
             <span>Risk Score</span>
-            <span className="font-mono font-semibold text-white">{transaction.riskScore}/100</span>
+            <span className="font-mono font-semibold text-zinc-900 dark:text-white">{transaction.riskScore}/100</span>
           </div>
-          <div className="w-full h-1.5 rounded-full bg-[#20202A] overflow-hidden">
+          <div className="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-[#20202A] overflow-hidden">
             <div
               className={`h-full ${
                 transaction.riskScore >= 60
@@ -121,11 +121,11 @@ export const QueueListItem: React.FC<QueueListItemProps> = ({
 
         {/* Corroboration Score */}
         <div className="space-y-1">
-          <div className="flex items-center justify-between text-[#8E8EA2]">
+          <div className="flex items-center justify-between text-zinc-500 dark:text-[#8E8EA2]">
             <span>Trust Corrob.</span>
-            <span className="font-mono font-semibold text-white">{corroborationScore}/100</span>
+            <span className="font-mono font-semibold text-zinc-900 dark:text-white">{corroborationScore}/100</span>
           </div>
-          <div className="w-full h-1.5 rounded-full bg-[#20202A] overflow-hidden">
+          <div className="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-[#20202A] overflow-hidden">
             <div
               className={`h-full ${
                 corroborationScore >= 70
@@ -141,15 +141,15 @@ export const QueueListItem: React.FC<QueueListItemProps> = ({
       </div>
 
       {/* Bottom Row: Cardholder snippet & Primary flag trigger */}
-      <div className="flex items-center justify-between mt-2.5 text-[11px] text-[#7A7A90]">
+      <div className="flex items-center justify-between mt-2.5 text-[11px] text-zinc-500 dark:text-[#7A7A90]">
         <span className="truncate">
           {transaction.cardholder.name} ({transaction.cardholder.maskedCard})
         </span>
-        <span className="flex items-center gap-1 font-mono text-[10px] text-[#9A9AB2]">
+        <span className="flex items-center gap-1 font-mono text-[10px] text-zinc-600 dark:text-[#9A9AB2]">
           {transaction.authMethod}
           <ChevronRight
             className={`w-3.5 h-3.5 transition-transform ${
-              isSelected ? 'text-[#6366F1] translate-x-0.5' : 'text-[#48485C]'
+              isSelected ? 'text-zinc-900 dark:text-[#6366F1] translate-x-0.5' : 'text-zinc-400 dark:text-[#48485C]'
             }`}
           />
         </span>

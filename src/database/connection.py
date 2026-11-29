@@ -34,9 +34,31 @@ def get_db():
 
 
 def init_db():
-    """Initialize database - create tables."""
+    """Initialize database - create tables and apply safe additive migrations."""
     from . import models  # noqa: F401
+    from sqlalchemy import inspect, text
+
     Base.metadata.create_all(bind=engine)
+
+    # Safe additive column migration for existing transactions table
+    inspector = inspect(engine)
+    if "transactions" in inspector.get_table_names():
+        existing_cols = {col["name"] for col in inspector.get_columns("transactions")}
+        additive_cols = {
+            "merchant": "VARCHAR(200)",
+            "category": "VARCHAR(120)",
+            "source": "VARCHAR(60) DEFAULT 'api'",
+            "idempotency_key": "VARCHAR(128)",
+            "reviewed_by": "VARCHAR(120)",
+            "decision_locked": "BOOLEAN DEFAULT 0 NOT NULL",
+            "risk_level": "VARCHAR(20)",
+            "prediction_timestamp": "DATETIME",
+            "ground_truth_label": "BOOLEAN",
+        }
+        with engine.begin() as conn:
+            for col_name, col_type in additive_cols.items():
+                if col_name not in existing_cols:
+                    conn.execute(text(f"ALTER TABLE transactions ADD COLUMN {col_name} {col_type}"))
 
 
 def drop_db():

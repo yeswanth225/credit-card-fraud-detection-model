@@ -87,7 +87,7 @@ export const DecisionBreakdownDonut: React.FC<DecisionBreakdownDonutProps> = ({
 
         {/* Center Donut Label */}
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center px-4">
-          <span className="text-[10px] uppercase tracking-wider font-mono text-[#8E8EA2]">
+          <span className="text-xs font-medium text-[#8E8EA2]">
             {activeItem.name}
           </span>
           <span

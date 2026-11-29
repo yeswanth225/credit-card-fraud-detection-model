@@ -60,14 +60,7 @@ export const StatusPill: React.FC<StatusPillProps> = ({
       transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
       className={`inline-flex items-center rounded-full border ${config.bgTint} ${config.borderColor} ${config.textColor} ${sizeClasses} whitespace-nowrap transition-colors duration-200`}
     >
-      <span className={`relative flex ${dotSize} shrink-0`}>
-        {shouldPulse && (
-          <span
-            className={`animate-ping absolute inline-flex h-full w-full rounded-full ${config.pingColor} opacity-75`}
-          />
-        )}
-        <span className={`relative inline-flex rounded-full ${dotSize} ${config.dotColor}`} />
-      </span>
+      <span className={`inline-flex ${dotSize} shrink-0 rounded-full ${config.dotColor}`} />
 
       <AnimatePresence mode="wait">
         <motion.span

@@ -8,13 +8,10 @@ import {
   CreditCard,
   Globe,
   Tag,
-  Sparkles,
   AlertOctagon,
   CheckCircle2,
 } from 'lucide-react';
 import { ACTIVE_DEMO_CARDHOLDER_NAME, ACTIVE_DEMO_CARDHOLDER_MASKED } from '../hooks/useCardControls';
-import { GlowEffect } from './core/glow-effect';
-import { BorderTrail } from './core/border-trail';
 
 interface CardSecurityHeroProps {
   isCardFrozen: boolean;
@@ -24,7 +21,6 @@ interface CardSecurityHeroProps {
   blockedCategoriesCount: number;
   onNavigateToSecurityCenter?: () => void;
   maskedCard?: string;
-  onInitiateReplacement?: () => void;
   className?: string;
 }
 
@@ -36,14 +32,13 @@ export const CardSecurityHero: React.FC<CardSecurityHeroProps> = ({
   blockedCategoriesCount,
   onNavigateToSecurityCenter,
   maskedCard = ACTIVE_DEMO_CARDHOLDER_MASKED,
-  onInitiateReplacement,
   className = '',
 }) => {
   const shouldReduceMotion = useReducedMotion();
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl bg-[#0A0A0C] border border-white/[0.04] p-5 sm:p-6 transition-all ${className}`}
+      className={`relative overflow-hidden rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.04] p-5 sm:p-6 transition-all shadow-xs dark:shadow-none ${className}`}
     >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         {/* Left: Card Visual Mini-Container + Status Summary */}
@@ -51,20 +46,13 @@ export const CardSecurityHero: React.FC<CardSecurityHeroProps> = ({
           {/* Card Physical Representation */}
           <motion.div
             layout
-            transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 30 }}
-            className={`relative w-full sm:w-64 h-38 rounded-xl p-4 flex flex-col justify-between overflow-hidden border border-white/[0.06] transition-all duration-300 ${
-              isCardFrozen ? 'bg-[#111114]' : 'bg-[#131317]'
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className={`relative w-full sm:w-64 h-38 rounded-xl p-4 flex flex-col justify-between overflow-hidden border transition-all duration-200 ${
+              isCardFrozen
+                ? 'bg-[#101014] border-cyan-500/20 shadow-inner'
+                : 'bg-[#121217] border-zinc-800 dark:border-white/10'
             }`}
           >
-            {/* Animated Border Trail with glowing drop shadow */}
-            <BorderTrail
-              style={{
-                boxShadow:
-                  '0px 0px 60px 30px rgb(255 255 255 / 50%), 0 0 100px 60px rgb(0 0 0 / 50%), 0 0 140px 90px rgb(0 0 0 / 50%)',
-              }}
-              size={100}
-            />
-
             {/* Card Chip & Network Logo */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -76,13 +64,13 @@ export const CardSecurityHero: React.FC<CardSecurityHeroProps> = ({
                 </span>
               </div>
               <span
-                className={`text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full border ${
+                className={`text-xs font-medium px-2 py-0.5 rounded-full border ${
                   isCardFrozen
                     ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20'
                     : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                 }`}
               >
-                {isCardFrozen ? 'FROZEN' : 'ACTIVE'}
+                {isCardFrozen ? 'Frozen' : 'Active'}
               </span>
             </div>
 
@@ -113,33 +101,33 @@ export const CardSecurityHero: React.FC<CardSecurityHeroProps> = ({
             <div className="flex items-center gap-2">
               <span className="relative flex h-2 w-2">
                 {isCardFrozen ? (
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500" />
                 ) : (
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 )}
               </span>
-              <h2 className="font-heading text-lg sm:text-xl font-semibold text-white tracking-tight">
+              <h2 className="type-tagline text-zinc-900 dark:text-white">
                 {isCardFrozen ? 'Card is Currently Frozen' : 'Card is Active & Protected'}
               </h2>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#909099] leading-relaxed">
+            <p className="type-caption text-zinc-600 dark:text-[#909099]">
               {isCardFrozen
-                ? 'All new transaction attempts and contactless charges are automatically declined. Instant unfreeze or card replacement is available whenever you are ready.'
+                ? 'All new transaction attempts and contactless charges are automatically declined. Instant unfreeze is available whenever you are ready.'
                 : 'FraudShield is continuously monitoring your transactions. If an unrecognized charge occurs, you can freeze your card in 1 tap.'}
             </p>
 
             {/* Control Badges / Summary */}
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/5 border border-white/5 text-[11px] text-[#909099]">
-                <Globe className="w-3 h-3 text-white" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/5 type-fine-print text-zinc-700 dark:text-[#909099]">
+                <Globe className="w-3 h-3 text-zinc-600 dark:text-white" />
                 <span>
                   {isGeoLocked ? `Geo-Locked: ${homeRegion}` : 'Global Purchases Allowed'}
                 </span>
               </div>
 
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/5 border border-white/5 text-[11px] text-[#909099]">
-                <Tag className="w-3 h-3 text-white" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/5 type-fine-print text-zinc-700 dark:text-[#909099]">
+                <Tag className="w-3 h-3 text-zinc-600 dark:text-white" />
                 <span>
                   {blockedCategoriesCount > 0
                     ? `${blockedCategoriesCount} Categories Restricted`
@@ -151,7 +139,7 @@ export const CardSecurityHero: React.FC<CardSecurityHeroProps> = ({
                 <button
                   type="button"
                   onClick={onNavigateToSecurityCenter}
-                  className="text-[11px] text-white/70 hover:text-white transition-colors font-medium cursor-pointer"
+                  className="type-fine-print text-zinc-700 dark:text-white/70 hover:text-zinc-950 dark:hover:text-white transition-colors font-semibold cursor-pointer"
                 >
                   Manage Controls →
                 </button>
@@ -162,49 +150,32 @@ export const CardSecurityHero: React.FC<CardSecurityHeroProps> = ({
 
         {/* Right: Primary Instant Action Button */}
         <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-center gap-2 shrink-0">
-          <div className="relative rounded-xl w-full sm:w-auto">
-            <GlowEffect
-              colors={
-                isCardFrozen
-                  ? ['rgba(34, 211, 238, 0.4)', 'rgba(6, 182, 212, 0.25)', 'rgba(8, 145, 178, 0.3)', 'rgba(34, 211, 238, 0.15)']
-                  : ['rgba(239, 68, 68, 0.35)', 'rgba(220, 38, 38, 0.2)', 'rgba(185, 28, 28, 0.25)', 'rgba(239, 68, 68, 0.12)']
-              }
-              mode="colorShift"
-              blur="soft"
-              duration={4}
-              scale={0.9}
-            />
+          <div className="w-full sm:w-auto">
             <button
               type="button"
               onClick={onToggleFreeze}
-              className="relative w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-xs tracking-wide bg-white hover:bg-neutral-200 text-black shadow-sm transition-all duration-200 cursor-pointer"
+              className={`w-full flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl type-caption-strong transition-all duration-150 cursor-pointer shadow-xs ${
+                isCardFrozen
+                  ? 'bg-cyan-600 hover:bg-cyan-500 text-white dark:bg-cyan-500 dark:hover:bg-cyan-400 dark:text-black font-semibold'
+                  : 'bg-zinc-900 hover:bg-black text-white dark:bg-white dark:hover:bg-neutral-100 dark:text-black font-semibold'
+              }`}
               aria-label={isCardFrozen ? 'Unfreeze your credit card' : 'Instant emergency card freeze'}
             >
               {isCardFrozen ? (
                 <>
-                  <Unlock className="w-4 h-4 text-black" />
-                  <span>Unfreeze Card Now</span>
+                  <Unlock className="w-4 h-4 text-white dark:text-black" />
+                  <span>Unfreeze Card</span>
                 </>
               ) : (
                 <>
-                  <Lock className="w-4 h-4 text-black" />
-                  <span>Freeze Card (Instant Lock)</span>
+                  <Lock className="w-4 h-4 text-white dark:text-black" />
+                  <span>Freeze Card</span>
                 </>
               )}
             </button>
           </div>
 
-          {isCardFrozen && onInitiateReplacement && (
-            <button
-              type="button"
-              onClick={onInitiateReplacement}
-              className="px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-rose-300 hover:text-white border border-rose-500/20 text-xs font-medium transition-colors cursor-pointer"
-            >
-              Initiate Card Replacement →
-            </button>
-          )}
-
-          <span className="text-[11px] text-[#5E5E68] text-center lg:text-right font-mono">
+          <span className="text-[11px] text-zinc-500 dark:text-[#5E5E68] text-center lg:text-right font-mono">
             {isCardFrozen ? 'Tap to restore processing' : '1-tap instant security lock'}
           </span>
         </div>

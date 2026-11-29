@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { MerchantRiskProfile } from '../../types';
 import { RiskScoreBar } from '../RiskScoreBar';
-import { Store, Search, ArrowUpDown, ChevronDown, Check, ShieldCheck, ShieldAlert, Sparkles } from 'lucide-react';
+import { Store, Search, ArrowUpDown, ChevronDown, Check, ShieldCheck, ShieldAlert } from 'lucide-react';
 import { formatINRCompact } from '../../utils/currencyFormatter';
 
 interface MerchantRiskTableProps {
@@ -104,7 +104,7 @@ export const MerchantRiskTable: React.FC<MerchantRiskTableProps> = ({
       {/* Table */}
       <div className="overflow-x-auto rounded-lg border border-[#202028]">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#0E0E13] border-b border-[#202028] text-[#808096] uppercase font-mono text-[10px]">
+          <thead className="bg-[#0E0E13] border-b border-[#202028] text-[#808096] font-medium text-xs">
             <tr>
               <th className="py-3 px-4 font-semibold">
                 <button
@@ -175,7 +175,7 @@ export const MerchantRiskTable: React.FC<MerchantRiskTableProps> = ({
                         </div>
                       </div>
                       {isFlashing && (
-                        <span className="flex items-center gap-1 text-[10px] font-mono text-[#22C55E] bg-[#22C55E]/15 px-1.5 py-0.5 rounded border border-[#22C55E]/30 animate-pulse">
+                        <span className="flex items-center gap-1 text-[10px] font-mono text-[#22C55E] bg-[#22C55E]/15 px-1.5 py-0.5 rounded border border-[#22C55E]/30">
                           <Check className="w-2.5 h-2.5" />
                           Saved
                         </span>

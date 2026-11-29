@@ -46,38 +46,35 @@ export const StatCard: React.FC<StatCardProps> = ({
         delay: index * 0.04,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="group relative flex flex-col justify-between rounded-xl bg-[#0A0A0C] border border-white/[0.06] hover:border-white/[0.12] p-5 sm:p-6 transition-colors overflow-hidden"
+      className="group relative flex flex-col justify-between rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.06] hover:border-zinc-300 dark:hover:border-white/[0.12] p-5 sm:p-6 transition-colors overflow-hidden shadow-xs dark:shadow-none"
     >
       {/* Top row: Title and Icon/Badge */}
       <div className="flex items-center justify-between gap-3 mb-3">
-        <span className="text-[11px] font-medium text-[#909099] tracking-wider uppercase">
+        <span className="type-caption text-zinc-500 dark:text-[#909099]">
           {title}
         </span>
         <div className="flex items-center gap-2">
           {badge && (
             <span
-              className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium ${
+              className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full type-micro-legal font-semibold ${
                 badge.color === 'rose'
-                  ? 'bg-rose-500/10 text-rose-300 border border-rose-500/20'
+                  ? 'bg-rose-500/10 text-rose-600 dark:text-rose-300 border border-rose-500/20'
                   : badge.color === 'green'
-                  ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                  ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                   : badge.color === 'indigo'
-                  ? 'bg-indigo-500/10 text-indigo-300 border border-indigo-500/20'
-                  : 'bg-white/5 text-white/90 border border-white/10'
+                  ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20'
+                  : 'bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-white/90 border border-zinc-200 dark:border-white/10'
               }`}
             >
               {badge.pulse && (
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-75" />
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-current" />
-                </span>
+                <span className="inline-flex rounded-full h-1.5 w-1.5 bg-current" />
               )}
               {badge.text}
             </span>
           )}
 
           {Icon && (
-            <div className="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.06] text-white/80 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.06] text-zinc-700 dark:text-white/80 flex items-center justify-center">
               <Icon className="w-4 h-4" />
             </div>
           )}
@@ -91,16 +88,16 @@ export const StatCard: React.FC<StatCardProps> = ({
           prefix={prefix}
           suffix={suffix}
           decimals={decimals}
-          className="text-2xl sm:text-3xl font-bold font-heading text-white tracking-tight"
+          className="text-[26px] sm:text-[32px] leading-[1.12] tracking-[-0.024em] font-semibold font-heading text-zinc-900 dark:text-white"
         />
 
         {trend && (
-          <div className="flex items-center gap-1 text-xs">
+          <div className="flex items-center gap-1 type-fine-print">
             <span
-              className={`inline-flex items-center font-medium px-1.5 py-0.5 rounded-md ${
+              className={`inline-flex items-center font-semibold px-1.5 py-0.5 rounded-md ${
                 trend.isGood
-                  ? 'text-emerald-400 bg-emerald-500/10'
-                  : 'text-rose-400 bg-rose-500/10'
+                  ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10'
+                  : 'text-rose-600 dark:text-rose-400 bg-rose-500/10'
               }`}
             >
               {trend.direction === 'up' && <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.2]" />}
@@ -113,14 +110,14 @@ export const StatCard: React.FC<StatCardProps> = ({
       </div>
 
       {/* Bottom row: Subvalue and label */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.04]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-zinc-100 dark:border-white/[0.04]">
         {subValue && (
-          <span className="text-xs text-[#909099] truncate">
+          <span className="type-fine-print text-zinc-500 dark:text-[#909099] truncate">
             {subValue}
           </span>
         )}
         {trend && (
-          <span className="text-[#5E5E68] text-[11px] font-mono ml-auto">{trend.label}</span>
+          <span className="text-zinc-400 dark:text-[#5E5E68] type-micro-legal font-mono ml-auto">{trend.label}</span>
         )}
       </div>
     </motion.div>

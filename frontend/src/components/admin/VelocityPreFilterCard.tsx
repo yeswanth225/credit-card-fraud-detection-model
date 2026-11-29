@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Zap, ShieldAlert, Sparkles, Terminal, Info } from 'lucide-react';
+import { Zap, ShieldAlert, Terminal, Info } from 'lucide-react';
 
 interface VelocityPreFilterCardProps {
   maxTransactions: number;
@@ -138,10 +138,10 @@ export const VelocityPreFilterCard: React.FC<VelocityPreFilterCardProps> = ({
 
       {/* Live Animated Simulation Sentence Box */}
       <div className="rounded-xl bg-[#101016] border border-[#2B2B3C] p-4 space-y-2">
-        <div className="flex items-center gap-2 text-xs font-mono text-[#F59E0B]">
+        <div className="flex items-center gap-2 text-xs text-[#F59E0B]">
           <Terminal className="w-3.5 h-3.5" />
-          <span className="font-semibold uppercase tracking-wider">
-            Live Policy Simulation Output
+          <span className="font-medium">
+            Live policy simulation output
           </span>
         </div>
 

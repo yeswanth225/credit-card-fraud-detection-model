@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 try:
     from fastapi.middleware.gzip import GZIPMiddleware
 except ImportError:
@@ -14,7 +15,9 @@ from fastapi.openapi.utils import get_openapi
 from .verification import router as verification_router
 from .analyst import router as analyst_router
 from .admin import router as admin_router
-from ..database.connection import init_db
+from .auth import router as auth_router, seed_default_users
+from .notifications import router as notifications_router
+from ..database.connection import init_db, SessionLocal
 
 load_dotenv()
 
@@ -32,6 +35,11 @@ async def lifespan(app: FastAPI):
     logger.info("🚀 FastAPI startup: Initializing database and loading models...")
     try:
         init_db()
+        db = SessionLocal()
+        try:
+            seed_default_users(db)
+        finally:
+            db.close()
         logger.info("✅ Database initialized successfully.")
     except Exception as e:
         logger.warning(f"⚠️ Database initialization notice: {e}")
@@ -101,6 +109,8 @@ if GZIPMiddleware:
         pass
 
 # Include routers with API versioning
+app.include_router(auth_router, prefix="/api/auth", tags=["authentication"])
+app.include_router(notifications_router, prefix="/api/notifications", tags=["notifications"])
 app.include_router(verification_router, prefix="/api/verification", tags=["verification"])
 app.include_router(analyst_router, prefix="/api/analyst", tags=["analyst"])
 app.include_router(admin_router, prefix="/api/admin", tags=["admin"])
@@ -203,13 +213,16 @@ app.openapi = custom_openapi
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request, exc):
-    """Global exception handler for unhandled errors."""
-    logger.error(f"Unhandled exception: {exc}", exc_info=True)
-    return {
-        "status": "error",
-        "detail": str(exc),
-        "path": request.url.path,
-    }
+    """Global exception handler for unhandled errors (never leaks internal traces or returns HTTP 200)."""
+    logger.error(f"Unhandled exception on {request.url.path}: {exc}", exc_info=True)
+    return JSONResponse(
+        status_code=500,
+        content={
+            "status": "error",
+            "detail": "An internal server error occurred while processing the request.",
+            "path": request.url.path,
+        },
+    )
 
 
 if __name__ == "__main__":

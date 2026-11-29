@@ -69,7 +69,7 @@ export const DecisionMatrixDiagram: React.FC<DecisionMatrixDiagramProps> = ({
           }}
         >
           <div className="flex items-center justify-between gap-1">
-            <span className="flex items-center gap-1 text-[11px] font-bold text-[#22C55E] uppercase tracking-wider font-mono">
+            <span className="flex items-center gap-1 text-xs font-semibold text-[#22C55E]">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
               Auto-Approve
             </span>
@@ -91,7 +91,7 @@ export const DecisionMatrixDiagram: React.FC<DecisionMatrixDiagramProps> = ({
           }}
         >
           <div className="flex items-center justify-between gap-1">
-            <span className="flex items-center gap-1 text-[11px] font-bold text-[#F59E0B] uppercase tracking-wider font-mono">
+            <span className="flex items-center gap-1 text-xs font-semibold text-[#F59E0B]">
               <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
               Step-Up Challenge
             </span>
@@ -113,7 +113,7 @@ export const DecisionMatrixDiagram: React.FC<DecisionMatrixDiagramProps> = ({
           }}
         >
           <div className="flex items-center justify-between gap-1">
-            <span className="flex items-center gap-1 text-[11px] font-bold text-[#6366F1] uppercase tracking-wider font-mono">
+            <span className="flex items-center gap-1 text-xs font-semibold text-[#6366F1]">
               <UserCheck className="w-3.5 h-3.5 shrink-0" />
               Review Queue
             </span>
@@ -135,7 +135,7 @@ export const DecisionMatrixDiagram: React.FC<DecisionMatrixDiagramProps> = ({
           }}
         >
           <div className="flex items-center justify-between gap-1">
-            <span className="flex items-center gap-1 text-[11px] font-bold text-[#EF4444] uppercase tracking-wider font-mono">
+            <span className="flex items-center gap-1 text-xs font-semibold text-[#EF4444]">
               <ShieldX className="w-3.5 h-3.5 shrink-0" />
               Auto-Decline
             </span>

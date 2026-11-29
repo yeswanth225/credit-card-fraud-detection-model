@@ -94,7 +94,7 @@ export const CardSecurityControlsCard: React.FC<CardSecurityControlsCardProps> =
             <div className="w-8 h-8 rounded-lg bg-red-50 border border-red-200 flex items-center justify-center text-red-600">
               <ShieldBan className="w-4 h-4" />
             </div>
-            <h2 className="text-base sm:text-lg font-bold font-heading text-zinc-900">
+            <h2 className="type-tagline font-heading text-zinc-900 dark:text-white">
               Category & Geographic Blocking Controls
             </h2>
           </div>

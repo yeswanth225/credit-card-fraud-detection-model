@@ -3,14 +3,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { NavTab, Transaction, TransactionStatus, NotificationItem } from './types';
 import { INITIAL_TRANSACTIONS, NOTIFICATIONS } from './data/mockData';
+import { apiService } from './services/api';
 import { TopBar } from './components/TopBar';
+import { Sidebar } from './components/Sidebar';
 import { TransactionDetailModal } from './components/TransactionDetailModal';
 import { NewDeviceAlertModal } from './components/confirmation/NewDeviceAlertModal';
-import { CardReplacementModal } from './components/confirmation/CardReplacementModal';
 import { useAdminConfig } from './hooks/useAdminConfig';
 import { useCardControls } from './hooks/useCardControls';
 import { useSecurityActivity } from './hooks/useSecurityActivity';
@@ -18,12 +19,12 @@ import { useDeviceSession } from './hooks/useDeviceSession';
 import { DashboardView } from './components/views/DashboardView';
 import { CardSecurityView } from './components/views/CardSecurityView';
 import { FraudAlertsView } from './components/views/FraudAlertsView';
+import { FraudInvestigationView } from './components/views/FraudInvestigationView';
 import { TransactionsView } from './components/views/TransactionsView';
 import { SecurityCenterView } from './components/views/SecurityCenterView';
 import { AnalyticsView } from './components/views/AnalyticsView';
 import { SettingsView } from './components/views/SettingsView';
 import { LoginView } from './components/auth/LoginView';
-import { AppleStyleDock } from './components/AppleStyleDock';
 import { formatINR } from './utils/currencyFormatter';
 
 export default function App() {
@@ -39,15 +40,7 @@ export default function App() {
   const [notifications, setNotifications] = useState<NotificationItem[]>(NOTIFICATIONS);
   const [selectedTransaction, setSelectedTransaction] = useState<Transaction | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
-
-  // Card Replacement Alert Modal State
-  const [replacementAlert, setReplacementAlert] = useState<{
-    isOpen: boolean;
-    fraudTx: Transaction | null;
-  }>({
-    isOpen: false,
-    fraudTx: null,
-  });
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState<boolean>(false);
 
   // Core Hooks for Cardholder Security & Defense
   const cardControls = useCardControls();
@@ -63,11 +56,40 @@ export default function App() {
   };
 
   const handleSignOut = () => {
+    apiService.logout();
     setIsAuthenticated(false);
     try {
       sessionStorage.removeItem('fraudshield_authenticated');
     } catch {}
   };
+
+  // Real-time backend notification polling when in live mode
+  const refreshBackendNotifications = useCallback(async () => {
+    if (!isAuthenticated || apiService.getDataMode() !== 'live') return;
+    try {
+      const res = await apiService.getNotifications(false, 30);
+      if (res?.notifications) {
+        const mapped: NotificationItem[] = res.notifications.map((n) => ({
+          id: n.id,
+          title: n.title,
+          message: `${n.transaction_id ? `[${n.transaction_id}] ` : ''}${n.message}`,
+          timeAgo: n.created_at ? new Date(n.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Just now',
+          type: n.severity === 'critical' ? 'alert' : n.severity === 'warning' ? 'warning' : 'info',
+          unread: !n.is_read,
+          transactionId: n.transaction_id || undefined,
+        }));
+        setNotifications(mapped);
+      }
+    } catch {
+      // Keep existing state if backend is temporarily unreachable
+    }
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    refreshBackendNotifications();
+    const timer = setInterval(refreshBackendNotifications, 10000);
+    return () => clearInterval(timer);
+  }, [refreshBackendNotifications]);
 
   // Count pending step-ups / review items
   const pendingCount = transactions.filter((t) => t.status === 'step-up').length;
@@ -109,25 +131,7 @@ export default function App() {
       description: `Model/user declined fraudulent charge of ${formatINR(fraudTx.amount)} at ${fraudTx.merchant.name}. Card immediately frozen to prevent unauthorized charges.`,
       severity: 'critical',
     });
-
-    // 4. Trigger alert to the cardholder with option to initiate a replacement
-    setReplacementAlert({
-      isOpen: true,
-      fraudTx,
-    });
   }, [cardControls, securityActivity, handleUpdateStatus]);
-
-  // Handler for executing card replacement
-  const handleExecuteReplacement = useCallback(() => {
-    const newPan = cardControls.reissueCard();
-    securityActivity.logSecurityEvent({
-      type: 'alert_resolved',
-      title: 'New Replacement Card Issued',
-      description: `Compromised card permanently retired. New card (${newPan}) activated with digital security token.`,
-      severity: 'success',
-    });
-    return newPan;
-  }, [cardControls, securityActivity]);
 
   // Simulate an incoming live transaction (automatic evaluation)
   const handleSimulateNewTransaction = () => {
@@ -312,9 +316,20 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#000000] text-[#EDEDED] flex flex-col antialiased selection:bg-white/20">
-      {/* Main Content Area - Full width with bottom padding for AppleStyleDock */}
-      <div className="flex flex-col flex-1 min-h-screen">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#000000] text-zinc-900 dark:text-[#EDEDED] flex flex-col antialiased transition-colors duration-200 selection:bg-indigo-500/20">
+      {/* Left Sidebar Navigation */}
+      <Sidebar
+        currentTab={currentTab}
+        onSelectTab={(tab) => setCurrentTab(tab)}
+        pendingCount={pendingCount}
+        mobileOpen={mobileSidebarOpen}
+        onCloseMobile={() => setMobileSidebarOpen(false)}
+        isCardFrozen={cardControls.isCardFrozen}
+        maskedCard={cardControls.maskedCard}
+      />
+
+      {/* Main Content Area offset for fixed desktop sidebar */}
+      <div className="flex flex-col flex-1 min-h-screen lg:pl-64 transition-[padding] duration-200">
         {/* Top Header Bar */}
         <TopBar
           notifications={notifications}
@@ -322,14 +337,17 @@ export default function App() {
           onSearchChange={setSearchQuery}
           onSignOut={handleSignOut}
           onNavigateHome={() => setCurrentTab('dashboard')}
+          currentTab={currentTab}
+          onSelectTab={(tab) => setCurrentTab(tab as NavTab)}
+          onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
           onSelectTransaction={(txId) => {
             const found = transactions.find((t) => t.id === txId);
             if (found) setSelectedTransaction(found);
           }}
         />
 
-        {/* View Content with Smooth Transitions and bottom clearance for Dock */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 pb-28 max-w-7xl w-full mx-auto">
+        {/* View Content with Calm, Uncluttered Layout */}
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 pb-12 max-w-7xl w-full mx-auto">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentTab}
@@ -348,7 +366,6 @@ export default function App() {
                   cardControls={cardControls}
                   securityActivity={securityActivity}
                   onNavigateToTab={(tab) => setCurrentTab(tab as NavTab)}
-                  onInitiateReplacement={() => setReplacementAlert({ isOpen: true, fraudTx: null })}
                   searchFilter={searchQuery}
                 />
               )}
@@ -372,6 +389,10 @@ export default function App() {
                 />
               )}
 
+              {currentTab === 'fraud-investigation' && (
+                <FraudInvestigationView onTransactionUpdated={refreshBackendNotifications} />
+              )}
+
               {currentTab === 'transactions' && (
                 <TransactionsView
                   transactions={transactions}
@@ -385,6 +406,7 @@ export default function App() {
                   cardControls={cardControls}
                   deviceSession={deviceSession}
                   securityActivity={securityActivity}
+                  onNavigateToCardSettings={() => setCurrentTab('card-security')}
                 />
               )}
 
@@ -424,23 +446,6 @@ export default function App() {
         />
       )}
 
-      {/* Fraud Alert & Cardholder Replacement Modal */}
-      <CardReplacementModal
-        isOpen={replacementAlert.isOpen}
-        fraudTransaction={replacementAlert.fraudTx}
-        currentMaskedCard={cardControls.maskedCard}
-        onInitiateReplacement={handleExecuteReplacement}
-        onClose={() => setReplacementAlert({ isOpen: false, fraudTx: null })}
-        onKeepFrozen={() => setReplacementAlert({ isOpen: false, fraudTx: null })}
-      />
-
-      {/* Apple-Style Interactive Floating Dock */}
-      <AppleStyleDock
-        currentTab={currentTab}
-        onSelectTab={(tab) => setCurrentTab(tab)}
-        pendingAlertsCount={pendingCount}
-        isCardFrozen={cardControls.isCardFrozen}
-      />
     </div>
   );
 }

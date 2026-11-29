@@ -16,10 +16,22 @@ import { TransactionListItem, TransactionDetail } from '../services/api';
 
 export function mapBackendStatusToFrontend(backendStatus: string, fraudScore: number): TransactionStatus {
   const normalized = (backendStatus || '').toLowerCase();
-  if (normalized === 'fraud' || normalized === 'rejected' || fraudScore >= 0.70) {
+  // Explicit backend decisions always take precedence over unreviewed ML thresholds
+  if (normalized === 'clear' || normalized === 'approved') {
+    return 'approved';
+  }
+  if (normalized === 'fraud' || normalized === 'rejected' || normalized === 'declined') {
     return 'declined';
   }
-  if (normalized === 'clear' || normalized === 'approved' || fraudScore <= 0.30) {
+  if (normalized === 'hold' || normalized === 'pending_verification' || normalized === 'step-up' || normalized === 'pending') {
+    return 'step-up';
+  }
+
+  // Fallback for unclassified records based on ML score
+  if (fraudScore >= 0.70) {
+    return 'declined';
+  }
+  if (fraudScore <= 0.30) {
     return 'approved';
   }
   return 'step-up';
@@ -28,6 +40,15 @@ export function mapBackendStatusToFrontend(backendStatus: string, fraudScore: nu
 export function adaptTransactionListItemToTransaction(item: TransactionListItem): Transaction {
   const status = mapBackendStatusToFrontend(item.status, item.fraud_score);
   const riskScore = Math.round(item.fraud_score * 100);
+  const normalized = (item.status || '').toLowerCase();
+  const isLocked = Boolean(
+    item.decision_locked ||
+    item.reviewed ||
+    normalized === 'approved' ||
+    normalized === 'clear' ||
+    normalized === 'rejected' ||
+    normalized === 'declined'
+  );
 
   // Parse timestamp or fallback gracefully
   let dateObj = new Date(item.timestamp);
@@ -60,6 +81,8 @@ export function adaptTransactionListItemToTransaction(item: TransactionListItem)
     amount: typeof item.amount === 'number' ? item.amount : parseFloat(item.amount || '0'),
     currency: 'USD',
     status,
+    decisionLocked: isLocked,
+    reviewed: Boolean(item.reviewed),
     riskScore,
     rawFraudProbability: item.fraud_score,
     ipAddress: '192.168.1.100 (Internal Gateway)',

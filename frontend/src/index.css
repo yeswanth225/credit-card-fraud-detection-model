@@ -1,17 +1,56 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-canvas: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #FFFFFF;
+  --color-surface-muted: #F1F5F9;
+  --color-surface-hover: #E2E8F0;
+  --color-border-subtle: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+  --color-border-hover: #94A3B8;
+  --color-accent-blue: #0284C7;
+  --color-accent-indigo: #4F46E5;
+  --color-status-approved: #16A34A;
+  --color-status-pending: #D97706;
+  --color-status-declined: #DC2626;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748B;
+
+  /* Standard tokens */
+  --background: #F8FAFC;
+  --foreground: #09090B;
+  --card: #FFFFFF;
+  --card-foreground: #09090B;
+  --popover: #FFFFFF;
+  --popover-foreground: #09090B;
+  --primary: #18181B;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F4F4F5;
+  --secondary-foreground: #18181B;
+  --muted: #F4F4F5;
+  --muted-foreground: #71717A;
+  --accent: #F4F4F5;
+  --accent-foreground: #18181B;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #E2E8F0;
+  --input: #CBD5E1;
+  --ring: #18181B;
+}
+
+html.dark {
   --color-canvas: #000000;
   --color-surface: #0A0A0C;
   --color-surface-elevated: #111114;
   --color-surface-muted: #0E0E10;
   --color-surface-hover: #16161A;
-  --color-border-subtle: rgba(255, 255, 255, 0.05);
-  --color-border-strong: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(255, 255, 255, 0.14);
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.13);
+  --color-border-hover: rgba(255, 255, 255, 0.20);
   --color-accent-blue: #38BDF8;
   --color-accent-indigo: #6366F1;
   --color-status-approved: #22C55E;
@@ -20,24 +59,204 @@
   --color-text-primary: #EDEDED;
   --color-text-secondary: #909099;
   --color-text-muted: #5E5E68;
+
+  /* Standard tokens for dark mode */
+  --background: #000000;
+  --foreground: #EDEDED;
+  --card: #0A0A0C;
+  --card-foreground: #EDEDED;
+  --popover: #0A0A0C;
+  --popover-foreground: #EDEDED;
+  --primary: #EDEDED;
+  --primary-foreground: #09090B;
+  --secondary: #141418;
+  --secondary-foreground: #EDEDED;
+  --muted: #141418;
+  --muted-foreground: #909099;
+  --accent: #141418;
+  --accent-foreground: #EDEDED;
+  --destructive: #7F1D1D;
+  --destructive-foreground: #EDEDED;
+  --border: rgba(255, 255, 255, 0.11);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: #D4D4D8;
+}
+
+@theme {
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  --font-heading: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  --font-weight-medium: 600;
+  
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-strong: var(--color-border-strong);
+  --color-border-hover: var(--color-border-hover);
+  --color-accent-blue: var(--color-accent-blue);
+  --color-accent-indigo: var(--color-accent-indigo);
+  --color-status-approved: var(--color-status-approved);
+  --color-status-pending: var(--color-status-pending);
+  --color-status-declined: var(--color-status-declined);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+
+  /* Shadcn/semantic tokens mapped so bg-card, border-border, text-foreground, etc. compile cleanly */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 }
 
 @layer base {
-  * {
-    border-color: rgba(255, 255, 255, 0.05);
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
-  
+
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #000000;
-    color: #EDEDED;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.44;
+    letter-spacing: -0.022em;
+    font-feature-settings: "ss03";
+    background-color: var(--color-canvas);
+    color: var(--color-text-primary);
     min-height: 100vh;
     overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   h1, h2, h3, h4, h5, h6, .font-heading {
-    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    font-feature-settings: "ss03";
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    font-feature-settings: inherit;
+  }
+}
+
+@layer utilities {
+  .type-hero-display {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 56px);
+    font-weight: 600;
+    line-height: 1.07;
+    letter-spacing: -0.025em;
+  }
+
+  .type-display-lg {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 600;
+    line-height: 1.1;
     letter-spacing: -0.015em;
+  }
+
+  .type-display-md {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.3vw, 34px);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.022em;
+  }
+
+  .type-lead {
+    font-family: var(--font-display);
+    font-size: clamp(21px, 1.9vw, 28px);
+    font-weight: 400;
+    line-height: 1.14;
+    letter-spacing: -0.005em;
+  }
+
+  .type-lead-airy {
+    font-family: var(--font-sans);
+    font-size: clamp(19px, 1.7vw, 24px);
+    font-weight: 300;
+    line-height: 1.47;
+    letter-spacing: -0.01em;
+  }
+
+  .type-tagline {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.19;
+    letter-spacing: -0.01em;
+  }
+
+  .type-body-strong {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.24;
+    letter-spacing: -0.022em;
+  }
+
+  .type-body {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.44;
+    letter-spacing: -0.022em;
+  }
+
+  .type-caption {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.43;
+    letter-spacing: -0.016em;
+  }
+
+  .type-caption-strong {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.29;
+    letter-spacing: -0.016em;
+  }
+
+  .type-fine-print {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .type-micro-legal {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -0.008em;
   }
 }
 
@@ -46,15 +265,26 @@
   width: 6px;
   height: 6px;
 }
-::-webkit-scrollbar-track {
+html.dark ::-webkit-scrollbar-track {
   background: #0A0A0B;
 }
-::-webkit-scrollbar-thumb {
+html.dark ::-webkit-scrollbar-thumb {
   background: #23232A;
   border-radius: 9999px;
 }
-::-webkit-scrollbar-thumb:hover {
+html.dark ::-webkit-scrollbar-thumb:hover {
   background: #343440;
+}
+
+html:not(.dark) ::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
 }
 
 /* Accessible focus ring utilities */
@@ -68,9 +298,12 @@ input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   height: 6px;
-  background: #1F1F28;
+  background: #E2E8F0;
   border-radius: 9999px;
   outline: none;
+}
+html.dark input[type="range"] {
+  background: #1F1F28;
 }
 
 input[type="range"]::-webkit-slider-thumb {

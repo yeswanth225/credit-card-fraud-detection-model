@@ -59,9 +59,8 @@ export const ConfirmationToast: React.FC<ConfirmationToastProps> = ({
           {/* Header row */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="relative flex h-7 w-7 items-center justify-center rounded-lg bg-[#6366F1]/15 text-[#6366F1] border border-[#6366F1]/30">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#6366F1] opacity-60" />
-                <Smartphone className="w-3.5 h-3.5 relative z-10" />
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#6366F1]/15 text-[#6366F1] border border-[#6366F1]/30">
+                <Smartphone className="w-3.5 h-3.5" />
               </div>
               <div>
                 <span className="text-xs font-semibold text-white font-heading flex items-center gap-1.5">
@@ -78,7 +77,7 @@ export const ConfirmationToast: React.FC<ConfirmationToastProps> = ({
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
                   secondsRemaining < 8
-                    ? 'bg-[#EF4444] animate-ping'
+                    ? 'bg-[#EF4444]'
                     : secondsRemaining <= 18
                     ? 'bg-[#F59E0B]'
                     : 'bg-[#6366F1]'
@@ -92,7 +91,7 @@ export const ConfirmationToast: React.FC<ConfirmationToastProps> = ({
           <div className="flex items-baseline justify-between gap-2">
             <p className="text-xs sm:text-sm text-[#D6D6E4] font-medium leading-snug">
               Confirm transaction:{' '}
-              <span className="text-white font-bold font-heading">
+              <span className="text-white font-semibold font-heading">
                 ${transaction.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
               </span>{' '}
               at{' '}

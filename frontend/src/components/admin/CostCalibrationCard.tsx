@@ -225,7 +225,7 @@ export const CostCalibrationCard: React.FC<CostCalibrationCardProps> = ({
 
           <div className="flex items-center gap-4 text-[11px] font-mono">
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E] animate-pulse" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E]" />
               <span className="text-[#8E8EA2]">
                 Optimal Minimum: <strong className="text-white">₹{formatNumberIN(optimalPoint.totalCost)}</strong> @ Cutoff {optimalPoint.threshold}
               </span>

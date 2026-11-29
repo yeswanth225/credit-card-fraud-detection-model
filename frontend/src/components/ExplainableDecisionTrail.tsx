@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sparkles, Info, AlertTriangle, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { ShieldCheck, Info, AlertTriangle, CheckCircle2, ShieldAlert } from 'lucide-react';
 import { ReasoningChip } from '../types';
 
 interface ExplainableDecisionTrailProps {
@@ -39,37 +39,37 @@ export const ExplainableDecisionTrail: React.FC<ExplainableDecisionTrailProps> =
   };
 
   return (
-    <div className="rounded-2xl bg-[#0E0E12] border border-white/[0.04] p-5 space-y-4">
+    <div className="rounded-2xl bg-zinc-50 dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.04] p-5 space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center text-white">
-            <Sparkles className="w-4 h-4 text-white" />
+          <div className="w-7 h-7 rounded-lg bg-zinc-200/70 dark:bg-white/5 border border-zinc-300/60 dark:border-white/5 flex items-center justify-center text-zinc-900 dark:text-white">
+            <ShieldCheck className="w-4 h-4 text-zinc-900 dark:text-white" />
           </div>
           <div>
-            <h3 className="font-heading font-semibold text-sm text-white">
+            <h3 className="type-body-strong font-heading text-zinc-900 dark:text-white">
               Why this decision
             </h3>
-            <p className="text-[11px] text-[#5E5E68]">
+            <p className="type-fine-print text-zinc-500 dark:text-[#5E5E68] mt-0.5">
               Deterministic policy rules and explainable ML attribution
             </p>
           </div>
         </div>
 
-        <span className="text-[10px] font-mono text-[#5E5E68] bg-white/5 px-2 py-0.5 rounded-lg border border-white/5">
+        <span className="type-micro-legal font-mono text-zinc-500 dark:text-[#5E5E68] bg-zinc-200/70 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-300/60 dark:border-white/5">
           Attribution Engine
         </span>
       </div>
 
       {/* Plain Language Reasoning String */}
-      <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.04] text-xs text-[#EDEDED] leading-relaxed font-sans">
-        <span className="font-semibold text-white mr-1.5">Decision Summary:</span>
+      <div className="p-3.5 rounded-xl bg-white dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.04] type-caption text-zinc-700 dark:text-[#EDEDED]">
+        <span className="font-semibold text-zinc-900 dark:text-white mr-1.5">Decision Summary:</span>
         {summary}
       </div>
 
       {/* Staggered Signal Chips */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-[11px] text-[#78788C]">
+        <div className="flex items-center justify-between type-fine-print text-zinc-500 dark:text-[#78788C]">
           <span>Triggered Decision Signals (Tap/Hover for signal telemetry):</span>
           <span>{chips.length} Factors</span>
         </div>

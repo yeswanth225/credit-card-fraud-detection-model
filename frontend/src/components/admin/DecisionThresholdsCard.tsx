@@ -139,7 +139,7 @@ export const DecisionThresholdsCard: React.FC<DecisionThresholdsCardProps> = ({
             />
             <div className="flex justify-between text-[10px] text-[#6A6A7C] font-mono">
               <span>Low Trust (25)</span>
-              <span className="text-[#22C55E] font-medium">Bypass threshold</span>
+              <span className="text-[#22C55E] font-medium">Auto-approve threshold</span>
               <span>High Trust (80)</span>
             </div>
           </div>

@@ -136,21 +136,21 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="font-heading text-xl sm:text-2xl font-semibold text-white tracking-tight">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h1 className="type-display-md text-zinc-900 dark:text-white">
               Transaction Ledger & Historical Audit
             </h1>
             <span
-              className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider font-semibold border ${
+              className={`px-2 py-0.5 rounded type-fine-print font-semibold border ${
                 dataMode === 'live'
-                  ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
-                  : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                  ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
+                  : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
               }`}
             >
               {dataMode === 'live' ? 'Live API' : 'Demo Mode'}
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-[#88889C] mt-1">
+          <p className="text-[15px] sm:text-[17px] leading-[1.44] tracking-[-0.022em] text-zinc-500 dark:text-[#88889C] mt-1.5">
             {dataMode === 'live'
               ? 'Real-time telemetry and fraud inferences streamed from FastAPI /api/analyst/transactions'
               : 'Query across historical card authorizations, token telemetry, and decision outcomes'}
@@ -163,41 +163,41 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
               onClick={fetchLiveTransactions}
               disabled={isLoading}
               title="Refresh live transactions from backend"
-              className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#141418] hover:bg-[#1A1A22] text-[#D0D0DC] hover:text-white border border-[#23232A] text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-zinc-100 text-zinc-700 hover:text-zinc-900 dark:bg-[#141418] dark:hover:bg-[#1A1A22] dark:text-[#D0D0DC] dark:hover:text-white border border-zinc-200 dark:border-[#23232A] type-caption transition-colors cursor-pointer disabled:opacity-50 shadow-xs"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-[#88889C] ${isLoading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-zinc-500 dark:text-[#88889C] ${isLoading ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
             </button>
           )}
 
           <button
             onClick={handleExportCSV}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#141418] hover:bg-[#1A1A22] text-[#D0D0DC] hover:text-white border border-[#23232A] text-xs font-medium transition-colors cursor-pointer"
+            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white hover:bg-zinc-100 text-zinc-700 hover:text-zinc-900 dark:bg-[#141418] dark:hover:bg-[#1A1A22] dark:text-[#D0D0DC] dark:hover:text-white border border-zinc-200 dark:border-[#23232A] type-caption transition-colors cursor-pointer shadow-xs"
           >
-            <Download className="w-4 h-4 text-[#88889C]" />
+            <Download className="w-4 h-4 text-zinc-500 dark:text-[#88889C]" />
             <span>Export CSV</span>
           </button>
         </div>
       </div>
 
       {/* Filter Bar */}
-      <div className="p-4 rounded-xl bg-[#131316] border border-[#23232A] flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="p-4 rounded-xl bg-white dark:bg-[#131316] border border-zinc-200 dark:border-[#23232A] flex flex-wrap items-center justify-between gap-3 type-fine-print shadow-xs dark:shadow-none">
         <div className="flex flex-wrap items-center gap-3">
           {/* Card Brand Filter */}
-          <div className="flex items-center gap-1.5 text-[#88889C]">
+          <div className="flex items-center gap-1.5 text-zinc-500 dark:text-[#88889C]">
             <Filter className="w-3.5 h-3.5" />
             <span>Card Brand:</span>
           </div>
 
-          <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#0E0E11] border border-[#1F1F26]">
+          <div className="flex items-center gap-1 p-0.5 rounded-lg bg-zinc-100 dark:bg-[#0E0E11] border border-zinc-200 dark:border-[#1F1F26]">
             {['all', 'visa', 'mastercard', 'amex'].map((brand) => (
               <button
                 key={brand}
                 onClick={() => setSelectedBrand(brand)}
-                className={`px-2.5 py-1 rounded-md capitalize transition-colors ${
+                className={`px-2.5 py-1 rounded-md capitalize transition-colors cursor-pointer ${
                   selectedBrand === brand
-                    ? 'bg-[#1C1C24] text-white font-medium shadow-xs'
-                    : 'text-[#7A7A8C] hover:text-white'
+                    ? 'bg-white text-zinc-900 border border-zinc-200/80 dark:bg-[#1C1C24] dark:text-white dark:border-white/10 font-semibold shadow-xs'
+                    : 'text-zinc-600 dark:text-[#7A7A8C] hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
                 {brand}
@@ -206,20 +206,20 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
           </div>
 
           {/* Min Amount Filter */}
-          <div className="flex items-center gap-2 pl-2 border-l border-[#202028]">
-            <span className="text-[#88889C]">Min Amount:</span>
+          <div className="flex items-center gap-2 pl-2 border-l border-zinc-200 dark:border-[#202028]">
+            <span className="text-zinc-500 dark:text-[#88889C]">Min Amount:</span>
             <input
               type="number"
               placeholder="$0.00"
               value={minAmount}
               onChange={(e) => setMinAmount(e.target.value)}
-              className="w-20 bg-[#0E0E11] border border-[#23232A] rounded px-2 py-1 text-white font-mono placeholder-[#505060] focus:outline-none focus:border-[#6366F1]"
+              className="w-20 bg-zinc-50 dark:bg-[#0E0E11] border border-zinc-200 dark:border-[#23232A] rounded-lg px-2 py-1 text-zinc-900 dark:text-white font-mono placeholder-zinc-400 dark:placeholder-[#505060] focus:outline-none focus:border-indigo-500"
             />
           </div>
 
           {/* Date Picker Filter */}
-          <div className="flex items-center gap-2 pl-2 border-l border-[#202028]">
-            <span className="text-[#88889C]">Date:</span>
+          <div className="flex items-center gap-2 pl-2 border-l border-zinc-200 dark:border-[#202028]">
+            <span className="text-zinc-500 dark:text-[#88889C]">Date:</span>
             <DatePickerPopover
               selectedDate={selectedDate}
               onSelectDate={handleSelectDate}
@@ -228,14 +228,14 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
           </div>
         </div>
 
-        <div className="text-[11px] text-[#707080] font-mono">
+        <div className="text-[11px] text-zinc-500 dark:text-[#707080] font-mono">
           {isLoading ? (
-            <span className="flex items-center gap-1.5 text-[#909099]">
+            <span className="flex items-center gap-1.5 text-zinc-500 dark:text-[#909099]">
               <RefreshCw className="w-3 h-3 animate-spin" />
               <span>Loading live transactions...</span>
             </span>
           ) : error ? (
-            <span className="text-red-400">Failed to load live data</span>
+            <span className="text-rose-500">Failed to load live data</span>
           ) : (
             <span>Showing {filteredTransactions.length} records matching criteria</span>
           )}

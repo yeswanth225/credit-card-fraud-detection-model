@@ -1,11 +1,12 @@
 import { useState, useCallback, useEffect } from 'react';
+import { apiService } from '../services/api';
 
 const STORAGE_KEY = 'fraudshield_card_controls';
 
 export const DEFAULT_HOME_REGION = 'United States';
 export const DEFAULT_HOME_COUNTRY_CODE = 'US';
 export const ACTIVE_DEMO_CARDHOLDER_NAME = 'Eleanor Vance';
-export const ACTIVE_DEMO_CARDHOLDER_MASKED = '•••• 4821';
+export const ACTIVE_DEMO_CARDHOLDER_MASKED = '•••• 4242';
 
 export interface CardControlsState {
   isCardFrozen: boolean;
@@ -21,7 +22,7 @@ const DEFAULT_STATE: CardControlsState = {
   isCardFrozen: false,
   frozenAt: null,
   freezeReason: null,
-  maskedCard: '•••• 4821',
+  maskedCard: '•••• 4242',
   isGeoLocked: false,
   homeRegion: DEFAULT_HOME_REGION,
   blockedCategories: [], // All categories allowed by default; user chooses to restrict
@@ -30,7 +31,7 @@ const DEFAULT_STATE: CardControlsState = {
 /**
  * useCardControls
  * Sibling hook following the useAdminConfig pattern for managing cardholder
- * security lock (card freeze/unfreeze) with synchronized localStorage persistence.
+ * security lock (card freeze/unfreeze) with synchronized backend SQLite & localStorage persistence.
  */
 export function useCardControls() {
   const [controls, setControls] = useState<CardControlsState>(() => {
@@ -46,6 +47,22 @@ export function useCardControls() {
     return DEFAULT_STATE;
   });
 
+  // Sync from backend card status on mount if in live mode
+  useEffect(() => {
+    if (apiService.getDataMode() === 'live') {
+      apiService.getCardStatus().then((card) => {
+        setControls((prev) => ({
+          ...prev,
+          isCardFrozen: card.is_frozen,
+          freezeReason: card.frozen_reason,
+          maskedCard: `•••• ${card.card_last4 || '4242'}`,
+        }));
+      }).catch(() => {
+        // Fallback to local state if backend call fails
+      });
+    }
+  }, []);
+
   // Persist whenever state changes
   useEffect(() => {
     try {
@@ -58,25 +75,47 @@ export function useCardControls() {
   const toggleFreeze = useCallback((reason?: string) => {
     setControls((prev) => {
       const nextFrozen = !prev.isCardFrozen;
+      const actualReason = nextFrozen ? (reason || 'Manual freeze by cardholder') : null;
+
+      // Sync to backend SQLite database
+      if (apiService.getDataMode() === 'live') {
+        apiService.updateCardFreeze(nextFrozen, actualReason || undefined).catch((err) => {
+          console.warn('Backend card-freeze sync notice:', err);
+        });
+      }
+
       return {
         ...prev,
         isCardFrozen: nextFrozen,
         frozenAt: nextFrozen ? new Date().toISOString() : null,
-        freezeReason: nextFrozen ? (reason || 'Manual freeze by cardholder') : null,
+        freezeReason: actualReason,
       };
     });
   }, []);
 
   const freezeCard = useCallback((reason?: string) => {
+    const actualReason = reason || 'Manual freeze by cardholder';
+    if (apiService.getDataMode() === 'live') {
+      apiService.updateCardFreeze(true, actualReason).catch((err) => {
+        console.warn('Backend card-freeze sync notice:', err);
+      });
+    }
+
     setControls((prev) => ({
       ...prev,
       isCardFrozen: true,
       frozenAt: new Date().toISOString(),
-      freezeReason: reason || 'Manual freeze by cardholder',
+      freezeReason: actualReason,
     }));
   }, []);
 
   const unfreezeCard = useCallback(() => {
+    if (apiService.getDataMode() === 'live') {
+      apiService.updateCardFreeze(false).catch((err) => {
+        console.warn('Backend card-unfreeze sync notice:', err);
+      });
+    }
+
     setControls((prev) => ({
       ...prev,
       isCardFrozen: false,

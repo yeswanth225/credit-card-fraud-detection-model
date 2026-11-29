@@ -132,16 +132,16 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
           duration: prefersReducedMotion.current ? 0.1 : 0.32,
           ease: [0.16, 1, 0.3, 1], // ease-out-expo
         }}
-        className="relative z-10 w-full max-w-md bg-[#131316] border border-[#262634] rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.9)] overflow-hidden"
+        className="relative z-10 w-full max-w-md bg-white dark:bg-[#131316] border border-zinc-200 dark:border-[#262634] rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.15)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.9)] overflow-hidden text-zinc-900 dark:text-white"
       >
         {/* Top Accent Subtly Framed */}
-        <div className="h-1 w-full bg-[#6366F1]" />
+        <div className="h-1 w-full bg-zinc-900 dark:bg-[#6366F1]" />
 
         {/* Dismiss Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 rounded-lg text-[#78788C] hover:text-white hover:bg-[#1E1E26] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#6366F1]"
+          className="absolute top-4 right-4 p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 dark:text-[#78788C] dark:hover:text-white dark:hover:bg-[#1E1E26] transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-[#6366F1]"
           aria-label="Minimize confirmation prompt"
         >
           <X className="w-4 h-4" />
@@ -162,17 +162,17 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                 {/* Header with Circular Countdown Timer */}
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#6366F1] font-semibold flex items-center gap-1.5">
+                    <span className="type-fine-print text-indigo-600 dark:text-[#6366F1] font-semibold flex items-center gap-1.5">
                       <ShieldAlert className="w-3.5 h-3.5" />
                       Two-Way Security Verification
                     </span>
                     <h2
                       id="confirm-modal-title"
-                      className="text-lg font-bold text-white font-heading mt-1"
+                      className="type-tagline text-zinc-900 dark:text-white font-heading mt-1"
                     >
                       Authorize Transaction?
                     </h2>
-                    <p className="text-xs text-[#8A8A9E] mt-0.5">
+                    <p className="type-fine-print text-zinc-500 dark:text-[#8A8A9E] mt-0.5">
                       We detected a new device and location request.
                     </p>
                   </div>
@@ -193,7 +193,8 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                         cy={ringSize / 2}
                         r={radius}
                         fill="none"
-                        stroke="#22222D"
+                        stroke="currentColor"
+                        className="text-zinc-200 dark:text-[#22222D]"
                         strokeWidth={strokeWidth}
                       />
                       {/* Animated foreground ring depleting clockwise */}
@@ -214,24 +215,24 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                     {/* Seconds remaining centered */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-center select-none">
                       <span
-                        className="font-heading text-lg font-bold text-white leading-none"
+                        className="font-heading text-lg font-semibold text-zinc-900 dark:text-white leading-none"
                         style={{ color: timerColor }}
                       >
                         {secondsRemaining}s
                       </span>
-                      <span className="text-[9px] uppercase font-mono text-[#78788C] tracking-tight mt-0.5">
-                        LEFT
+                      <span className="text-[10px] text-zinc-400 dark:text-[#78788C] mt-0.5">
+                        left
                       </span>
                     </div>
                   </div>
                 </div>
 
-                {/* Amount Display (Large, Poppins, Prominent) */}
-                <div className="p-4 rounded-xl bg-[#17171E] border border-[#242432] text-center space-y-1">
-                  <span className="text-[11px] text-[#808096] uppercase tracking-wider font-mono">
+                {/* Amount Display (Large, Prominent) */}
+                <div className="p-4 rounded-xl bg-zinc-50 dark:bg-[#17171E] border border-zinc-200 dark:border-[#242432] text-center space-y-1">
+                  <span className="type-fine-print text-zinc-500 dark:text-[#808096] font-semibold">
                     Requested Charge Amount
                   </span>
-                  <div className="font-heading text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                  <div className="type-display-md font-heading text-zinc-900 dark:text-white">
                     {formatINR(transaction.amount)}
                   </div>
                 </div>
@@ -239,46 +240,46 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                 {/* Transaction Metadata: Merchant + Logo, Location, Device */}
                 <div className="space-y-2.5 text-xs">
                   {/* Merchant & Logo Placeholder */}
-                  <div className="flex items-center gap-3 p-3 rounded-xl bg-[#17171E] border border-[#242430]">
-                    <div className="w-10 h-10 rounded-lg bg-[#22222E] border border-[#2F2F40] flex items-center justify-center text-[#6366F1] font-heading font-bold text-sm shrink-0">
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-zinc-50 dark:bg-[#17171E] border border-zinc-200 dark:border-[#242430]">
+                    <div className="w-10 h-10 rounded-lg bg-zinc-900 dark:bg-[#22222E] border border-zinc-800 dark:border-[#2F2F40] flex items-center justify-center text-white dark:text-[#6366F1] font-heading font-bold text-sm shrink-0 shadow-xs">
                       {transaction.merchant.name.charAt(0)}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-white truncate text-sm">
+                      <p className="font-semibold text-zinc-900 dark:text-white truncate text-sm">
                         {transaction.merchant.name}
                       </p>
-                      <p className="text-[#88889C] truncate text-xs">
+                      <p className="text-zinc-500 dark:text-[#88889C] truncate text-xs">
                         {transaction.merchant.category}
                       </p>
                     </div>
                   </div>
 
                   {/* Location & Device */}
-                  <div className="grid grid-cols-2 gap-2 text-[#9A9AB0]">
-                    <div className="p-2.5 rounded-lg bg-[#16161D] border border-[#22222D] space-y-0.5">
-                      <span className="text-[10px] text-[#707084] font-medium flex items-center gap-1">
-                        <MapPin className="w-3 h-3 text-[#6366F1]" />
+                  <div className="grid grid-cols-2 gap-2 text-zinc-600 dark:text-[#9A9AB0]">
+                    <div className="p-2.5 rounded-lg bg-zinc-100/70 dark:bg-[#16161D] border border-zinc-200 dark:border-[#22222D] space-y-0.5">
+                      <span className="text-[10px] text-zinc-500 dark:text-[#707084] font-medium flex items-center gap-1">
+                        <MapPin className="w-3 h-3 text-indigo-600 dark:text-[#6366F1]" />
                         Origin Location
                       </span>
-                      <p className="text-white font-medium truncate text-[11px]">
+                      <p className="text-zinc-900 dark:text-white font-medium truncate text-[11px]">
                         {location.city}, {location.country}
                       </p>
                     </div>
 
-                    <div className="p-2.5 rounded-lg bg-[#16161D] border border-[#22222D] space-y-0.5">
-                      <span className="text-[10px] text-[#707084] font-medium flex items-center gap-1">
-                        <Laptop className="w-3 h-3 text-[#6366F1]" />
+                    <div className="p-2.5 rounded-lg bg-zinc-100/70 dark:bg-[#16161D] border border-zinc-200 dark:border-[#22222D] space-y-0.5">
+                      <span className="text-[10px] text-zinc-500 dark:text-[#707084] font-medium flex items-center gap-1">
+                        <Laptop className="w-3 h-3 text-indigo-600 dark:text-[#6366F1]" />
                         Device Used
                       </span>
-                      <p className="text-white font-medium truncate text-[11px]">
+                      <p className="text-zinc-900 dark:text-white font-medium truncate text-[11px]">
                         {transaction.deviceType.split('(')[0] || 'Unknown Device'}
                       </p>
                     </div>
                   </div>
 
                   {/* One-line Risk Summary */}
-                  <div className="p-3 rounded-lg bg-[#F59E0B]/10 border border-[#F59E0B]/25 flex items-start gap-2 text-[#E8C274]">
-                    <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#F59E0B]" />
+                  <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-start gap-2 text-amber-800 dark:text-[#E8C274]">
+                    <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-600 dark:text-[#F59E0B]" />
                     <p className="text-[11px] leading-relaxed">
                       {getRiskSummary()}
                     </p>
@@ -291,7 +292,7 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                     ref={denyBtnRef}
                     type="button"
                     onClick={onDeny}
-                    className="w-full py-3 px-4 rounded-xl border-2 border-[#EF4444]/40 hover:bg-[#EF4444]/10 active:scale-[0.98] text-[#EF4444] text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-[#EF4444]"
+                    className="w-full py-3 px-4 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-transparent dark:border-[#EF4444]/40 dark:hover:bg-[#EF4444]/10 dark:text-[#EF4444] active:scale-[0.98] text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#EF4444]"
                   >
                     <ShieldX className="w-4 h-4" />
                     <span>No, block this</span>
@@ -301,7 +302,7 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                     ref={approveBtnRef}
                     type="button"
                     onClick={onApprove}
-                    className="w-full py-3 px-4 rounded-xl bg-[#6366F1] hover:bg-[#5254E0] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold transition-all shadow-lg shadow-[#6366F1]/25 cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-[#6366F1]"
+                    className="w-full py-3 px-4 rounded-xl bg-zinc-900 hover:bg-black text-white dark:bg-[#6366F1] dark:hover:bg-[#5254E0] active:scale-[0.98] text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer flex items-center justify-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-[#6366F1]"
                   >
                     <ShieldCheck className="w-4 h-4" />
                     <span>Yes, this was me</span>
@@ -335,15 +336,15 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-xl font-bold text-white font-heading">
+                  <h3 className="type-tagline text-zinc-900 dark:text-white font-heading">
                     Transaction Approved
                   </h3>
-                  <p className="text-xs text-[#8E8EA2] max-w-xs mx-auto">
+                  <p className="type-caption text-zinc-500 dark:text-[#8E8EA2] max-w-xs mx-auto">
                     Biometric cardholder confirmation received. Payment has cleared and settled.
                   </p>
                 </div>
 
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22C55E]/10 border border-[#22C55E]/30 text-xs text-[#22C55E] font-medium">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#22C55E]/10 border border-[#22C55E]/30 type-fine-print text-[#22C55E] font-semibold">
                   <span>Authorized: {formatINR(transaction.amount)}</span>
                 </div>
               </motion.div>
@@ -374,15 +375,15 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-xl font-bold text-white font-heading">
+                  <h3 className="type-tagline text-zinc-900 dark:text-white font-heading">
                     Transaction Blocked
                   </h3>
-                  <p className="text-xs text-[#8E8EA2] max-w-xs mx-auto">
+                  <p className="type-caption text-zinc-500 dark:text-[#8E8EA2] max-w-xs mx-auto">
                     We&apos;ve flagged this transaction for security review. Your card is temporarily protected.
                   </p>
                 </div>
 
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EF4444]/10 border border-[#EF4444]/30 text-xs text-[#EF4444] font-medium">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EF4444]/10 border border-[#EF4444]/30 type-fine-print text-[#EF4444] font-semibold">
                   <span>Card Shield Active</span>
                 </div>
               </motion.div>
@@ -397,14 +398,14 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                 className="py-10 text-center space-y-4"
               >
                 <div className="w-16 h-16 rounded-full bg-[#F59E0B]/15 border-2 border-[#F59E0B] mx-auto flex items-center justify-center text-[#F59E0B]">
-                  <Clock className="w-8 h-8 animate-pulse" />
+                  <Clock className="w-8 h-8" />
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-xl font-bold text-white font-heading">
+                  <h3 className="type-tagline text-zinc-900 dark:text-white font-heading">
                     Confirmation Expired
                   </h3>
-                  <p className="text-xs text-[#8E8EA2] max-w-xs mx-auto">
+                  <p className="type-caption text-zinc-500 dark:text-[#8E8EA2] max-w-xs mx-auto">
                     No response received within verification window. Transaction declined for your safety.
                   </p>
                 </div>

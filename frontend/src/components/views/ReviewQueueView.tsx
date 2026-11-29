@@ -23,7 +23,6 @@ import {
   Filter,
   CreditCard,
   Clock,
-  Sparkles,
   Command,
   ChevronDown,
   Layers,
@@ -253,23 +252,23 @@ export const ReviewQueueView: React.FC<ReviewQueueViewProps> = ({
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-3">
-              <h1 className="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <div className="flex items-center gap-3 flex-wrap">
+              <h1 className="type-display-md text-zinc-900 dark:text-white">
                 Analyst Review Queue
               </h1>
-              <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30">
-                <span className="w-2 h-2 rounded-full bg-[#F59E0B] animate-pulse" />
+              <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full type-fine-print font-mono font-semibold bg-amber-500/15 text-amber-700 dark:text-[#F59E0B] border border-amber-500/30">
+                <span className="w-2 h-2 rounded-full bg-amber-500" />
                 {activeQueue.length} Awaiting Review
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-[#88889C] mt-1">
+            <p className="text-[15px] sm:text-[17px] leading-[1.44] tracking-[-0.022em] text-zinc-500 dark:text-[#88889C] mt-1.5">
               Ambiguous authorization triage. Review verdicts calibrate automated policy and ground-truth telemetry.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-mono text-[#78788C]">
-            <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#131317] border border-[#21212B]">
-              <Clock className="w-3.5 h-3.5 text-[#6366F1]" />
+          <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 dark:text-[#78788C]">
+            <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-[#131317] border border-zinc-200 dark:border-[#21212B] shadow-xs">
+              <Clock className="w-3.5 h-3.5 text-indigo-600 dark:text-[#6366F1]" />
               SLA: &lt;45m target
             </span>
           </div>
@@ -285,17 +284,17 @@ export const ReviewQueueView: React.FC<ReviewQueueViewProps> = ({
       {/* Main Review Queue Workspace */}
       <div className="space-y-4">
         {/* List Controls & Filter Strip */}
-        <div className="rounded-xl bg-[#131316] border border-[#21212A] p-3 sm:p-4 space-y-3">
+        <div className="rounded-xl bg-white dark:bg-[#131316] border border-zinc-200 dark:border-[#21212A] p-3 sm:p-4 space-y-3 shadow-xs">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             {/* Search Input */}
             <div className="relative flex-1">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#707084]" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-[#707084]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter queue by merchant, transaction ID, cardholder, or category..."
-                className="w-full bg-[#0E0E12] border border-[#202028] rounded-lg pl-9 pr-3 py-2 text-xs sm:text-sm text-white placeholder-[#606070] focus:outline-none focus:border-[#6366F1] transition-colors"
+                className="w-full bg-zinc-50 dark:bg-[#0E0E12] border border-zinc-200 dark:border-[#202028] rounded-lg pl-9 pr-3 py-2 text-xs sm:text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-[#606070] focus:outline-none focus:border-zinc-900 dark:focus:border-[#6366F1] transition-colors"
               />
             </div>
 
@@ -304,10 +303,10 @@ export const ReviewQueueView: React.FC<ReviewQueueViewProps> = ({
               <button
                 type="button"
                 onClick={() => setFilterCategory('all')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer shrink-0 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer shrink-0 shadow-xs border ${
                   filterCategory === 'all'
-                    ? 'bg-[#6366F1] text-white'
-                    : 'bg-[#181822] text-[#8E8EA2] hover:text-white border border-[#232330]'
+                    ? 'bg-zinc-100 text-zinc-900 border-zinc-300 dark:bg-[#6366F1] dark:text-white dark:border-[#6366F1] font-semibold'
+                    : 'bg-white text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 border-zinc-200 dark:bg-[#181822] dark:text-[#8E8EA2] dark:hover:text-white dark:border-[#232330]'
                 }`}
               >
                 All Items ({activeQueue.length})
@@ -315,10 +314,10 @@ export const ReviewQueueView: React.FC<ReviewQueueViewProps> = ({
               <button
                 type="button"
                 onClick={() => setFilterCategory('high-risk')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer shrink-0 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer shrink-0 shadow-xs border ${
                   filterCategory === 'high-risk'
-                    ? 'bg-[#EF4444] text-white'
-                    : 'bg-[#181822] text-[#8E8EA2] hover:text-white border border-[#232330]'
+                    ? 'bg-rose-600 text-white border-rose-600'
+                    : 'bg-white text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 border-zinc-200 dark:bg-[#181822] dark:text-[#8E8EA2] dark:hover:text-white dark:border-[#232330]'
                 }`}
               >
                 High Risk (&gt;60)
@@ -326,10 +325,10 @@ export const ReviewQueueView: React.FC<ReviewQueueViewProps> = ({
               <button
                 type="button"
                 onClick={() => setFilterCategory('medium-risk')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer shrink-0 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer shrink-0 shadow-xs border ${
                   filterCategory === 'medium-risk'
-                    ? 'bg-[#F59E0B] text-black font-semibold'
-                    : 'bg-[#181822] text-[#8E8EA2] hover:text-white border border-[#232330]'
+                    ? 'bg-amber-500 text-black border-amber-500 font-semibold'
+                    : 'bg-white text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 border-zinc-200 dark:bg-[#181822] dark:text-[#8E8EA2] dark:hover:text-white dark:border-[#232330]'
                 }`}
               >
                 Medium Risk (40-60)
@@ -337,10 +336,10 @@ export const ReviewQueueView: React.FC<ReviewQueueViewProps> = ({
               <button
                 type="button"
                 onClick={() => setFilterCategory('high-value')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer shrink-0 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer shrink-0 shadow-xs border ${
                   filterCategory === 'high-value'
-                    ? 'bg-[#818CF8] text-white'
-                    : 'bg-[#181822] text-[#8E8EA2] hover:text-white border border-[#232330]'
+                    ? 'bg-indigo-600 text-white border-indigo-600'
+                    : 'bg-white text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 border-zinc-200 dark:bg-[#181822] dark:text-[#8E8EA2] dark:hover:text-white dark:border-[#232330]'
                 }`}
               >
                 High Value (&gt;$1,000)
@@ -349,10 +348,10 @@ export const ReviewQueueView: React.FC<ReviewQueueViewProps> = ({
           </div>
 
           {/* Sub-row: Sort Controls & Urgency Legend */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#1C1C24] text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-zinc-200 dark:border-[#1C1C24] text-xs">
             {/* Sort Options */}
-            <div className="flex items-center gap-2 text-[#88889C]">
-              <span className="text-[11px] uppercase font-mono text-[#6A6A7E]">Sort:</span>
+            <div className="flex items-center gap-2 text-zinc-600 dark:text-[#88889C]">
+              <span className="text-xs font-medium text-zinc-400 dark:text-[#6A6A7E]">Sort:</span>
               <button
                 type="button"
                 onClick={() => {
@@ -365,12 +364,12 @@ export const ReviewQueueView: React.FC<ReviewQueueViewProps> = ({
                 }}
                 className={`flex items-center gap-1 px-2.5 py-1 rounded transition-colors cursor-pointer ${
                   sortField === 'waitTime'
-                    ? 'bg-[#1C1C28] text-white font-medium border border-[#2D2D3E]'
-                    : 'hover:text-white'
+                    ? 'bg-zinc-100 text-zinc-900 border border-zinc-200/80 dark:bg-[#1C1C28] dark:text-white font-semibold dark:border-[#2D2D3E] shadow-xs'
+                    : 'hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
                 <span>Wait Time</span>
-                <ArrowUpDown className="w-3 h-3 text-[#6366F1]" />
+                <ArrowUpDown className="w-3 h-3 text-indigo-500 dark:text-[#6366F1]" />
               </button>
 
               <button
@@ -385,12 +384,12 @@ export const ReviewQueueView: React.FC<ReviewQueueViewProps> = ({
                 }}
                 className={`flex items-center gap-1 px-2.5 py-1 rounded transition-colors cursor-pointer ${
                   sortField === 'riskScore'
-                    ? 'bg-[#1C1C28] text-white font-medium border border-[#2D2D3E]'
-                    : 'hover:text-white'
+                    ? 'bg-zinc-100 text-zinc-900 border border-zinc-200/80 dark:bg-[#1C1C28] dark:text-white font-semibold dark:border-[#2D2D3E] shadow-xs'
+                    : 'hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
                 <span>Risk Score</span>
-                <ArrowUpDown className="w-3 h-3 text-[#6366F1]" />
+                <ArrowUpDown className="w-3 h-3 text-indigo-500 dark:text-[#6366F1]" />
               </button>
 
               <button
@@ -405,17 +404,17 @@ export const ReviewQueueView: React.FC<ReviewQueueViewProps> = ({
                 }}
                 className={`flex items-center gap-1 px-2.5 py-1 rounded transition-colors cursor-pointer ${
                   sortField === 'amount'
-                    ? 'bg-[#1C1C28] text-white font-medium border border-[#2D2D3E]'
-                    : 'hover:text-white'
+                    ? 'bg-zinc-100 text-zinc-900 border border-zinc-200/80 dark:bg-[#1C1C28] dark:text-white font-semibold dark:border-[#2D2D3E] shadow-xs'
+                    : 'hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
                 <span>Amount</span>
-                <ArrowUpDown className="w-3 h-3 text-[#6366F1]" />
+                <ArrowUpDown className="w-3 h-3 text-indigo-500 dark:text-[#6366F1]" />
               </button>
             </div>
 
             {/* Urgency Legend & Tip */}
-            <div className="flex items-center gap-3 text-[11px] text-[#7A7A8E]">
+            <div className="flex items-center gap-3 text-[11px] text-zinc-500 dark:text-[#7A7A8E]">
               <div className="hidden sm:flex items-center gap-2 font-mono text-[10px]">
                 <span className="flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" /> &gt;35m Urgent
@@ -427,7 +426,7 @@ export const ReviewQueueView: React.FC<ReviewQueueViewProps> = ({
                   <span className="w-1.5 h-1.5 rounded-full bg-[#818CF8]" /> &lt;15m Normal
                 </span>
               </div>
-              <span className="text-[11px] text-[#8E8EA2] hidden md:inline">
+              <span className="text-[11px] text-zinc-500 dark:text-[#8E8EA2] hidden md:inline">
                 Click any case to inspect in modal
               </span>
             </div>
@@ -436,14 +435,14 @@ export const ReviewQueueView: React.FC<ReviewQueueViewProps> = ({
 
         {/* Queue Items List */}
         {displayedQueue.length === 0 ? (
-          <div className="p-12 text-center rounded-2xl bg-[#131316] border border-[#22222A] space-y-3">
+          <div className="p-12 text-center rounded-2xl bg-white dark:bg-[#131316] border border-zinc-200 dark:border-[#22222A] space-y-3 shadow-xs">
             <div className="w-12 h-12 rounded-full bg-[#22C55E]/10 border border-[#22C55E]/20 text-[#22C55E] flex items-center justify-center mx-auto">
               <CheckCircle className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-semibold text-white font-heading">
+            <h3 className="text-base font-semibold text-zinc-900 dark:text-white font-heading">
               Review Queue Cleared
             </h3>
-            <p className="text-xs sm:text-sm text-[#808092] max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-zinc-500 dark:text-[#808092] max-w-md mx-auto">
               All flagged authorizations have been investigated and resolved. Inbound flags will appear as risk models identify anomalous activity.
             </p>
           </div>

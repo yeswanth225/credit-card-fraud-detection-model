@@ -9,7 +9,7 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from 'recharts';
-import { Zap, ShieldCheck, ShieldAlert, Sparkles } from 'lucide-react';
+import { Zap, ShieldCheck, ShieldAlert } from 'lucide-react';
 import {
   VELOCITY_TESTING_DATA,
   TOTAL_VELOCITY_ATTEMPTS_BLOCKED,
@@ -99,8 +99,8 @@ export const VelocityTestingBlocksChart: React.FC<VelocityTestingBlocksChartProp
 
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-bold text-white uppercase tracking-wider">
-              Prevention, Not Just Detection
+            <span className="text-xs font-semibold text-white">
+              Prevention, not just detection
             </span>
             <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#22C55E]/15 text-[#22C55E] font-semibold">
               Edge Defense

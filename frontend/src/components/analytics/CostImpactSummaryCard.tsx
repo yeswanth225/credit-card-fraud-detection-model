@@ -47,7 +47,7 @@ export const CostImpactSummaryCard: React.FC<CostImpactSummaryCardProps> = ({
       {/* Main Net Savings Metric Display */}
       <div className="p-5 rounded-xl bg-gradient-to-br from-[#101017] to-[#0B0B0F] border border-[#22222E] flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
-          <span className="text-xs font-mono font-semibold text-[#8E8EA2] uppercase tracking-wider">
+          <span className="text-xs font-medium text-[#8E8EA2]">
             Estimated Net Savings This Month
           </span>
           <div className="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-white tracking-tight flex items-baseline gap-2">

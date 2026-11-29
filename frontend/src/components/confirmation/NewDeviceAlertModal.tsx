@@ -13,22 +13,28 @@ import {
 import { DeviceRecord } from '../../hooks/useDeviceSession';
 
 interface NewDeviceAlertModalProps {
-  isOpen: boolean;
+  isOpen?: boolean;
   device: DeviceRecord | null;
   accountHomeRegion: string;
   onApprove: () => void;
-  onRevoke: () => void;
-  onDismiss: () => void;
+  onRevoke?: () => void;
+  onDeny?: () => void;
+  onDismiss?: () => void;
+  onClose?: () => void;
 }
 
 export const NewDeviceAlertModal: React.FC<NewDeviceAlertModalProps> = ({
-  isOpen,
+  isOpen = true,
   device,
   accountHomeRegion,
   onApprove,
   onRevoke,
+  onDeny,
   onDismiss,
+  onClose,
 }) => {
+  const handleRevoke = onRevoke || onDeny || (() => {});
+  const handleDismiss = onDismiss || onClose || (() => {});
   const modalRef = useRef<HTMLDivElement>(null);
   const approveBtnRef = useRef<HTMLButtonElement>(null);
   const revokeBtnRef = useRef<HTMLButtonElement>(null);
@@ -49,7 +55,7 @@ export const NewDeviceAlertModal: React.FC<NewDeviceAlertModalProps> = ({
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onDismiss();
+        handleDismiss();
         return;
       }
 
@@ -69,7 +75,7 @@ export const NewDeviceAlertModal: React.FC<NewDeviceAlertModalProps> = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onDismiss]);
+  }, [isOpen, handleDismiss]);
 
   if (!isOpen || !device) return null;
 
@@ -93,21 +99,21 @@ export const NewDeviceAlertModal: React.FC<NewDeviceAlertModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 12 }}
         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full max-w-lg rounded-2xl bg-white border border-zinc-200 p-8 shadow-2xl space-y-8 text-zinc-900"
+        className="relative w-full max-w-lg rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.08] p-8 shadow-2xl space-y-8 text-zinc-900 dark:text-white"
       >
         {/* Header & Close Button */}
-        <div className="flex items-start justify-between gap-4 border-b border-zinc-200 pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-zinc-200 dark:border-white/[0.08] pb-4">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
               <ShieldAlert className="w-6 h-6 stroke-[2.2]" />
             </div>
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-amber-600 font-semibold block">
+              <span className="type-fine-print text-amber-600 dark:text-amber-400 font-semibold block">
                 Security Alert • Browser Session
               </span>
               <h2
                 id="new-device-modal-title"
-                className="text-lg font-bold font-heading text-zinc-900 tracking-tight"
+                className="type-tagline font-heading text-zinc-900 dark:text-white"
               >
                 New Browser Session Detected
               </h2>
@@ -116,8 +122,8 @@ export const NewDeviceAlertModal: React.FC<NewDeviceAlertModalProps> = ({
 
           <button
             type="button"
-            onClick={onDismiss}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-600 hover:bg-zinc-100 transition-colors cursor-pointer"
+            onClick={handleDismiss}
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-600 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
             aria-label="Dismiss alert"
           >
             <X className="w-5 h-5" />
@@ -125,47 +131,47 @@ export const NewDeviceAlertModal: React.FC<NewDeviceAlertModalProps> = ({
         </div>
 
         {/* Explainer Body */}
-        <p id="new-device-modal-desc" className="text-sm text-zinc-600 leading-relaxed">
+        <p id="new-device-modal-desc" className="type-body text-zinc-600 dark:text-[#909099]">
           Your account was just accessed from a browser session not recognized in your trusted device registry.
         </p>
 
         {/* Real Device Information Card */}
-        <div className="rounded-xl bg-zinc-50 border border-zinc-200 p-5 space-y-4 text-xs sm:text-sm">
-          <div className="flex items-center justify-between border-b border-zinc-200 pb-3">
-            <span className="text-zinc-600 font-medium flex items-center gap-2">
+        <div className="rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.06] p-5 space-y-4 text-xs sm:text-sm">
+          <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.06] pb-3">
+            <span className="text-zinc-600 dark:text-[#909099] font-medium flex items-center gap-2">
               <Laptop className="w-4 h-4 text-blue-500" />
               Browser & Platform:
             </span>
-            <span className="font-semibold text-zinc-900 font-mono">{device.label}</span>
+            <span className="font-semibold text-zinc-900 dark:text-white font-mono">{device.label}</span>
           </div>
 
-          <div className="flex items-center justify-between border-b border-zinc-200 pb-3">
-            <span className="text-zinc-600 font-medium flex items-center gap-2">
+          <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.06] pb-3">
+            <span className="text-zinc-600 dark:text-[#909099] font-medium flex items-center gap-2">
               <Clock className="w-4 h-4 text-zinc-400" />
               Session Login Time:
             </span>
-            <span className="font-mono text-zinc-900">{formattedTime}</span>
+            <span className="font-mono text-zinc-900 dark:text-white">{formattedTime}</span>
           </div>
 
-          <div className="flex items-center justify-between border-b border-zinc-200 pb-3">
-            <span className="text-zinc-600 font-medium flex items-center gap-2">
+          <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.06] pb-3">
+            <span className="text-zinc-600 dark:text-[#909099] font-medium flex items-center gap-2">
               <Globe className="w-4 h-4 text-emerald-500" />
               Account Home Region:
             </span>
-            <span className="font-mono text-zinc-900">{accountHomeRegion} (Demo)</span>
+            <span className="font-mono text-zinc-900 dark:text-white">{accountHomeRegion} (Demo)</span>
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-zinc-600 font-medium">Session Token:</span>
-            <span className="font-mono text-xs text-zinc-500 truncate max-w-[190px]">
+            <span className="text-zinc-600 dark:text-[#909099] font-medium">Session Token:</span>
+            <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400 truncate max-w-[190px]">
               {device.deviceId}
             </span>
           </div>
         </div>
 
         {/* Demo Limitation Notice */}
-        <div className="flex items-start gap-2 p-4 rounded-lg bg-zinc-100 border border-zinc-200 text-xs text-zinc-600 leading-snug">
-          <Info className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2 p-4 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/5 text-xs text-zinc-600 dark:text-zinc-400 leading-snug">
+          <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
           <span>
             This alert recognizes the local browser storage session. Revoking access clears your active demo authentication session.
           </span>
@@ -177,8 +183,8 @@ export const NewDeviceAlertModal: React.FC<NewDeviceAlertModalProps> = ({
           <button
             ref={revokeBtnRef}
             type="button"
-            onClick={onRevoke}
-            className="w-full py-3 px-4 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 active:scale-[0.98] text-red-600 text-sm font-semibold transition-all duration-150 cursor-pointer flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-red-500 shadow-sm"
+            onClick={handleRevoke}
+            className="w-full py-3 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 dark:bg-red-500/10 dark:hover:bg-red-500/20 dark:border-red-500/30 dark:text-red-400 active:scale-[0.98] text-sm font-semibold transition-all duration-150 cursor-pointer flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-rose-500 shadow-xs"
           >
             <LogOut className="w-4 h-4 stroke-[2.2]" />
             <span>This wasn't me — revoke access</span>
@@ -189,7 +195,7 @@ export const NewDeviceAlertModal: React.FC<NewDeviceAlertModalProps> = ({
             ref={approveBtnRef}
             type="button"
             onClick={onApprove}
-            className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-sm font-semibold transition-all duration-150 shadow-sm shadow-blue-600/20 cursor-pointer flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full py-3 px-4 rounded-xl bg-zinc-900 hover:bg-black text-white dark:bg-blue-600 dark:hover:bg-blue-700 active:scale-[0.98] text-sm font-semibold transition-all duration-150 shadow-xs cursor-pointer flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-blue-600"
           >
             <ShieldCheck className="w-4 h-4" />
             <span>That was me</span>

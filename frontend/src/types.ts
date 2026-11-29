@@ -77,6 +77,8 @@ export interface Transaction {
   amount: number;
   currency: string;
   status: TransactionStatus;
+  decisionLocked?: boolean;
+  reviewed?: boolean;
   riskScore: number; // 0 to 100
   rawFraudProbability?: number; // Raw XGBoost probability score [0.0, 1.0] from backend
   corroborationScore?: number; // 0 to 100
@@ -133,6 +135,7 @@ export type NavTab =
   | 'dashboard'
   | 'card-security'
   | 'fraud-alerts'
+  | 'fraud-investigation'
   | 'transactions'
   | 'security-center'
   | 'analytics'

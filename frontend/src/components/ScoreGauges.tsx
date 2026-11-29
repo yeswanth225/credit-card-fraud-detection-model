@@ -113,17 +113,17 @@ export const ScoreGauges: React.FC<ScoreGaugesProps> = ({
   const decisionBadge = getDecisionMatrixOutcome(riskScore, corroborationScore, status);
 
   return (
-    <div className="rounded-xl bg-[#131316] border border-[#22222B] p-5 space-y-4">
+    <div className="rounded-xl bg-zinc-50 dark:bg-[#131316] border border-zinc-200 dark:border-[#22222B] p-5 space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-heading font-semibold text-sm text-white tracking-wide">
+          <h3 className="type-body-strong font-heading text-zinc-900 dark:text-white">
             Dual Telemetry Score Gauges
           </h3>
-          <p className="text-[11px] text-[#7A7A8E]">
+          <p className="type-fine-print text-zinc-500 dark:text-[#7A7A8E] mt-0.5">
             Real-time multi-dimensional risk vs. behavioral corroboration index
           </p>
         </div>
-        <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#181820] border border-[#282834] text-[10px] text-[#8E8EA0] font-mono">
+        <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-zinc-200/70 dark:bg-[#181820] border border-zinc-300/60 dark:border-[#282834] type-micro-legal text-zinc-600 dark:text-[#8E8EA0] font-mono">
           <span>0 – 100 INDEX</span>
         </div>
       </div>
@@ -132,7 +132,7 @@ export const ScoreGauges: React.FC<ScoreGaugesProps> = ({
       <div className="grid grid-cols-2 gap-4 pt-1">
         {/* Risk Score Gauge */}
         <div
-          className="flex flex-col items-center justify-center p-4 rounded-2xl bg-[#0E0E12] border border-white/[0.04] relative overflow-hidden"
+          className="flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.04] relative overflow-hidden"
           role="meter"
           aria-valuenow={riskScore}
           aria-valuemin={0}
@@ -154,7 +154,7 @@ export const ScoreGauges: React.FC<ScoreGaugesProps> = ({
                 cy={size / 2}
                 r={radius}
                 fill="none"
-                stroke="#18181D"
+                className="stroke-zinc-200 dark:stroke-[#18181D]"
                 strokeWidth={strokeWidth}
               />
               {/* Dynamic Animated Value Fill */}
@@ -175,23 +175,23 @@ export const ScoreGauges: React.FC<ScoreGaugesProps> = ({
             {/* Centered Numeric Value */}
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center select-none pointer-events-none">
               <span
-                className="font-heading text-3xl font-bold tracking-tight text-white"
+                className="font-heading text-[32px] leading-none font-semibold tracking-[-0.025em] text-zinc-900 dark:text-white"
                 aria-hidden="true"
               >
                 {displayedRisk}
               </span>
-              <span className="text-[10px] font-mono text-[#5E5E68] uppercase tracking-wider mt-0.5">
+              <span className="type-fine-print font-mono text-zinc-400 dark:text-[#5E5E68] mt-1">
                 / 100
               </span>
             </div>
           </div>
 
           <div className="mt-3 text-center space-y-0.5">
-            <div className="flex items-center justify-center gap-1.5 text-xs font-medium text-white">
-              <ShieldAlert className="w-3.5 h-3.5 text-red-400" />
+            <div className="flex items-center justify-center gap-1.5 type-fine-print font-semibold text-zinc-900 dark:text-white">
+              <ShieldAlert className="w-3.5 h-3.5 text-red-500 dark:text-red-400" />
               <span>Risk Score</span>
             </div>
-            <p className="text-[11px] font-medium" style={{ color: riskColor.stroke }}>
+            <p className="type-fine-print font-semibold" style={{ color: riskColor.stroke }}>
               {riskColor.label}
             </p>
           </div>
@@ -199,7 +199,7 @@ export const ScoreGauges: React.FC<ScoreGaugesProps> = ({
 
         {/* Corroboration Score Gauge */}
         <div
-          className="flex flex-col items-center justify-center p-4 rounded-2xl bg-[#0E0E12] border border-white/[0.04] relative overflow-hidden"
+          className="flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.04] relative overflow-hidden"
           role="meter"
           aria-valuenow={corroborationScore}
           aria-valuemin={0}
@@ -221,7 +221,7 @@ export const ScoreGauges: React.FC<ScoreGaugesProps> = ({
                 cy={size / 2}
                 r={radius}
                 fill="none"
-                stroke="#18181D"
+                className="stroke-zinc-200 dark:stroke-[#18181D]"
                 strokeWidth={strokeWidth}
               />
               {/* Dynamic Animated Value Fill */}
@@ -242,20 +242,20 @@ export const ScoreGauges: React.FC<ScoreGaugesProps> = ({
             {/* Centered Numeric Value */}
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center select-none pointer-events-none">
               <span
-                className="font-heading text-3xl font-bold tracking-tight text-white"
+                className="font-heading text-[32px] leading-none font-semibold tracking-[-0.025em] text-zinc-900 dark:text-white"
                 aria-hidden="true"
               >
                 {displayedCorroboration}
               </span>
-              <span className="text-[10px] font-mono text-[#5E5E68] uppercase tracking-wider mt-0.5">
+              <span className="type-fine-print font-mono text-zinc-400 dark:text-[#5E5E68] mt-1">
                 / 100
               </span>
             </div>
           </div>
 
           <div className="mt-3 text-center space-y-0.5">
-            <div className="flex items-center justify-center gap-1.5 text-xs font-medium text-white">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="flex items-center justify-center gap-1.5 type-fine-print font-semibold text-zinc-900 dark:text-white">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
               <span>Corroboration</span>
             </div>
             <p className="text-[11px] font-medium" style={{ color: corrobColor.stroke }}>
@@ -274,12 +274,12 @@ export const ScoreGauges: React.FC<ScoreGaugesProps> = ({
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-medium ${decisionBadge.badgeStyle}`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-current" />
             <span>{decisionBadge.text}</span>
           </motion.div>
         ) : (
           <div className="h-8 flex items-center justify-center">
-            <span className="text-xs text-[#6A6A7C] italic animate-pulse">
+            <span className="text-xs text-[#6A6A7C]">
               Computing matrix consensus...
             </span>
           </div>

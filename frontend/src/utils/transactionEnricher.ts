@@ -431,7 +431,7 @@ export function getTransactionTimeline(tx: Transaction): TimelineEvent[] {
       status: 'skipped',
       timestamp: 'Skipped',
       detail: isApproved
-        ? 'Corroboration signals strong; verification challenge bypassed to prevent friction'
+        ? 'Corroboration signals strong; verification challenge skipped to prevent friction'
         : 'Threat score critically high; transaction intercepted immediately without challenge',
     });
     events.push({

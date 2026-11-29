@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Check, RotateCcw, Save, AlertCircle, Sparkles } from 'lucide-react';
+import { Check, RotateCcw, Save, AlertCircle } from 'lucide-react';
 
 interface ApplyChangesBarProps {
   hasUnsavedChanges: boolean;
@@ -59,7 +59,7 @@ export const ApplyChangesBar: React.FC<ApplyChangesBarProps> = ({
                 </div>
               ) : (
                 <div className="w-9 h-9 rounded-xl bg-[#6366F1]/15 border border-[#6366F1]/30 text-[#6366F1] flex items-center justify-center shrink-0">
-                  <AlertCircle className="w-5 h-5 animate-pulse" />
+                  <AlertCircle className="w-5 h-5" />
                 </div>
               )}
 

@@ -91,6 +91,7 @@ export interface TransactionListItem {
   fraud_score: number;
   status: string;
   reviewed?: boolean;
+  decision_locked?: boolean;
   analyst_notes?: string | null;
 }
 
@@ -124,6 +125,62 @@ export interface HealthCheckResponse {
   classical_model: string;
   quantum_models: string;
   database: string;
+}
+
+export interface CardStatusResponse {
+  card_id: string;
+  card_last4: string;
+  card_holder: string;
+  expiry: string;
+  is_frozen: boolean;
+  frozen_reason?: string | null;
+  auto_freeze_on_fraud: boolean;
+  spending_limit: number;
+  international_allowed: boolean;
+  online_payments_allowed: boolean;
+  atm_withdrawals_allowed: boolean;
+  updated_at: string;
+}
+
+export interface SecurityEventItem {
+  id: number;
+  event_id: string;
+  event_type: string;
+  severity: 'info' | 'warning' | 'critical';
+  title: string;
+  description: string;
+  transaction_id?: string | null;
+  timestamp: string;
+}
+
+export interface PreAuthRequest {
+  transaction_id?: string;
+  amount: number;
+  merchant?: string;
+  category?: string;
+  source?: string;
+  idempotency_key?: string;
+  card_id?: string;
+  time_delta?: number;
+  features?: Record<string, number>;
+}
+
+export interface PreAuthResponse {
+  transaction_id: string;
+  amount: number;
+  merchant: string;
+  status: 'approved' | 'hold' | 'pending_verification' | 'declined_frozen';
+  authorization_outcome: 'approved' | 'hold' | 'step_up' | 'declined';
+  risk_level: 'low' | 'medium' | 'high';
+  fraud_probability: number;
+  decision_threshold: number;
+  prediction_certainty: number;
+  card_frozen: boolean;
+  auto_freeze_triggered: boolean;
+  explanation: string;
+  top_contributing_features: Array<{ feature: string; importance: number; value: number }>;
+  security_event_id?: string | null;
+  created_at: string;
 }
 
 export class ApiError extends Error {
@@ -168,13 +225,50 @@ export class FraudShieldApiService {
     return this.baseUrl;
   }
 
+  public getAuthToken(): string | null {
+    try {
+      return sessionStorage.getItem('fraudshield_access_token');
+    } catch {
+      return null;
+    }
+  }
+
+  public getAccessToken(): string | null {
+    return this.getAuthToken();
+  }
+
+  public setAuthSession(token: string, user: Record<string, unknown>): void {
+    try {
+      sessionStorage.setItem('fraudshield_access_token', token);
+      sessionStorage.setItem('fraudshield_user', JSON.stringify(user));
+    } catch {}
+  }
+
+  public clearAuthSession(): void {
+    try {
+      sessionStorage.removeItem('fraudshield_access_token');
+      sessionStorage.removeItem('fraudshield_user');
+    } catch {}
+  }
+
+  public getCurrentUser(): { user_id: string; email: string; full_name: string; role: string; mfa_enabled: boolean } | null {
+    try {
+      const raw = sessionStorage.getItem('fraudshield_user');
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
   private async request<T>(path: string, options: RequestInit = {}, timeoutMs = this.defaultTimeoutMs): Promise<T> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
+    const token = this.getAuthToken();
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
       Accept: 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...((options.headers as Record<string, string>) || {}),
     };
 
@@ -306,6 +400,268 @@ export class FraudShieldApiService {
     return this.request<HealthCheckResponse>('/api/verification/health', {
       method: 'GET',
     }, timeoutMs);
+  }
+
+  /**
+   * Retrieve canonical card status and freeze controls.
+   */
+  public async getCardStatus(cardId = 'card_default'): Promise<CardStatusResponse> {
+    return this.request<CardStatusResponse>(`/api/analyst/card-status?card_id=${encodeURIComponent(cardId)}`, {
+      method: 'GET',
+    });
+  }
+
+  /**
+   * Toggle manual card freeze (canonical source in Card Settings).
+   */
+  public async updateCardFreeze(freeze: boolean, reason?: string, cardId = 'card_default'): Promise<CardStatusResponse> {
+    return this.request<CardStatusResponse>('/api/analyst/card-freeze', {
+      method: 'POST',
+      body: JSON.stringify({ freeze, reason, card_id: cardId }),
+    });
+  }
+
+  /**
+   * Update card security policies (spending limits, auto-freeze).
+   */
+  public async updateCardSettings(settings: Partial<CardStatusResponse>): Promise<CardStatusResponse> {
+    return this.request<CardStatusResponse>('/api/analyst/card-settings', {
+      method: 'POST',
+      body: JSON.stringify(settings),
+    });
+  }
+
+  /**
+   * Fetch recent security events and prevention audit telemetry.
+   */
+  public async getSecurityEvents(limit = 50): Promise<SecurityEventItem[]> {
+    return this.request<SecurityEventItem[]>(`/api/analyst/security-events?limit=${limit}`, {
+      method: 'GET',
+    });
+  }
+
+  /**
+   * Verify and release a held or pending transaction.
+   */
+  public async verifyAndReleaseTransaction(
+    transactionId: string,
+    action: 'approve' | 'reject' = 'approve',
+    notes = 'Verified legitimate by cardholder'
+  ): Promise<{ status: string; transaction_id: string; action: string; new_status: string; message: string }> {
+    return this.request(`/api/analyst/verify-release/${encodeURIComponent(transactionId)}`, {
+      method: 'POST',
+      body: JSON.stringify({ action, notes }),
+    });
+  }
+
+  /**
+   * Evaluate a transaction prior to authorization (pre-auth fraud prevention).
+   */
+  public async evaluatePreAuth(payload: PreAuthRequest): Promise<PreAuthResponse> {
+    return this.request<PreAuthResponse>('/api/verification/pre-auth', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  // ───────── Authentication, MFA, OAuth & Security ─────────
+
+  public async login(email: string, password: string, totp_code?: string): Promise<{
+    status: string;
+    access_token?: string;
+    expires_in?: number;
+    mfa_required: boolean;
+    user: { user_id: string; email: string; full_name: string; role: string; mfa_enabled: boolean };
+  }> {
+    return this.request('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password, ...(totp_code ? { totp_code } : {}) }),
+    });
+  }
+
+  public async logout(): Promise<void> {
+    try {
+      await this.request('/api/auth/logout', { method: 'POST' });
+    } catch {
+      // Ignore network errors on logout; always clear client session
+    } finally {
+      this.clearAuthSession();
+    }
+  }
+
+  public async getAuthProviders(): Promise<{
+    password_auth: boolean;
+    totp_mfa: boolean;
+    oauth_providers: Record<string, { configured: boolean; required_env: string[] }>;
+    hardware_secure_enclave: { supported_in_browser: boolean; note: string };
+  }> {
+    return this.request('/api/auth/providers', { method: 'GET' });
+  }
+
+  public async setupMfa(): Promise<{ mfa_enabled: boolean; secret: string; otpauth_uri: string }> {
+    return this.request('/api/auth/mfa/setup', { method: 'POST' });
+  }
+
+  public async enableMfa(code: string): Promise<{ status: string; mfa_enabled: boolean }> {
+    return this.request('/api/auth/mfa/enable', {
+      method: 'POST',
+      body: JSON.stringify({ code }),
+    });
+  }
+
+  public async disableMfa(code: string): Promise<{ status: string; mfa_enabled: boolean }> {
+    return this.request('/api/auth/mfa/disable', {
+      method: 'POST',
+      body: JSON.stringify({ code }),
+    });
+  }
+
+  public async getLinkedAccounts(): Promise<{ provider_configured: boolean; accounts: any[] }> {
+    return this.request('/api/auth/security/linked-accounts', { method: 'GET' });
+  }
+
+  public async registerLinkedAccount(payload: {
+    provider: string;
+    tokenized_ref: string;
+    institution_name: string;
+    account_mask: string;
+  }): Promise<any> {
+    return this.request('/api/auth/security/linked-accounts', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  public async getPushDevices(): Promise<{ fcm_configured: boolean; devices: any[] }> {
+    return this.request('/api/auth/security/push-devices', { method: 'GET' });
+  }
+
+  public async registerPushDevice(payload: {
+    device_label: string;
+    platform: 'web' | 'ios' | 'android';
+    fcm_token: string;
+  }): Promise<any> {
+    return this.request('/api/auth/security/push-devices', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  public async getRiskPolicy(): Promise<{
+    policy_id: string;
+    high_value_escalation_amount: number;
+    offline_verification_required_above: number;
+    require_step_up_on_new_device: boolean;
+    ml_decision_threshold_locked: number;
+    offline_authorization_note: string;
+  }> {
+    return this.request('/api/auth/security/risk-policy', { method: 'GET' });
+  }
+
+  public async updateRiskPolicy(payload: {
+    high_value_escalation_amount: number;
+    offline_verification_required_above: number;
+    require_step_up_on_new_device: boolean;
+  }): Promise<any> {
+    return this.request('/api/auth/security/risk-policy', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  // ───────── Notifications ─────────
+
+  public async getNotifications(unreadOnly = false, limit = 50): Promise<{
+    unread_count: number;
+    notifications: Array<{
+      id: string;
+      transaction_id?: string | null;
+      severity: 'info' | 'warning' | 'critical';
+      title: string;
+      message: string;
+      risk_level: string;
+      amount?: number | null;
+      is_read: boolean;
+      acknowledged_by?: string | null;
+      created_at?: string | null;
+    }>;
+  }> {
+    return this.request(`/api/notifications?unread_only=${unreadOnly}&limit=${limit}`, { method: 'GET' });
+  }
+
+  public async markNotificationRead(notificationId: string): Promise<any> {
+    return this.request(`/api/notifications/${encodeURIComponent(notificationId)}/read`, { method: 'POST' });
+  }
+
+  public async actOnNotification(
+    notificationId: string,
+    action: 'approve' | 'decline',
+    notes?: string
+  ): Promise<any> {
+    return this.request(`/api/notifications/${encodeURIComponent(notificationId)}/action`, {
+      method: 'POST',
+      body: JSON.stringify({ action, ...(notes ? { notes } : {}) }),
+    });
+  }
+
+  // ───────── Fraud Investigation & Live Stats ─────────
+
+  public async searchInvestigationTransactions(params: Record<string, string | number | undefined>): Promise<{
+    items: any[];
+    total: number;
+    page: number;
+    page_size: number;
+    total_pages: number;
+    categories: string[];
+  }> {
+    const query = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== '' && v !== null) query.set(k, String(v));
+    });
+    return this.request(`/api/analyst/investigation/transactions?${query.toString()}`, { method: 'GET' });
+  }
+
+  public async getInvestigationDetail(transactionId: string): Promise<any> {
+    return this.request(`/api/analyst/investigation/transactions/${encodeURIComponent(transactionId)}`, {
+      method: 'GET',
+    });
+  }
+
+  public async compareInvestigationTransactions(fraudId: string, legitId: string): Promise<any> {
+    const query = new URLSearchParams({ fraud_id: fraudId, legit_id: legitId });
+    return this.request(`/api/analyst/investigation/compare?${query.toString()}`, { method: 'GET' });
+  }
+
+  public async exportInvestigationCsv(params: Record<string, string | number | undefined>): Promise<string> {
+    const query = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== '' && v !== null) query.set(k, String(v));
+    });
+    const token = this.getAuthToken();
+    const res = await fetch(`${this.baseUrl}/api/analyst/investigation/export?${query.toString()}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) {
+      let detail = res.statusText;
+      try {
+        const j = await res.json();
+        detail = j.detail || detail;
+      } catch {}
+      throw new ApiError(`Export failed (HTTP ${res.status}): ${detail}`, res.status, detail);
+    }
+    return res.text();
+  }
+
+  public async getLiveStats(): Promise<{
+    total_live_transactions: number;
+    total_live_volume: number;
+    fraud_predicted_count: number;
+    legitimate_predicted_count: number;
+    status_breakdown: { approved: number; declined: number; hold: number; pending: number };
+    risk_distribution: { low: number; medium: number; high: number };
+    note: string;
+  }> {
+    return this.request('/api/analyst/live-stats', { method: 'GET' });
   }
 }
 

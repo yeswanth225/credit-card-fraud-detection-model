@@ -24,7 +24,7 @@ import {
   CheckCircle2,
   ShieldX,
   Lock,
-  Sparkles,
+  ShieldAlert,
   Globe,
   Laptop,
   ChevronDown,
@@ -277,48 +277,48 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
             duration: prefersReducedMotion.current ? 0.1 : 0.32,
             ease: [0.16, 1, 0.3, 1], // ease-out-expo
           }}
-          className="relative z-10 w-full sm:max-w-2xl md:max-w-3xl lg:max-w-4xl h-full sm:h-auto sm:max-h-[90vh] bg-[#0A0A0C] border-0 sm:border sm:border-white/[0.06] sm:rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden"
+          className="relative z-10 w-full sm:max-w-2xl md:max-w-3xl lg:max-w-4xl h-full sm:h-auto sm:max-h-[90vh] bg-white dark:bg-[#0A0A0C] border-0 sm:border sm:border-zinc-200 dark:sm:border-white/[0.06] sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden text-zinc-900 dark:text-white"
         >
           {/* Top Sticky Header */}
-          <div className="sticky top-0 z-30 bg-[#0A0A0C]/95 backdrop-blur-md px-5 sm:px-6 py-4 border-b border-white/[0.04] flex items-center justify-between">
+          <div className="sticky top-0 z-30 bg-white/95 dark:bg-[#0A0A0C]/95 backdrop-blur-md px-5 sm:px-6 py-4 border-b border-zinc-200 dark:border-white/[0.04] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-white">
-                <CreditCard className="w-4.5 h-4.5 text-white" />
+              <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/5 flex items-center justify-center text-zinc-800 dark:text-white">
+                <CreditCard className="w-4.5 h-4.5" />
               </div>
               <div>
                 <div className="flex items-center gap-2.5">
-                  <h2 id="tx-detail-title" className="font-heading text-sm sm:text-base font-semibold text-white">
+                  <h2 id="tx-detail-title" className="font-heading text-sm sm:text-base font-semibold text-zinc-900 dark:text-white">
                     {activeTx ? activeTx.id : transaction.id}
                   </h2>
-                  <span className="text-[11px] font-mono text-[#909099] bg-white/5 px-2 py-0.5 rounded-lg border border-white/5">
+                  <span className="text-[11px] font-mono text-zinc-500 dark:text-[#909099] bg-zinc-100 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-200 dark:border-white/5">
                     {activeTx ? `${activeTx.decisionLatencyMs}ms` : '—'}
                   </span>
                   <span
-                    className={`px-1.5 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider font-semibold border ${
+                    className={`px-2 py-0.5 rounded text-xs font-medium border ${
                       dataMode === 'live'
-                        ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
-                        : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                        ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
+                        : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
                     }`}
                   >
                     {dataMode === 'live' ? 'Live API' : 'Demo Mode'}
                   </span>
                   {isReviewQueueMode && (
-                    <span className="hidden sm:inline-flex text-[10px] font-mono text-white bg-white/5 px-2 py-0.5 rounded-lg border border-white/10">
+                    <span className="hidden sm:inline-flex text-[10px] font-mono text-zinc-700 dark:text-white bg-zinc-100 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-200 dark:border-white/10">
                       Alert Review
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-[#909099]">Transaction Security & Verification Details</p>
+                <p className="text-[11px] text-zinc-500 dark:text-[#909099]">Transaction Security & Verification Details</p>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
               <button
                 onClick={onClose}
-                className="p-2 rounded-xl text-[#909099] hover:text-white bg-white/5 hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-2 rounded-xl text-zinc-600 bg-zinc-100 hover:bg-zinc-200 hover:text-zinc-900 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 transition-colors cursor-pointer"
                 aria-label="Close transaction modal"
               >
-                <X className="w-4 h-4 text-white" />
+                <X className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -327,27 +327,27 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
             {isLoading ? (
               <div className="py-20 flex flex-col items-center justify-center space-y-4">
                 <RefreshCw className="w-8 h-8 text-[#6366F1] animate-spin" />
-                <div className="text-center space-y-1">
-                  <p className="text-sm font-semibold text-white">Fetching Transaction Details</p>
-                  <p className="text-xs text-[#909099] max-w-sm mx-auto">
+                <div className="text-center space-y-1.5">
+                  <p className="type-body-strong text-zinc-900 dark:text-white">Fetching Transaction Details</p>
+                  <p className="type-caption text-zinc-500 dark:text-[#909099] max-w-sm mx-auto">
                     Retrieving canonical Phase 1 XGBoost inference and forensic telemetry from FraudShield backend...
                   </p>
                 </div>
               </div>
             ) : error ? (
               <div className="py-12 px-6 rounded-2xl bg-red-500/10 border border-red-500/20 text-center space-y-4">
-                <div className="w-12 h-12 rounded-xl bg-red-500/20 border border-red-500/30 flex items-center justify-center mx-auto text-red-400">
+                <div className="w-12 h-12 rounded-xl bg-red-500/20 border border-red-500/30 flex items-center justify-center mx-auto text-red-500 dark:text-red-400">
                   <AlertCircle className="w-6 h-6" />
                 </div>
-                <div className="space-y-1">
-                  <h3 className="text-sm font-semibold text-white">Failed to Load Transaction</h3>
-                  <p className="text-xs text-red-300/90 max-w-md mx-auto">{error}</p>
+                <div className="space-y-1.5">
+                  <h3 className="type-body-strong text-zinc-900 dark:text-white">Failed to Load Transaction</h3>
+                  <p className="type-caption text-red-600 dark:text-red-300/90 max-w-md mx-auto">{error}</p>
                 </div>
                 <div className="flex items-center justify-center gap-3 pt-2">
                   <button
                     type="button"
                     onClick={() => fetchDetail(transaction.id)}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold border border-white/10 transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-zinc-100 text-zinc-800 dark:bg-white/10 dark:hover:bg-white/15 dark:text-white type-caption-strong border border-zinc-200 dark:border-white/10 transition-colors cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Retry Request</span>
@@ -355,7 +355,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-4 py-2 rounded-xl bg-transparent hover:bg-white/5 text-[#909099] hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-transparent hover:bg-zinc-100 dark:hover:bg-white/5 text-zinc-600 dark:text-[#909099] hover:text-zinc-900 dark:hover:text-white type-caption-strong transition-colors cursor-pointer"
                   >
                     Close
                   </button>
@@ -365,35 +365,35 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
               <>
                 {/* Pending Review Banner if status is Step-Up Pending */}
                 {activeTx.status === 'step-up' && (
-                  <div className="p-4 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between gap-3">
+                  <div className="p-4 rounded-xl bg-amber-50/70 dark:bg-white/[0.03] border border-amber-200 dark:border-white/[0.06] flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-500 dark:text-rose-400 shrink-0">
                         <AlertTriangle className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="text-xs font-semibold text-white block">
+                        <span className="type-caption-strong text-zinc-900 dark:text-white block">
                           Suspicious Activity Detected — Pending Review
                         </span>
-                        <span className="text-[11px] text-[#909099]">
+                        <span className="type-fine-print text-zinc-600 dark:text-[#909099]">
                           Evaluate the risk telemetry below and make a final decision to Approve or Decline this transaction.
                         </span>
                       </div>
                     </div>
-                    <span className="hidden sm:inline-flex px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-rose-500/10 text-rose-300 border border-rose-500/20 shrink-0">
+                    <span className="hidden sm:inline-flex px-2 py-0.5 rounded type-micro-legal font-mono font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-300 border border-rose-500/20 shrink-0">
                       PENDING REVIEW
                     </span>
                   </div>
                 )}
 
                 {/* TOP SECTION: Merchant, Category, Amount, Timestamp, Location, Large Status Pill */}
-                <div className="rounded-2xl bg-[#0E0E12] border border-white/[0.04] p-5 space-y-4">
+                <div className="rounded-2xl bg-zinc-50 dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.04] p-5 space-y-4">
                   {/* Row 1: Amount & Large Status Pill */}
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <span className="text-xs text-[#5E5E68] uppercase tracking-wider font-medium block">
+                      <span className="type-fine-print text-zinc-500 dark:text-[#5E5E68] font-semibold block">
                         Authorized Amount
                       </span>
-                      <div className="text-3xl sm:text-4xl font-bold font-heading text-white mt-1 tracking-tight flex items-baseline gap-2">
+                      <div className="type-display-md font-heading text-zinc-900 dark:text-white mt-1 flex items-baseline gap-2">
                         <span>
                           {formatINR(activeTx.amount)}
                         </span>
@@ -416,46 +416,46 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   </div>
 
                   {/* Row 2: Merchant, Category, Timestamp, and Location */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-white/[0.04]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-zinc-200 dark:border-white/[0.04]">
                     {/* Merchant & Category */}
                     <div className="space-y-1">
-                      <span className="text-[11px] text-[#5E5E68] block font-medium">Merchant</span>
-                      <p className="text-sm font-semibold text-white font-heading">
+                      <span className="type-fine-print text-zinc-500 dark:text-[#5E5E68] block font-semibold">Merchant</span>
+                      <p className="type-body-strong text-zinc-900 dark:text-white font-heading">
                         {activeTx.merchant.name}
                       </p>
-                      <span className="inline-block text-[11px] text-[#909099] bg-white/5 px-2 py-0.5 rounded-lg border border-white/5">
+                      <span className="inline-block type-fine-print text-zinc-600 dark:text-[#909099] bg-zinc-200/70 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-300/60 dark:border-white/5">
                         {activeTx.merchant.category}
                       </span>
                     </div>
 
                     {/* Location & Timestamp */}
                     <div className="space-y-1 sm:text-right">
-                      <span className="text-[11px] text-[#5E5E68] block font-medium">
+                      <span className="type-fine-print text-zinc-500 dark:text-[#5E5E68] block font-semibold">
                         Origin Location & Time
                       </span>
-                      <div className="flex items-center sm:justify-end gap-1.5 text-sm font-semibold text-white">
-                        <MapPin className="w-3.5 h-3.5 text-white shrink-0" />
+                      <div className="flex items-center sm:justify-end gap-1.5 type-body-strong text-zinc-900 dark:text-white">
+                        <MapPin className="w-3.5 h-3.5 text-zinc-600 dark:text-white shrink-0" />
                         <span>
                           {location.city}, {location.country}
                         </span>
                       </div>
-                      <div className="flex items-center sm:justify-end gap-1.5 text-[11px] font-mono text-[#909099]">
-                        <Clock className="w-3 h-3 text-[#5E5E68]" />
+                      <div className="flex items-center sm:justify-end gap-1.5 type-fine-print font-mono text-zinc-500 dark:text-[#909099]">
+                        <Clock className="w-3 h-3 text-zinc-400 dark:text-[#5E5E68]" />
                         <span>{activeTx.formattedTime} UTC (Today)</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Row 3: Cardholder instrument & authentication info */}
-                  <div className="pt-3 border-t border-white/[0.04] flex flex-wrap items-center justify-between text-xs text-[#909099] gap-2">
+                  <div className="pt-3 border-t border-zinc-200 dark:border-white/[0.04] flex flex-wrap items-center justify-between type-fine-print text-zinc-500 dark:text-[#909099] gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="text-white font-medium">{activeTx.cardholder.name}</span>
-                      <span className="font-mono text-[#909099]">
+                      <span className="text-zinc-900 dark:text-white font-semibold">{activeTx.cardholder.name}</span>
+                      <span className="font-mono text-zinc-500 dark:text-[#909099]">
                         ({activeTx.cardholder.cardBrand} {activeTx.cardholder.maskedCard})
                       </span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-[11px] font-mono bg-white/5 px-2 py-0.5 rounded-lg border border-white/5">
-                      <Lock className="w-3 h-3 text-white" />
+                    <div className="flex items-center gap-1.5 type-fine-print font-mono bg-zinc-200/60 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-300/60 dark:border-white/5 text-zinc-700 dark:text-[#EDEDED]">
+                      <Lock className="w-3 h-3 text-zinc-600 dark:text-white" />
                       <span>{activeTx.authMethod}</span>
                     </div>
                   </div>
@@ -481,23 +481,23 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                 <TransactionTimeline events={timelineEvents} />
 
                 {/* Essential Security & Device Signals Card */}
-                <div className="rounded-2xl bg-[#0E0E12] border border-white/[0.04] p-5 space-y-4 text-xs">
-                  <div className="flex items-center justify-between border-b border-white/[0.04] pb-3">
+                <div className="rounded-2xl bg-zinc-50 dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.04] p-5 space-y-4 text-xs">
+                  <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.04] pb-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center text-white">
-                        <ShieldCheck className="w-4 h-4 text-white" />
+                      <div className="w-7 h-7 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/5 flex items-center justify-center text-zinc-800 dark:text-white">
+                        <ShieldCheck className="w-4 h-4" />
                       </div>
                       <div>
-                        <h3 className="font-heading font-semibold text-sm text-white">
+                        <h3 className="font-heading font-semibold text-sm text-zinc-900 dark:text-white">
                           Security & Device Information
                         </h3>
-                        <p className="text-[11px] text-[#909099]">
+                        <p className="text-[11px] text-zinc-500 dark:text-[#909099]">
                           Essential origin device, network security, and verification signals
                         </p>
                       </div>
                     </div>
 
-                    <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-lg border border-emerald-500/20">
+                    <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-lg border border-emerald-500/20">
                       Verified Safe Connection
                     </span>
                   </div>
@@ -505,76 +505,76 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   {/* 4 Essential Info Tiles */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {/* 1. Device Used */}
-                    <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.04] space-y-1">
-                      <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#909099]">
-                        <Laptop className="w-3.5 h-3.5 text-white" />
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.04] space-y-1">
+                      <div className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-500 dark:text-[#909099]">
+                        <Laptop className="w-3.5 h-3.5" />
                         <span>Authorized Device</span>
                       </div>
-                      <p className="text-xs font-semibold text-white truncate">
+                      <p className="text-xs font-semibold text-zinc-900 dark:text-white truncate">
                         {activeTx.deviceType.split('(')[0] || 'Standard Browser'}
                       </p>
-                      <span className="text-[11px] text-[#71717A] block">
+                      <span className="text-[11px] text-zinc-500 dark:text-[#71717A] block">
                         {activeTx.deviceType.includes('Headless') ? '⚠️ Unrecognized Automation' : 'Registered Cardholder Platform'}
                       </span>
                     </div>
 
                     {/* 2. Origin Location & Network */}
-                    <div className="p-3.5 rounded-xl bg-[#16161D] border border-white/[0.06] space-y-1">
-                      <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#A1A1AA]">
-                        <Globe className="w-3.5 h-3.5 text-emerald-400" />
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#16161D] border border-zinc-200 dark:border-white/[0.06] space-y-1">
+                      <div className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-500 dark:text-[#A1A1AA]">
+                        <Globe className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
                         <span>Origin Network</span>
                       </div>
-                      <p className="text-xs font-semibold text-white truncate">
+                      <p className="text-xs font-semibold text-zinc-900 dark:text-white truncate">
                         {location.city}, {location.country}
                       </p>
-                      <span className="text-[11px] text-[#71717A] block truncate">
+                      <span className="text-[11px] text-zinc-500 dark:text-[#71717A] block truncate">
                         {activeTx.ipAddress.includes('VPN') ? 'Masked Proxy Detected' : 'Direct Domestic ISP'}
                       </span>
                     </div>
 
                     {/* 3. Payment Protection Method */}
-                    <div className="p-3.5 rounded-xl bg-[#16161D] border border-white/[0.06] space-y-1">
-                      <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#A1A1AA]">
-                        <Lock className="w-3.5 h-3.5 text-indigo-400" />
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#16161D] border border-zinc-200 dark:border-white/[0.06] space-y-1">
+                      <div className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-500 dark:text-[#A1A1AA]">
+                        <Lock className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" />
                         <span>Payment Channel</span>
                       </div>
-                      <p className="text-xs font-semibold text-white">
+                      <p className="text-xs font-semibold text-zinc-900 dark:text-white">
                         {activeTx.authMethod}
                       </p>
-                      <span className="text-[11px] text-[#71717A] block">
+                      <span className="text-[11px] text-zinc-500 dark:text-[#71717A] block">
                         Zero-Exposure Tokenized Card
                       </span>
                     </div>
 
                     {/* 4. Real-Time Decision Speed */}
-                    <div className="p-3.5 rounded-xl bg-[#16161D] border border-white/[0.06] space-y-1">
-                      <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#A1A1AA]">
-                        <Clock className="w-3.5 h-3.5 text-amber-400" />
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#16161D] border border-zinc-200 dark:border-white/[0.06] space-y-1">
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500 dark:text-[#A1A1AA]">
+                        <Clock className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
                         <span>Inspection Latency</span>
                       </div>
-                      <p className="text-xs font-semibold text-white font-mono">
+                      <p className="type-fine-print font-semibold text-zinc-900 dark:text-white font-mono">
                         {activeTx.decisionLatencyMs}ms Decision Time
                       </p>
-                      <span className="text-[11px] text-[#71717A] block">
+                      <span className="text-[11px] text-zinc-500 dark:text-[#71717A] block">
                         Autonomous FraudShield Intercept
                       </span>
                     </div>
                   </div>
 
                   {/* Progressive Disclosure Toggle for Raw Forensics */}
-                  <div className="pt-2 border-t border-white/[0.06]">
+                  <div className="pt-2 border-t border-zinc-200 dark:border-white/[0.06]">
                     <button
                       type="button"
                       onClick={() => setShowTechnicalDetails(!showTechnicalDetails)}
-                      className="w-full flex items-center justify-between p-2 rounded-lg hover:bg-[#181822] text-xs text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                      className="w-full flex items-center justify-between p-2 rounded-lg hover:bg-zinc-200/60 dark:hover:bg-[#181822] type-fine-print text-zinc-600 dark:text-[#A1A1AA] hover:text-zinc-900 dark:hover:text-white transition-colors cursor-pointer"
                     >
-                      <span className="font-medium">
+                      <span className="font-semibold">
                         {showTechnicalDetails ? 'Hide technical details' : 'Show technical network forensics'}
                       </span>
                       {showTechnicalDetails ? (
-                        <ChevronUp className="w-4 h-4 text-[#71717A]" />
+                        <ChevronUp className="w-4 h-4 text-zinc-500 dark:text-[#71717A]" />
                       ) : (
-                        <ChevronDown className="w-4 h-4 text-[#71717A]" />
+                        <ChevronDown className="w-4 h-4 text-zinc-500 dark:text-[#71717A]" />
                       )}
                     </button>
 
@@ -587,29 +587,29 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                           transition={{ duration: 0.2 }}
                           className="mt-3 space-y-2.5 overflow-hidden"
                         >
-                          <div className="p-3 rounded-xl bg-[#0E0E12] border border-white/[0.06] space-y-2 font-mono text-[11px]">
+                          <div className="p-3 rounded-xl bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.06] space-y-2 font-mono text-[11px]">
                             <div>
-                              <span className="text-[#71717A] block">Raw Routing IP Node:</span>
-                              <span className="text-white break-all">{activeTx.ipAddress}</span>
+                              <span className="text-zinc-500 dark:text-[#71717A] block">Raw Routing IP Node:</span>
+                              <span className="text-zinc-900 dark:text-white break-all">{activeTx.ipAddress}</span>
                             </div>
                             <div>
-                              <span className="text-[#71717A] block">Full User-Agent String:</span>
-                              <span className="text-white break-all">{activeTx.deviceType}</span>
+                              <span className="text-zinc-500 dark:text-[#71717A] block">Full User-Agent String:</span>
+                              <span className="text-zinc-900 dark:text-white break-all">{activeTx.deviceType}</span>
                             </div>
                             {activeTx.rawFraudProbability !== undefined && (
-                              <div className="pt-1 border-t border-white/[0.04]">
-                                <span className="text-[#71717A] block">Phase 1 XGBoost Probability:</span>
-                                <span className="text-indigo-400 font-semibold">
+                              <div className="pt-1 border-t border-zinc-200 dark:border-white/[0.04]">
+                                <span className="text-zinc-500 dark:text-[#71717A] block">Phase 1 XGBoost Probability:</span>
+                                <span className="text-indigo-600 dark:text-indigo-400 font-semibold">
                                   {(activeTx.rawFraudProbability * 100).toFixed(2)}% ({activeTx.rawFraudProbability.toFixed(5)})
                                 </span>
-                                <span className="text-[#5E5E68] text-[10px] ml-2 font-normal">
+                                <span className="text-zinc-400 dark:text-[#5E5E68] text-[10px] ml-2 font-normal">
                                   [Production Decision Threshold: 0.70]
                                 </span>
                               </div>
                             )}
                             <div>
-                              <span className="text-[#71717A] block">Risk Score Factor Contribution:</span>
-                              <span className="text-white">
+                              <span className="text-zinc-500 dark:text-[#71717A] block">Risk Score Factor Contribution:</span>
+                              <span className="text-zinc-900 dark:text-white">
                                 {activeTx.factors.map((f) => `${f.name} (+${f.scoreContribution})`).join(', ')}
                               </span>
                             </div>
@@ -626,24 +626,24 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
           {/* Sticky Bottom Action Bar: Locked State vs Pending Review Actions */}
           {activeTx && (activeTx.status === 'approved' || activeTx.status === 'declined') ? (
             /* LOCKED AUDIT TRAIL STATE */
-            <div className="sticky bottom-0 bg-[#0C0C0F]/95 backdrop-blur-md border-t border-[#1F1F28] p-4 sm:px-6 z-20">
-              <div className="flex items-center justify-between p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+            <div className="sticky bottom-0 bg-white/95 dark:bg-[#0C0C0F]/95 backdrop-blur-md border-t border-zinc-200 dark:border-[#1F1F28] p-4 sm:px-6 z-20">
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.06]">
                 <div className="flex items-center gap-2.5">
-                  <Lock className="w-4 h-4 text-[#909099]" />
+                  <Lock className="w-4 h-4 text-zinc-500 dark:text-[#909099]" />
                   <div>
-                    <span className="text-xs font-semibold text-white block">
+                    <span className="type-caption-strong text-zinc-900 dark:text-white block">
                       Decision Locked: {activeTx.status === 'approved' ? 'Approved' : 'Declined'}
                     </span>
-                    <span className="text-[11px] text-[#909099]">
+                    <span className="type-fine-print text-zinc-500 dark:text-[#909099]">
                       Final decision recorded. This transaction status is permanently locked.
                     </span>
                   </div>
                 </div>
                 <span
-                  className={`px-2.5 py-1 rounded-full text-xs font-mono font-medium border ${
+                  className={`px-2.5 py-1 rounded-full type-fine-print font-mono font-semibold border ${
                     activeTx.status === 'approved'
-                      ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
-                      : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
+                      ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
+                      : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20'
                   }`}
                 >
                   {activeTx.status.toUpperCase()}
@@ -652,13 +652,13 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
             </div>
           ) : isReviewQueueMode && onAnalystDecision ? (
             /* Review Queue Analyst Verdict Controls */
-            <div className="sticky bottom-0 bg-[#0C0C0F]/95 backdrop-blur-md border-t border-[#1F1F28] p-4 sm:px-6 space-y-3 z-20">
+            <div className="sticky bottom-0 bg-white/95 dark:bg-[#0C0C0F]/95 backdrop-blur-md border-t border-zinc-200 dark:border-[#1F1F28] p-4 sm:px-6 space-y-3 z-20">
               {reviewFeedback && (
                 <div
-                  className={`p-2.5 rounded-lg text-xs flex items-center gap-2 border ${
+                  className={`p-2.5 rounded-lg type-fine-print flex items-center gap-2 border ${
                     reviewFeedback.startsWith('Error')
-                      ? 'bg-red-500/10 text-red-400 border-red-500/20'
-                      : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                      ? 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20'
+                      : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                   }`}
                 >
                   <Info className="w-3.5 h-3.5 shrink-0" />
@@ -667,22 +667,22 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
               )}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-[#818CF8]" />
-                  <span className="text-xs font-semibold text-white font-heading">
+                  <ShieldAlert className="w-3.5 h-3.5 text-indigo-600 dark:text-[#818CF8]" />
+                  <span className="type-caption-strong text-zinc-900 dark:text-white font-heading">
                     Suspicious Transaction Review & Ground Truth Verdict
                   </span>
                 </div>
-                <div className="hidden sm:flex items-center gap-2 text-[10px] font-mono text-[#78788C]">
+                <div className="hidden sm:flex items-center gap-2 text-[10px] font-mono text-zinc-500 dark:text-[#78788C]">
                   <span>Shortcuts:</span>
-                  <kbd className="px-1.5 py-0.5 rounded bg-[#1A1A24] text-white border border-[#2A2A38]">F</kbd> Fraud
-                  <kbd className="px-1.5 py-0.5 rounded bg-[#1A1A24] text-white border border-[#2A2A38]">L</kbd> Pass
-                  <kbd className="px-1.5 py-0.5 rounded bg-[#1A1A24] text-white border border-[#2A2A38]">Esc</kbd> Close
+                  <kbd className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-[#1A1A24] text-zinc-900 dark:text-white border border-zinc-300 dark:border-[#2A2A38]">F</kbd> Fraud
+                  <kbd className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-[#1A1A24] text-zinc-900 dark:text-white border border-zinc-300 dark:border-[#2A2A38]">L</kbd> Pass
+                  <kbd className="px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-[#1A1A24] text-zinc-900 dark:text-white border border-zinc-300 dark:border-[#2A2A38]">Esc</kbd> Close
                 </div>
               </div>
 
               {/* Attribution Tags */}
               <div className="space-y-1.5">
-                <span className="text-[11px] text-[#848498] font-medium block">
+                <span className="type-fine-print text-zinc-500 dark:text-[#848498] font-semibold block">
                   Attribution Reason (Optional):
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -694,10 +694,10 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                         type="button"
                         onClick={() => handleToggleTag(tag)}
                         disabled={isLoading || isSubmittingReview || !activeTx}
-                        className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#6366F1] disabled:opacity-50 disabled:cursor-not-allowed ${
+                        className={`px-2.5 py-1 rounded-md type-fine-print transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#6366F1] disabled:opacity-50 disabled:cursor-not-allowed ${
                           isSelected
-                            ? 'bg-[#6366F1] text-white border border-[#6366F1]'
-                            : 'bg-[#181822] text-[#A0A0B8] hover:text-white border border-[#252532] hover:border-[#353545]'
+                            ? 'bg-[#6366F1] text-white border border-[#6366F1] font-semibold'
+                            : 'bg-zinc-100 dark:bg-[#181822] text-zinc-700 dark:text-[#A0A0B8] hover:text-zinc-900 dark:hover:text-white border border-zinc-200 dark:border-[#252532]'
                         }`}
                       >
                         {tag}
@@ -716,7 +716,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   onChange={(e) => setAnalystNotes(e.target.value)}
                   disabled={isLoading || isSubmittingReview || !activeTx}
                   placeholder="Review notes and decision reasoning..."
-                  className="w-full bg-[#0D0D11] border border-[#22222E] rounded-lg p-2.5 text-xs text-white placeholder-[#505060] focus:outline-none focus:border-[#6366F1] focus:ring-2 focus:ring-[#6366F1]/30 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-zinc-50 dark:bg-[#0D0D11] border border-zinc-200 dark:border-[#22222E] rounded-lg p-2.5 type-fine-print text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-[#505060] focus:outline-none focus:border-[#6366F1] focus:ring-2 focus:ring-[#6366F1]/30 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 />
               </div>
 
@@ -751,13 +751,13 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
             </div>
           ) : (
             /* Standard Manual Review Action Bar for Pending Review Items */
-            <div className="sticky bottom-0 bg-[#0C0C0F]/95 backdrop-blur-md border-t border-[#1F1F28] p-4 sm:px-6 space-y-2.5 z-20">
+            <div className="sticky bottom-0 bg-white/95 dark:bg-[#0C0C0F]/95 backdrop-blur-md border-t border-zinc-200 dark:border-[#1F1F28] p-4 sm:px-6 space-y-2.5 z-20">
               {reviewFeedback && (
                 <div
                   className={`p-2 rounded-lg text-xs flex items-center gap-2 border ${
                     reviewFeedback.startsWith('Error')
-                      ? 'bg-red-500/10 text-red-400 border-red-500/20'
-                      : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                      ? 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20'
+                      : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                   }`}
                 >
                   <Info className="w-3.5 h-3.5 shrink-0" />
@@ -765,10 +765,10 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                 </div>
               )}
               <div className="flex items-center justify-between">
-                <span className="text-[11px] text-[#8E8EA2] font-medium uppercase tracking-wider">
+                <span className="text-xs text-zinc-600 dark:text-[#8E8EA2] font-medium">
                   Review & Final Decision:
                 </span>
-                <span className="text-[10px] font-mono text-[#686878]">
+                <span className="text-[10px] font-mono text-zinc-400 dark:text-[#686878]">
                   Selecting Approve or Decline will permanently lock this transaction
                 </span>
               </div>
@@ -777,18 +777,18 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                 <button
                   onClick={() => handleAction('approved')}
                   disabled={isLoading || isSubmittingReview || !activeTx}
-                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#22C55E]/15 hover:bg-[#22C55E]/25 text-[#22C55E] border border-[#22C55E]/30 font-semibold text-xs sm:text-sm transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#22C55E] active:scale-[0.98] min-h-[42px] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-emerald-500 active:scale-[0.98] min-h-[42px] disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
+                  <CheckCircle2 className="w-4 h-4 text-white" />
                   <span>Approve (Confirm Legitimate)</span>
                 </button>
 
                 <button
                   onClick={() => handleAction('declined')}
                   disabled={isLoading || isSubmittingReview || !activeTx}
-                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#EF4444]/15 hover:bg-[#EF4444]/25 text-[#EF4444] border border-[#EF4444]/30 font-semibold text-xs sm:text-sm transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#EF4444] active:scale-[0.98] min-h-[42px] disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs sm:text-sm transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-rose-500 active:scale-[0.98] min-h-[42px] disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
                 >
-                  <ShieldX className="w-4 h-4 text-[#EF4444]" />
+                  <ShieldX className="w-4 h-4 text-white" />
                   <span>Decline & Freeze Card</span>
                 </button>
               </div>

@@ -8,8 +8,9 @@ import json
 from pathlib import Path
 
 from ..database.connection import get_db
-from ..database.models import Experiment, DriftEvent
+from ..database.models import Experiment, DriftEvent, User
 from ..ml.quantum_model import get_quantum_model_info
+from .auth import require_analyst
 
 router = APIRouter()
 
@@ -74,8 +75,12 @@ async def admin_dashboard(db: Session = Depends(get_db)):
 
 
 @router.post("/retrain")
-async def retrain_model(request: RetrainRequest, db: Session = Depends(get_db)):
-    """Trigger model retraining."""
+async def retrain_model(
+    request: RetrainRequest,
+    current_user: User = Depends(require_analyst),
+    db: Session = Depends(get_db),
+):
+    """Trigger model retraining (analyst/admin only)."""
     experiment = Experiment(
         experiment_id=f"retrain_{request.model_type}_{int(datetime.utcnow().timestamp())}",
         experiment_type=f"retrain_{request.model_type}",
@@ -89,21 +94,27 @@ async def retrain_model(request: RetrainRequest, db: Session = Depends(get_db)):
         "status": "retraining",
         "model_type": request.model_type,
         "experiment_id": experiment.experiment_id,
-        "note": "Retraining initiated. Check experiment status via /admin/experiments/{experiment_id}",
+        "initiated_by": current_user.email,
+        "note": "Retraining experiment logged. Production Phase 1 model remains unchanged.",
     }
 
 
 @router.post("/thresholds")
-async def update_threshold(request: ThresholdUpdate):
-    """Update model decision threshold."""
+async def update_threshold(
+    request: ThresholdUpdate,
+    current_user: User = Depends(require_analyst),
+):
+    """Inspect/acknowledge threshold policy request (canonical Phase 1 threshold 0.70 is preserved)."""
     if not (0.0 <= request.threshold <= 1.0):
         raise HTTPException(status_code=400, detail="Threshold must be between 0.0 and 1.0")
 
     return {
-        "status": "success",
+        "status": "acknowledged",
         "model": request.model_type,
-        "threshold": request.threshold,
-        "note": "Threshold updated. New predictions will use this threshold.",
+        "requested_threshold": request.threshold,
+        "active_canonical_threshold": 0.70,
+        "updated_by": current_user.email,
+        "note": "Canonical Phase 1 XGBoost threshold (0.70) is preserved. Use /api/auth/security/risk-policy for application-level escalation.",
     }
 
 

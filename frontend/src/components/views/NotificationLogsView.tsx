@@ -21,7 +21,6 @@ import {
   AlertCircle,
   TrendingUp,
   ArrowRight,
-  Sparkles,
   Zap,
 } from 'lucide-react';
 
@@ -144,22 +143,22 @@ export const NotificationLogsView: React.FC<NotificationLogsViewProps> = ({
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-3">
-            <h1 className="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight">
+          <div className="flex items-center gap-3 flex-wrap">
+            <h1 className="type-display-md text-zinc-900 dark:text-white">
               Notification & Step-Up Logs
             </h1>
-            <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-[#6366F1]/15 text-[#818CF8] border border-[#6366F1]/30">
+            <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full type-fine-print font-mono font-semibold bg-[#6366F1]/15 text-[#818CF8] border border-[#6366F1]/30">
               <MessageSquareText className="w-3.5 h-3.5" />
               2-Way Customer Challenges
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-[#88889C] mt-1">
+          <p className="text-[15px] sm:text-[17px] leading-[1.44] tracking-[-0.022em] text-zinc-500 dark:text-[#88889C] mt-1.5">
             Chronological audit stream of outbound SMS, Push, and RCS step-up authentications dispatched to cardholders.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-mono text-[#78788C]">
-          <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#131317] border border-[#21212B]">
+        <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 dark:text-[#78788C]">
+          <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-[#131317] border border-zinc-200 dark:border-[#21212B] shadow-xs">
             <Zap className="w-3.5 h-3.5 text-[#22C55E]" />
             Gateway Status: 99.98% Deliverability
           </span>
@@ -169,82 +168,82 @@ export const NotificationLogsView: React.FC<NotificationLogsViewProps> = ({
       {/* SUMMARY METRIC STRIP: Total Sent, Response Rate, Avg Response Time */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* Metric 1: Total Notifications Sent */}
-        <div className="rounded-xl bg-[#131316] border border-[#21212B] p-4.5 space-y-2 relative overflow-hidden">
+        <div className="rounded-xl bg-white dark:bg-[#131316] border border-zinc-200 dark:border-[#21212B] p-4.5 space-y-2 relative overflow-hidden shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#8E8EA2]">
+            <span className="text-xs font-medium text-zinc-500 dark:text-[#8E8EA2]">
               Total Notifications Sent (Period)
             </span>
             <div className="w-8 h-8 rounded-lg bg-[#6366F1]/10 border border-[#6366F1]/20 flex items-center justify-center text-[#818CF8]">
               <Send className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-bold font-heading text-white tracking-tight">
+          <div className="text-[26px] sm:text-[32px] leading-[1.12] tracking-[-0.024em] font-semibold font-heading text-zinc-900 dark:text-white">
             {totalSent.toLocaleString()}
           </div>
-          <div className="flex items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1 text-[#22C55E] font-medium font-mono text-[11px]">
+          <div className="flex items-center gap-2 type-fine-print">
+            <span className="inline-flex items-center gap-1 text-[#22C55E] font-semibold font-mono text-[11px]">
               <TrendingUp className="w-3 h-3" />
               +8.4%
             </span>
-            <span className="text-[#686878]">vs prior 30-day window</span>
+            <span className="text-zinc-400 dark:text-[#686878]">vs prior 30-day window</span>
           </div>
         </div>
 
         {/* Metric 2: Response Rate */}
-        <div className="rounded-xl bg-[#131316] border border-[#21212B] p-4.5 space-y-2 relative overflow-hidden">
+        <div className="rounded-xl bg-white dark:bg-[#131316] border border-zinc-200 dark:border-[#21212B] p-4.5 space-y-2 relative overflow-hidden shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#8E8EA2]">
+            <span className="type-fine-print font-semibold text-zinc-500 dark:text-[#8E8EA2]">
               Cardholder Response Rate
             </span>
             <div className="w-8 h-8 rounded-lg bg-[#22C55E]/10 border border-[#22C55E]/20 flex items-center justify-center text-[#22C55E]">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-bold font-heading text-white tracking-tight">
+          <div className="text-[26px] sm:text-[32px] leading-[1.12] tracking-[-0.024em] font-semibold font-heading text-zinc-900 dark:text-white">
             {responseRate}%
           </div>
-          <div className="flex items-center gap-2 text-xs">
-            <span className="text-[#9E9EB0] font-mono text-[11px]">
+          <div className="flex items-center gap-2 type-fine-print">
+            <span className="text-zinc-500 dark:text-[#9E9EB0] font-mono text-[11px]">
               {approvedCount + deniedCount} resolved • {expiredCount} timed out
             </span>
           </div>
         </div>
 
         {/* Metric 3: Average Response Time */}
-        <div className="rounded-xl bg-[#131316] border border-[#21212B] p-4.5 space-y-2 relative overflow-hidden">
+        <div className="rounded-xl bg-white dark:bg-[#131316] border border-zinc-200 dark:border-[#21212B] p-4.5 space-y-2 relative overflow-hidden shadow-xs">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#8E8EA2]">
+            <span className="type-fine-print font-semibold text-zinc-500 dark:text-[#8E8EA2]">
               Avg. Cardholder Response Time
             </span>
             <div className="w-8 h-8 rounded-lg bg-[#F59E0B]/10 border border-[#F59E0B]/20 flex items-center justify-center text-[#F59E0B]">
               <Clock className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl sm:text-3xl font-bold font-heading text-white tracking-tight flex items-baseline gap-1.5">
+          <div className="text-[26px] sm:text-[32px] leading-[1.12] tracking-[-0.024em] font-semibold font-heading text-zinc-900 dark:text-white flex items-baseline gap-1.5">
             <span>{avgResponseTimeSeconds}s</span>
-            <span className="text-xs text-[#808092] font-normal font-sans">median</span>
+            <span className="text-xs text-zinc-400 dark:text-[#808092] font-normal font-sans">median</span>
           </div>
           <div className="flex items-center gap-2 text-xs">
             <span className="text-[#22C55E] font-medium font-mono text-[11px]">
               -1.8s faster
             </span>
-            <span className="text-[#686878]">than industry benchmark (28s)</span>
+            <span className="text-zinc-400 dark:text-[#686878]">than industry benchmark (28s)</span>
           </div>
         </div>
       </div>
 
       {/* FILTER & SEARCH CONTROLS */}
-      <div className="rounded-xl bg-[#131316] border border-[#21212B] p-4 space-y-3">
+      <div className="rounded-xl bg-white dark:bg-[#131316] border border-zinc-200 dark:border-[#21212B] p-4 space-y-3 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Search by cardholder name or merchant */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#707084]" />
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-[#707084]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search notifications by cardholder name, merchant, or ID..."
-              className="w-full bg-[#0E0E12] border border-[#22222D] rounded-lg pl-9 pr-3 py-2 text-xs sm:text-sm text-white placeholder-[#606070] focus:outline-none focus:border-[#6366F1] transition-colors"
+              className="w-full bg-zinc-50 dark:bg-[#0E0E12] border border-zinc-200 dark:border-[#22222D] rounded-lg pl-9 pr-3 py-2 text-xs sm:text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-[#606070] focus:outline-none focus:border-zinc-900 dark:focus:border-[#6366F1] transition-colors"
             />
           </div>
 
@@ -262,16 +261,16 @@ export const NotificationLogsView: React.FC<NotificationLogsViewProps> = ({
                   key={tab}
                   type="button"
                   onClick={() => setOutcomeFilter(tab)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer shrink-0 ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer shrink-0 shadow-xs border ${
                     isSelected
                       ? tab === 'Approved'
-                        ? 'bg-[#22C55E] text-black font-semibold'
+                        ? 'bg-[#22C55E] text-black border-[#22C55E] font-semibold'
                         : tab === 'Denied'
-                        ? 'bg-[#EF4444] text-white'
+                        ? 'bg-[#EF4444] text-white border-[#EF4444] font-semibold'
                         : tab === 'Expired'
-                        ? 'bg-[#F59E0B] text-black font-semibold'
-                        : 'bg-[#6366F1] text-white'
-                      : 'bg-[#171720] text-[#8E8EA2] hover:text-white border border-[#232330]'
+                        ? 'bg-[#F59E0B] text-black border-[#F59E0B] font-semibold'
+                        : 'bg-zinc-100 text-zinc-900 border-zinc-300 dark:bg-[#6366F1] dark:text-white dark:border-[#6366F1] font-semibold'
+                      : 'bg-white text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 border-zinc-200 dark:bg-[#171720] dark:text-[#8E8EA2] dark:hover:text-white dark:border-[#232330]'
                   }`}
                 >
                   {tab} ({count})
@@ -285,23 +284,23 @@ export const NotificationLogsView: React.FC<NotificationLogsViewProps> = ({
       {/* CHRONOLOGICAL LOGS TABLE */}
       {filteredLogs.length === 0 ? (
         /* Empty State */
-        <div className="p-12 text-center rounded-2xl bg-[#131316] border border-[#22222A] space-y-3">
+        <div className="p-12 text-center rounded-2xl bg-white dark:bg-[#131316] border border-zinc-200 dark:border-[#22222A] space-y-3 shadow-xs">
           <div className="w-12 h-12 rounded-full bg-[#6366F1]/10 border border-[#6366F1]/20 text-[#818CF8] flex items-center justify-center mx-auto">
             <MessageSquareText className="w-6 h-6" />
           </div>
-          <h3 className="text-base font-semibold text-white font-heading">
+          <h3 className="text-base font-semibold text-zinc-900 dark:text-white font-heading">
             No Notifications Found
           </h3>
-          <p className="text-xs sm:text-sm text-[#808092] max-w-md mx-auto">
+          <p className="text-xs sm:text-sm text-zinc-500 dark:text-[#808092] max-w-md mx-auto">
             No customer step-up confirmations match your filter criteria. Try adjusting your search query or outcome filter.
           </p>
         </div>
       ) : (
-        <div className="rounded-xl bg-[#131316] border border-[#21212B] overflow-hidden shadow-sm">
+        <div className="rounded-xl bg-white dark:bg-[#131316] border border-zinc-200 dark:border-[#21212B] overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#1E1E28] bg-[#0E0E12]/80 text-[#7A7A8E] font-mono text-[11px] uppercase tracking-wider">
+                <tr className="border-b border-zinc-200 dark:border-[#1E1E28] bg-zinc-50 dark:bg-[#0E0E12]/80 text-zinc-600 dark:text-[#7A7A8E] text-xs font-medium">
                   <th className="py-3 px-4">Timestamp Sent</th>
                   <th className="py-3 px-4">Cardholder</th>
                   <th className="py-3 px-4">Transaction Details</th>
@@ -311,30 +310,30 @@ export const NotificationLogsView: React.FC<NotificationLogsViewProps> = ({
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1B1B24]">
+              <tbody className="divide-y divide-zinc-200 dark:divide-[#1B1B24]">
                 {filteredLogs.map((log) => {
                   return (
                     <tr
                       key={log.id}
                       onClick={() => handleInspectLogTransaction(log)}
-                      className="group hover:bg-[#181822] transition-colors cursor-pointer"
+                      className="group hover:bg-zinc-50 dark:hover:bg-[#181822] transition-colors cursor-pointer"
                     >
                       {/* Timestamp */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <div className="font-mono text-xs text-white">
+                        <div className="font-mono text-xs text-zinc-900 dark:text-white">
                           {log.formattedTime}
                         </div>
-                        <div className="text-[11px] text-[#707084]">
+                        <div className="text-[11px] text-zinc-500 dark:text-[#707084]">
                           {log.timeAgo}
                         </div>
                       </td>
 
                       {/* Cardholder */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <div className="font-medium text-white text-xs">
+                        <div className="font-medium text-zinc-900 dark:text-white text-xs">
                           {log.cardholderName}
                         </div>
-                        <div className="font-mono text-[11px] text-[#808094]">
+                        <div className="font-mono text-[11px] text-zinc-500 dark:text-[#808094]">
                           {log.cardholderPhone}
                         </div>
                       </td>
@@ -342,18 +341,18 @@ export const NotificationLogsView: React.FC<NotificationLogsViewProps> = ({
                       {/* Transaction: Amount + Merchant */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <div className="flex items-baseline gap-1.5">
-                          <span className="font-bold font-mono text-white text-xs">
+                          <span className="font-bold font-mono text-zinc-900 dark:text-white text-xs">
                             {formatINR(log.amount)}
                           </span>
                         </div>
-                        <div className="text-[11px] text-[#9E9EB2] truncate max-w-[200px]">
+                        <div className="text-[11px] text-zinc-600 dark:text-[#9E9EB2] truncate max-w-[200px]">
                           {log.merchantName}
                         </div>
                       </td>
 
                       {/* Channel */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono bg-[#16161F] text-[#A2A2B8] border border-[#242434]">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-100 dark:bg-[#16161F] text-zinc-700 dark:text-[#A2A2B8] border border-zinc-200 dark:border-[#242434]">
                           <Smartphone className="w-3 h-3 text-[#6366F1]" />
                           {log.channel}
                         </span>
@@ -384,11 +383,11 @@ export const NotificationLogsView: React.FC<NotificationLogsViewProps> = ({
                       {/* Response Time */}
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         {log.responseTimeSeconds !== null ? (
-                          <span className="font-mono text-xs text-white">
+                          <span className="font-mono text-xs text-zinc-900 dark:text-white">
                             {log.responseTimeSeconds}s
                           </span>
                         ) : (
-                          <span className="font-mono text-xs text-[#707084]">
+                          <span className="font-mono text-xs text-zinc-400 dark:text-[#707084]">
                             — <span className="text-[10px]">(No Response)</span>
                           </span>
                         )}
@@ -396,7 +395,7 @@ export const NotificationLogsView: React.FC<NotificationLogsViewProps> = ({
 
                       {/* Action */}
                       <td className="py-3.5 px-4 whitespace-nowrap text-right">
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#818CF8] group-hover:text-white group-hover:translate-x-0.5 transition-all">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-900 dark:text-[#818CF8] group-hover:text-black dark:group-hover:text-white group-hover:translate-x-0.5 transition-all">
                           Inspect <ArrowRight className="w-3.5 h-3.5" />
                         </span>
                       </td>

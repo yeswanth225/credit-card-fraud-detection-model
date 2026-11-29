@@ -81,7 +81,7 @@ export const HeroStatsRow: React.FC<HeroStatsRowProps> = ({ reducedMotion = fals
           >
             {/* Top row: Label & Icon */}
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#8E8EA2] uppercase tracking-wider">{stat.label}</span>
+              <span className="text-xs font-medium text-[#8E8EA2]">{stat.label}</span>
               <div className="w-8 h-8 rounded-lg bg-[#181822] border border-[#262634] flex items-center justify-center text-[#818CF8]">
                 <IconComponent className="w-4 h-4" />
               </div>
