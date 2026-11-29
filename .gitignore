@@ -75,3 +75,4 @@ runs/
 .agents/
 .codex/
 skills-lock.json
+scratch/
