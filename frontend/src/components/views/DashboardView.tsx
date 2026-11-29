@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { StatCard } from '../StatCard';
+import { ChartBarInteractive, FraudChartPoint } from '../ChartBarInteractive';
+import { ChartPieDonutText } from '../ChartPieDonutText';
 import { TransactionsTable } from '../TransactionsTable';
 import { SecurityActivityTimeline } from '../SecurityActivityTimeline';
 import { Transaction } from '../../types';
@@ -19,17 +21,7 @@ import {
   RefreshCw,
   AlertOctagon,
   Loader2,
-  Filter,
-  Calendar,
 } from 'lucide-react';
-import {
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-} from 'recharts';
 
 interface DashboardViewProps {
   transactions: Transaction[];
@@ -42,8 +34,6 @@ interface DashboardViewProps {
   highlightedOutcome?: 'approved' | 'declined' | null;
 }
 
-type TimeRangeFilter = '24H' | '7D' | '30D';
-type StatusStreamFilter = 'all' | 'approved' | 'step-up' | 'declined';
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
   transactions,
@@ -73,16 +63,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const [isLoading, setIsLoading] = useState<boolean>(dataMode === 'live');
   const [error, setError] = useState<string | null>(null);
 
-  // ───────── Spending Stream Interactive Filters ─────────
-  const [timeRange, setTimeRange] = useState<TimeRangeFilter>('24H');
-  const [statusFilter, setStatusFilter] = useState<StatusStreamFilter>('all');
-
   const fetchLiveDashboardData = useCallback(async () => {
     if (dataMode !== 'live') return;
     setIsLoading(true);
     setError(null);
     try {
-      const items = await apiService.listTransactions({ limit: 200, skip: 0 });
+      const items = await apiService.listTransactions({ limit: 2000, skip: 0 });
       const adapted = items.map(adaptTransactionListItemToTransaction);
       setLiveRawItems(items);
       setLiveTransactions(adapted);
@@ -142,321 +128,45 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       })()
     : 99.92;
 
-  // ───────── Interactive Spending Stream Data Derivation ─────────
-  const chartStreamData = useMemo(() => {
-    // If in live mode and we have real transactions, calculate buckets directly from real data
-    if (dataMode === 'live' && activeTransactions.length > 0) {
-      if (timeRange === '24H') {
-        const hours = ['00:00', '02:00', '04:00', '06:00', '08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'];
-        const buckets = hours.map((hour) => ({
-          time: hour,
-          approvedVolume: 0,
-          declinedVolume: 0,
-          stepUpVolume: 0,
-          totalVolume: 0,
-          approvedCount: 0,
-          declinedCount: 0,
-          stepUpCount: 0,
-          totalCount: 0,
-        }));
+  // Map backend transactions into daily Fraud Predicted vs Legitimate Predicted counts
+  // across every calendar day of the current month using local calendar dates (no UTC shift)
+  const barChartData = useMemo<FraudChartPoint[]>(() => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const monthIndex = now.getMonth(); // 0-based (10 = November)
+    const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+    const monthPrefix = `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
 
-        activeTransactions.forEach((tx) => {
-          const d = new Date(tx.timestamp);
-          const h = isNaN(d.getHours()) ? 12 : d.getHours();
-          const bucketIdx = Math.min(Math.floor(h / 2), 11);
-          const amt = Math.round(tx.amount);
-          buckets[bucketIdx].totalVolume += amt;
-          buckets[bucketIdx].totalCount += 1;
-
-          if (tx.status === 'approved') {
-            buckets[bucketIdx].approvedVolume += amt;
-            buckets[bucketIdx].approvedCount += 1;
-          } else if (tx.status === 'declined') {
-            buckets[bucketIdx].declinedVolume += amt;
-            buckets[bucketIdx].declinedCount += 1;
-          } else {
-            buckets[bucketIdx].stepUpVolume += amt;
-            buckets[bucketIdx].stepUpCount += 1;
-          }
-        });
-
-        return buckets.map((b) => {
-          let displayVolume = b.totalVolume;
-          let displayCount = b.totalCount;
-          if (statusFilter === 'approved') {
-            displayVolume = b.approvedVolume;
-            displayCount = b.approvedCount;
-          } else if (statusFilter === 'declined') {
-            displayVolume = b.declinedVolume;
-            displayCount = b.declinedCount;
-          } else if (statusFilter === 'step-up') {
-            displayVolume = b.stepUpVolume;
-            displayCount = b.stepUpCount;
-          }
-          return { ...b, displayVolume, displayCount };
-        });
-      }
-
-      if (timeRange === '7D') {
-        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-        const dayIdxMap: Record<number, number> = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 0: 6 };
-        const buckets = days.map((day) => ({
-          time: day,
-          approvedVolume: 0,
-          declinedVolume: 0,
-          stepUpVolume: 0,
-          totalVolume: 0,
-          approvedCount: 0,
-          declinedCount: 0,
-          stepUpCount: 0,
-          totalCount: 0,
-        }));
-
-        activeTransactions.forEach((tx) => {
-          const d = new Date(tx.timestamp);
-          const dayNum = isNaN(d.getDay()) ? 0 : d.getDay();
-          const bucketIdx = dayIdxMap[dayNum] ?? 0;
-          const amt = Math.round(tx.amount);
-          buckets[bucketIdx].totalVolume += amt;
-          buckets[bucketIdx].totalCount += 1;
-          if (tx.status === 'approved') {
-            buckets[bucketIdx].approvedVolume += amt;
-            buckets[bucketIdx].approvedCount += 1;
-          } else if (tx.status === 'declined') {
-            buckets[bucketIdx].declinedVolume += amt;
-            buckets[bucketIdx].declinedCount += 1;
-          } else {
-            buckets[bucketIdx].stepUpVolume += amt;
-            buckets[bucketIdx].stepUpCount += 1;
-          }
-        });
-
-        return buckets.map((b) => {
-          let displayVolume = b.totalVolume;
-          let displayCount = b.totalCount;
-          if (statusFilter === 'approved') {
-            displayVolume = b.approvedVolume;
-            displayCount = b.approvedCount;
-          } else if (statusFilter === 'declined') {
-            displayVolume = b.declinedVolume;
-            displayCount = b.declinedCount;
-          } else if (statusFilter === 'step-up') {
-            displayVolume = b.stepUpVolume;
-            displayCount = b.stepUpCount;
-          }
-          return { ...b, displayVolume, displayCount };
-        });
-      }
-
-      if (timeRange === '30D') {
-        const intervals = ['W1', 'W2', 'W3', 'W4', 'W5'];
-        const buckets = intervals.map((interval) => ({
-          time: interval,
-          approvedVolume: 0,
-          declinedVolume: 0,
-          stepUpVolume: 0,
-          totalVolume: 0,
-          approvedCount: 0,
-          declinedCount: 0,
-          stepUpCount: 0,
-          totalCount: 0,
-        }));
-
-        activeTransactions.forEach((tx, i) => {
-          const bucketIdx = Math.min(Math.floor((i / Math.max(1, activeTransactions.length)) * 5), 4);
-          const amt = Math.round(tx.amount);
-          buckets[bucketIdx].totalVolume += amt;
-          buckets[bucketIdx].totalCount += 1;
-          if (tx.status === 'approved') {
-            buckets[bucketIdx].approvedVolume += amt;
-            buckets[bucketIdx].approvedCount += 1;
-          } else if (tx.status === 'declined') {
-            buckets[bucketIdx].declinedVolume += amt;
-            buckets[bucketIdx].declinedCount += 1;
-          } else {
-            buckets[bucketIdx].stepUpVolume += amt;
-            buckets[bucketIdx].stepUpCount += 1;
-          }
-        });
-
-        return buckets.map((b) => {
-          let displayVolume = b.totalVolume;
-          let displayCount = b.totalCount;
-          if (statusFilter === 'approved') {
-            displayVolume = b.approvedVolume;
-            displayCount = b.approvedCount;
-          } else if (statusFilter === 'declined') {
-            displayVolume = b.declinedVolume;
-            displayCount = b.declinedCount;
-          } else if (statusFilter === 'step-up') {
-            displayVolume = b.stepUpVolume;
-            displayCount = b.stepUpCount;
-          }
-          return { ...b, displayVolume, displayCount };
-        });
-      }
+    const byDate = new Map<string, FraudChartPoint>();
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dateKey = `${monthPrefix}-${String(day).padStart(2, '0')}`;
+      byDate.set(dateKey, { date: dateKey, fraud: 0, legitimate: 0 });
     }
 
-    // Fallback: Generate simulation buckets based on selected time range
-    if (timeRange === '24H') {
-      const hours = ['00:00', '02:00', '04:00', '06:00', '08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'];
-      const baseHourlyFactors = [0.03, 0.02, 0.02, 0.04, 0.08, 0.12, 0.16, 0.18, 0.15, 0.11, 0.06, 0.03];
-
-      return hours.map((hour, idx) => {
-        const factor = baseHourlyFactors[idx];
-        const bucketTotalVolume = Math.round((totalVolumeAmount * 0.08) * (factor * 10) + (idx * 14500));
-        const bucketApprovedVolume = Math.round(bucketTotalVolume * 0.94);
-        const bucketDeclinedVolume = Math.round(bucketTotalVolume * 0.04 + (idx % 3 === 0 ? 18000 : 2500));
-        const bucketStepUpVolume = Math.round(bucketTotalVolume * 0.02 + 4000);
-
-        const bucketTxCount = Math.max(1, Math.round(totalTransactionCount * 0.08 * factor * 10));
-        const bucketApprovedCount = Math.round(bucketTxCount * 0.94);
-        const bucketDeclinedCount = Math.max(0, Math.round(bucketTxCount * 0.04 + (idx % 4 === 0 ? 1 : 0)));
-        const bucketStepUpCount = Math.max(0, Math.round(bucketTxCount * 0.02));
-
-        let displayVolume = bucketTotalVolume;
-        let displayCount = bucketTxCount;
-
-        if (statusFilter === 'approved') {
-          displayVolume = bucketApprovedVolume;
-          displayCount = bucketApprovedCount;
-        } else if (statusFilter === 'declined') {
-          displayVolume = bucketDeclinedVolume;
-          displayCount = bucketDeclinedCount;
-        } else if (statusFilter === 'step-up') {
-          displayVolume = bucketStepUpVolume;
-          displayCount = bucketStepUpCount;
-        }
-
-        return {
-          time: hour,
-          displayVolume,
-          displayCount,
-          totalVolume: bucketTotalVolume,
-          approvedVolume: bucketApprovedVolume,
-          declinedVolume: bucketDeclinedVolume,
-          stepUpVolume: bucketStepUpVolume,
-          totalCount: bucketTxCount,
-          approvedCount: bucketApprovedCount,
-          declinedCount: bucketDeclinedCount,
-          stepUpCount: bucketStepUpCount,
-        };
-      });
-    }
-
-    if (timeRange === '7D') {
-      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      const dailyFactors = [0.12, 0.14, 0.15, 0.16, 0.19, 0.13, 0.11];
-
-      return days.map((day, idx) => {
-        const factor = dailyFactors[idx];
-        const bucketTotalVolume = Math.round(totalVolumeAmount * 0.28 * factor);
-        const bucketApprovedVolume = Math.round(bucketTotalVolume * 0.93);
-        const bucketDeclinedVolume = Math.round(bucketTotalVolume * 0.05 + 12000);
-        const bucketStepUpVolume = Math.round(bucketTotalVolume * 0.02 + 5000);
-
-        const bucketTxCount = Math.max(1, Math.round(totalTransactionCount * 0.3 * factor));
-        const bucketApprovedCount = Math.round(bucketTxCount * 0.93);
-        const bucketDeclinedCount = Math.max(0, Math.round(bucketTxCount * 0.05));
-        const bucketStepUpCount = Math.max(0, Math.round(bucketTxCount * 0.02));
-
-        let displayVolume = bucketTotalVolume;
-        let displayCount = bucketTxCount;
-
-        if (statusFilter === 'approved') {
-          displayVolume = bucketApprovedVolume;
-          displayCount = bucketApprovedCount;
-        } else if (statusFilter === 'declined') {
-          displayVolume = bucketDeclinedVolume;
-          displayCount = bucketDeclinedCount;
-        } else if (statusFilter === 'step-up') {
-          displayVolume = bucketStepUpVolume;
-          displayCount = bucketStepUpCount;
-        }
-
-        return {
-          time: day,
-          displayVolume,
-          displayCount,
-          totalVolume: bucketTotalVolume,
-          approvedVolume: bucketApprovedVolume,
-          declinedVolume: bucketDeclinedVolume,
-          stepUpVolume: bucketStepUpVolume,
-          totalCount: bucketTxCount,
-          approvedCount: bucketApprovedCount,
-          declinedCount: bucketDeclinedCount,
-          stepUpCount: bucketStepUpCount,
-        };
-      });
-    }
-
-    // 30D Time Range
-    const intervals = ['W1', 'W2', 'W3', 'W4', 'W5'];
-    const intervalFactors = [0.18, 0.22, 0.20, 0.24, 0.16];
-
-    return intervals.map((interval, idx) => {
-      const factor = intervalFactors[idx];
-      const bucketTotalVolume = Math.round(totalVolumeAmount * factor);
-      const bucketApprovedVolume = Math.round(bucketTotalVolume * 0.94);
-      const bucketDeclinedVolume = Math.round(bucketTotalVolume * 0.045 + 35000);
-      const bucketStepUpVolume = Math.round(bucketTotalVolume * 0.015 + 12000);
-
-      const bucketTxCount = Math.max(1, Math.round(totalTransactionCount * factor));
-      const bucketApprovedCount = Math.round(bucketTxCount * 0.94);
-      const bucketDeclinedCount = Math.max(0, Math.round(bucketTxCount * 0.045));
-      const bucketStepUpCount = Math.max(0, Math.round(bucketTxCount * 0.015));
-
-      let displayVolume = bucketTotalVolume;
-      let displayCount = bucketTxCount;
-
-      if (statusFilter === 'approved') {
-        displayVolume = bucketApprovedVolume;
-        displayCount = bucketApprovedCount;
-      } else if (statusFilter === 'declined') {
-        displayVolume = bucketDeclinedVolume;
-        displayCount = bucketDeclinedCount;
-      } else if (statusFilter === 'step-up') {
-        displayVolume = bucketStepUpVolume;
-        displayCount = bucketStepUpCount;
+    activeTransactions.forEach((tx) => {
+      const parsed = new Date(tx.timestamp);
+      let dateKey: string;
+      if (!isNaN(parsed.getTime())) {
+        dateKey = `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(parsed.getDate()).padStart(2, '0')}`;
+      } else {
+        dateKey = String(tx.timestamp || '').slice(0, 10);
       }
 
-      return {
-        time: interval,
-        displayVolume,
-        displayCount,
-        totalVolume: bucketTotalVolume,
-        approvedVolume: bucketApprovedVolume,
-        declinedVolume: bucketDeclinedVolume,
-        stepUpVolume: bucketStepUpVolume,
-        totalCount: bucketTxCount,
-        approvedCount: bucketApprovedCount,
-        declinedCount: bucketDeclinedCount,
-        stepUpCount: bucketStepUpCount,
-      };
+      const entry = byDate.get(dateKey);
+      if (!entry) return;
+
+      const isFraudPredicted =
+        (tx.rawFraudProbability !== undefined && tx.rawFraudProbability >= 0.7) ||
+        tx.status === 'declined';
+      if (isFraudPredicted) {
+        entry.fraud += 1;
+      } else {
+        entry.legitimate += 1;
+      }
     });
-  }, [timeRange, statusFilter, totalVolumeAmount, totalTransactionCount, dataMode, activeTransactions]);
 
-  // Aggregate totals for the current interactive filter
-  const streamAggregateVolume = useMemo(() => {
-    return chartStreamData.reduce((acc, curr) => acc + curr.displayVolume, 0);
-  }, [chartStreamData]);
-
-  const streamAggregateCount = useMemo(() => {
-    return chartStreamData.reduce((acc, curr) => acc + curr.displayCount, 0);
-  }, [chartStreamData]);
-
-  const streamColor = useMemo(() => {
-    switch (statusFilter) {
-      case 'approved':
-        return '#22C55E'; // Emerald
-      case 'declined':
-        return '#F43F5E'; // Rose
-      case 'step-up':
-        return '#818CF8'; // Indigo
-      default:
-        return '#38BDF8'; // Sky Blue
-    }
-  }, [statusFilter]);
+    return Array.from(byDate.values());
+  }, [activeTransactions]);
 
   const handleToggleFreeze = () => {
     const nextState = !isCardFrozen;
@@ -592,7 +302,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectTransaction(pendingAlerts[0])}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white dark:bg-indigo-500 dark:hover:bg-indigo-400 border border-indigo-600/20 dark:border-indigo-400/20 type-caption-strong shadow-xs transition-all cursor-pointer self-start sm:self-auto min-h-[38px] shrink-0"
+                className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white dark:bg-[#2563EB] dark:hover:bg-[#1D4ED8] border border-[#2563EB]/20 type-caption-strong shadow-xs transition-all cursor-pointer self-start sm:self-auto min-h-[38px] shrink-0"
               >
                 Review & Authorize
               </button>
@@ -665,130 +375,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             />
           </div>
 
-          {/* 5. INTERACTIVE SPENDING & PROTECTION STREAM GRAPH */}
-          <div className="rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.18] p-5 sm:p-6 space-y-5 shadow-xs dark:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)]">
-            {/* Graph Header with Interactive Filters */}
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <h2 className="type-tagline text-zinc-900 dark:text-white">
-                  Spending & Protection Stream
-                </h2>
-                <p className="type-caption text-zinc-500 dark:text-[#909099]">
-                  Interactive authorization volume and fraud defense stream
-                </p>
-              </div>
-
-              {/* Filter Controls: Time Range & Status */}
-              <div className="flex flex-wrap items-center gap-2.5">
-                {/* Status Filter */}
-                <div className="inline-flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.18]">
-                  <Filter className="w-3 h-3 text-zinc-400 dark:text-[#909099] ml-1.5 mr-1" />
-                  {(['all', 'approved', 'step-up', 'declined'] as StatusStreamFilter[]).map((status) => (
-                    <button
-                      key={status}
-                      type="button"
-                      onClick={() => setStatusFilter(status)}
-                      className={`px-2.5 py-1 rounded-md type-fine-print capitalize transition-all cursor-pointer ${
-                        statusFilter === status
-                          ? 'bg-white text-zinc-900 border border-zinc-200/80 dark:bg-white/15 dark:text-white dark:border-white/10 shadow-xs font-semibold'
-                          : 'text-zinc-600 dark:text-[#909099] hover:text-zinc-900 dark:hover:text-white'
-                      }`}
-                    >
-                      {status === 'all' ? 'All' : status === 'step-up' ? 'Flagged' : status}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Time Range Filter */}
-                <div className="inline-flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.18]">
-                  <Calendar className="w-3 h-3 text-zinc-400 dark:text-[#909099] ml-1.5 mr-1" />
-                  {(['24H', '7D', '30D'] as TimeRangeFilter[]).map((range) => (
-                    <button
-                      key={range}
-                      type="button"
-                      onClick={() => setTimeRange(range)}
-                      className={`px-2.5 py-1 rounded-md type-fine-print font-mono transition-all cursor-pointer ${
-                        timeRange === range
-                          ? 'bg-white text-zinc-900 border border-zinc-200/80 dark:bg-white/15 dark:text-white dark:border-white/10 shadow-xs font-semibold'
-                          : 'text-zinc-600 dark:text-[#909099] hover:text-zinc-900 dark:hover:text-white'
-                      }`}
-                    >
-                      {range}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Quick telemetry summary cards for selected filter */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
-              <div className="p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.18]">
-                <span className="type-fine-print font-semibold text-zinc-500 dark:text-[#909099]">Filter volume</span>
-                <p className="type-body-strong font-heading text-zinc-900 dark:text-white mt-0.5">{formatINR(streamAggregateVolume)}</p>
-              </div>
-              <div className="p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.18]">
-                <span className="type-fine-print font-semibold text-zinc-500 dark:text-[#909099]">Transaction activity</span>
-                <p className="type-body-strong font-heading text-zinc-900 dark:text-white mt-0.5">{streamAggregateCount.toLocaleString()} events</p>
-              </div>
-              <div className="col-span-2 sm:col-span-1 p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.18]">
-                <span className="type-fine-print font-semibold text-zinc-500 dark:text-[#909099]">Security status</span>
-                <p className="type-body-strong font-heading text-emerald-600 dark:text-emerald-400 mt-0.5 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  Protected
-                </p>
-              </div>
-            </div>
-
-            {/* Recharts Interactive Area Chart */}
-            <div className="h-52 w-full pt-2">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={chartStreamData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="streamGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor={streamColor} stopOpacity={0.25} />
-                      <stop offset="95%" stopColor={streamColor} stopOpacity={0.0} />
-                    </linearGradient>
-                  </defs>
-                  <XAxis
-                    dataKey="time"
-                    stroke="#5E5E68"
-                    fontSize={11}
-                    tickLine={false}
-                    axisLine={false}
-                  />
-                  <YAxis
-                    stroke="#5E5E68"
-                    fontSize={11}
-                    tickLine={false}
-                    axisLine={false}
-                    tickFormatter={(val) => formatINRCompact(val)}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#0E0E12',
-                      borderColor: 'rgba(255,255,255,0.08)',
-                      borderRadius: '10px',
-                      color: '#FFFFFF',
-                      fontSize: '12px',
-                      boxShadow: '0 8px 24px rgba(0,0,0,0.8)',
-                    }}
-                    formatter={(val: number | string, name: string) => {
-                      if (name === 'displayVolume') return [formatINR(Number(val)), 'Volume'];
-                      return [val, name];
-                    }}
-                    labelFormatter={(label) => `Interval: ${label}`}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="displayVolume"
-                    stroke={streamColor}
-                    strokeWidth={2}
-                    fillOpacity={1}
-                    fill="url(#streamGrad)"
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
+          {/* 5. TRANSACTION ANALYTICS: BAR CHART & PIE CHART */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+            <ChartBarInteractive chartData={barChartData} />
+            <ChartPieDonutText
+              fraudCount={barChartData.reduce((acc, d) => acc + d.fraud, 0)}
+              legitimateCount={barChartData.reduce((acc, d) => acc + d.legitimate, 0)}
+            />
           </div>
 
           {/* 6. RECENT TRANSACTIONS TABLE & MOBILE CARDS */}

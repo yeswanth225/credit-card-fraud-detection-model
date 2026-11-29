@@ -40,6 +40,8 @@
   --border: #E2E8F0;
   --input: #CBD5E1;
   --ring: #18181B;
+  --chart-1: #93C5FD;
+  --chart-2: #2563EB;
 }
 
 html.dark {
@@ -80,6 +82,8 @@ html.dark {
   --border: rgba(255, 255, 255, 0.14);
   --input: rgba(255, 255, 255, 0.16);
   --ring: #D4D4D8;
+  --chart-1: #93C5FD;
+  --chart-2: #2563EB;
 }
 
 @theme {
