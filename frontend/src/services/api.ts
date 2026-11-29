@@ -150,9 +150,14 @@ export class FraudShieldApiService {
   private readonly defaultTimeoutMs: number;
 
   constructor() {
-    this.baseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/+$/, '');
+    // Check both VITE_API_BASE_URL and VITE_API_URL (used across deployment docs)
+    const envUrl = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL;
+    // Fallback to empty string in production (enables relative path rewrites) or localhost in dev
+    const defaultUrl = import.meta.env.DEV ? 'http://localhost:8000' : '';
+    this.baseUrl = (envUrl || defaultUrl).replace(/\/+$/, '');
     this.dataMode = (import.meta.env.VITE_DATA_MODE === 'live' ? 'live' : 'demo');
-    this.defaultTimeoutMs = 10000;
+    // 30-second default timeout to handle free-tier cloud cold starts (e.g., Render spin-up)
+    this.defaultTimeoutMs = 30000;
   }
 
   public getDataMode(): DataMode {
@@ -205,7 +210,13 @@ export class FraudShieldApiService {
       }
 
       if (err instanceof DOMException && err.name === 'AbortError') {
-        throw new ApiError(`Request timed out after ${timeoutMs}ms`, 0, 'Timeout', false, true);
+        throw new ApiError(
+          `Request timed out after ${timeoutMs / 1000}s. If your backend is hosted on Render or another free tier, it may take 50-60s to wake up from idle. Please retry in a few seconds.`,
+          0,
+          'Timeout',
+          false,
+          true
+        );
       }
 
       const message = err instanceof Error ? err.message : 'Unknown network failure';
@@ -291,10 +302,10 @@ export class FraudShieldApiService {
   /**
    * System health check.
    */
-  public async checkHealth(): Promise<HealthCheckResponse> {
+  public async checkHealth(timeoutMs = 15000): Promise<HealthCheckResponse> {
     return this.request<HealthCheckResponse>('/api/verification/health', {
       method: 'GET',
-    });
+    }, timeoutMs);
   }
 }
 

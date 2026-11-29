@@ -1,6 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Shield, Search, Bell, CheckCircle2, AlertTriangle, ShieldCheck, User } from 'lucide-react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { Shield, Search, Bell, CheckCircle2, AlertTriangle, ShieldCheck, User, RefreshCw, Wifi, WifiOff } from 'lucide-react';
 import { NotificationItem } from '../types';
+import { apiService } from '../services/api';
 
 interface TopBarProps {
   notifications: NotificationItem[];
@@ -26,6 +27,36 @@ export const TopBar: React.FC<TopBarProps> = ({
   const userRef = useRef<HTMLDivElement>(null);
 
   const pendingCount = notifications.filter((n) => n.unread).length;
+
+  const [backendStatus, setBackendStatus] = useState<'checking' | 'connected' | 'disconnected' | 'demo'>('checking');
+
+  const checkBackendHealth = useCallback(async () => {
+    if (apiService.getDataMode() !== 'live') {
+      setBackendStatus('demo');
+      return;
+    }
+    setBackendStatus('checking');
+    try {
+      const res = await apiService.checkHealth(10000);
+      if (res && (res.status === 'healthy' || res.status === 'operational' || res.classical_model === 'operational')) {
+        setBackendStatus('connected');
+      } else {
+        setBackendStatus('connected');
+      }
+    } catch {
+      setBackendStatus('disconnected');
+    }
+  }, []);
+
+  useEffect(() => {
+    checkBackendHealth();
+    const interval = setInterval(() => {
+      if (apiService.getDataMode() === 'live') {
+        checkBackendHealth();
+      }
+    }, 30000);
+    return () => clearInterval(interval);
+  }, [checkBackendHealth]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -77,8 +108,61 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       </div>
 
-      {/* Right section: Notification bell, User avatar */}
+      {/* Right section: Backend status, Notification bell, User avatar */}
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        {/* Backend Connection Status Badge */}
+        <button
+          onClick={checkBackendHealth}
+          type="button"
+          title={
+            backendStatus === 'connected'
+              ? `FastAPI Backend Connected (${apiService.getBaseUrl() || 'Live API'}). Click to test.`
+              : backendStatus === 'demo'
+              ? 'Running in Demo Mode (Simulated Data). Set VITE_DATA_MODE=live in Vercel to connect live FastAPI.'
+              : backendStatus === 'checking'
+              ? 'Testing connection to FastAPI backend...'
+              : `FastAPI Backend Offline (${apiService.getBaseUrl() || 'URL unset'}). Click to retry.`
+          }
+          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono border transition-all cursor-pointer ${
+            backendStatus === 'connected'
+              ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20'
+              : backendStatus === 'demo'
+              ? 'bg-amber-500/10 text-amber-400 border-amber-500/20 hover:bg-amber-500/20'
+              : backendStatus === 'checking'
+              ? 'bg-blue-500/10 text-blue-400 border-blue-500/20 animate-pulse'
+              : 'bg-rose-500/10 text-rose-400 border-rose-500/20 hover:bg-rose-500/20'
+          }`}
+        >
+          <span
+            className={`w-1.5 h-1.5 rounded-full ${
+              backendStatus === 'connected'
+                ? 'bg-emerald-400'
+                : backendStatus === 'demo'
+                ? 'bg-amber-400'
+                : backendStatus === 'checking'
+                ? 'bg-blue-400 animate-ping'
+                : 'bg-rose-400'
+            }`}
+          />
+          <span className="hidden xs:inline">
+            {backendStatus === 'connected'
+              ? 'API Live'
+              : backendStatus === 'demo'
+              ? 'Demo Mode'
+              : backendStatus === 'checking'
+              ? 'Checking...'
+              : 'API Offline'}
+          </span>
+          <span className="xs:hidden">
+            {backendStatus === 'connected'
+              ? 'Live'
+              : backendStatus === 'demo'
+              ? 'Demo'
+              : backendStatus === 'checking'
+              ? '...'
+              : 'Offline'}
+          </span>
+        </button>
         {/* Notification Bell with animated pending badge */}
         <div className="relative" ref={notifRef}>
           <button

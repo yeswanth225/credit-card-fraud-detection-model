@@ -68,17 +68,26 @@ app = FastAPI(
 )
 
 # Middleware stack
-# 1. CORS for frontend development
-allowed_origins = (
-    os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000,http://localhost:3002")
-    .split(",")
+# 1. CORS for frontend development and production deployments (Vercel, Render)
+raw_cors = os.getenv(
+    "CORS_ORIGINS",
+    "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000,http://localhost:3002"
 )
-allowed_origins = [origin.strip() for origin in allowed_origins if origin.strip()]
+if raw_cors.strip() == "*":
+    allowed_origins = ["*"]
+else:
+    # Filter out wildcards from allowed_origins (Starlette requires exact matches or regex)
+    allowed_origins = [origin.strip() for origin in raw_cors.split(",") if origin.strip() and "*" not in origin]
+
+cors_origin_regex = os.getenv(
+    "CORS_ORIGIN_REGEX",
+    r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$|^https://.*\.vercel\.app$"
+)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
-    allow_origin_regex=r"https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+    allow_origin_regex=cors_origin_regex,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
