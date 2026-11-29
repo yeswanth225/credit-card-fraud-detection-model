@@ -474,16 +474,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <div className="space-y-8 pb-16">
       {/* 1. TOP SECURITY STATUS HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-white/[0.06] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-white/[0.13] pb-5">
         <div>
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="type-display-md text-zinc-900 dark:text-white">
-              Welcome, {ACTIVE_DEMO_CARDHOLDER_NAME.split(' ')[0]}
-            </h1>
-            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full type-fine-print font-mono bg-zinc-100 text-zinc-600 border border-zinc-200 dark:bg-white/5 dark:text-[#909099] dark:border-white/5">
-              Primary Cardholder
-            </span>
-          </div>
+          <h1 className="type-display-md text-zinc-900 dark:text-white">
+            Welcome, {ACTIVE_DEMO_CARDHOLDER_NAME.split(' ')[0]}
+          </h1>
           <div className="flex items-center gap-2 mt-1.5">
             <span className="relative flex h-2 w-2 shrink-0">
               {isCardFrozen ? (
@@ -519,11 +514,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigateToTab('fraud-alerts')}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-zinc-900 text-white hover:bg-black dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700 border border-zinc-800 dark:border-white/10 type-caption transition-colors cursor-pointer shadow-xs"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200/90 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20 dark:border-rose-500/20 type-caption font-medium transition-colors cursor-pointer shadow-xs"
             >
-              <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
+              <AlertTriangle className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400" />
               <span>{pendingAlerts.length} Alert Requires Review</span>
-              <ArrowRight className="w-3.5 h-3.5 ml-0.5 text-zinc-400 dark:text-[#909099]" />
+              <ArrowRight className="w-3.5 h-3.5 ml-0.5 text-rose-500/80 dark:text-rose-300/80" />
             </button>
           )}
         </div>
@@ -555,8 +550,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* GLOBAL LOADING STATE */}
       {isLoading && (
-        <div className="p-12 rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.04] text-center space-y-3 shadow-xs">
-          <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/5 mx-auto flex items-center justify-center">
+        <div className="p-12 rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] text-center space-y-3 shadow-xs">
+          <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.12] mx-auto flex items-center justify-center">
             <Loader2 className="w-6 h-6 text-[#6366F1] animate-spin" />
           </div>
           <div className="space-y-1.5">
@@ -578,21 +573,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="relative overflow-hidden p-4 sm:p-5 rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs dark:shadow-none"
+              className="relative overflow-hidden p-4 sm:p-5 rounded-xl bg-amber-50/50 dark:bg-amber-500/[0.04] border border-amber-200/80 dark:border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs dark:shadow-none"
             >
               <div className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/5 flex items-center justify-center text-amber-600 dark:text-white shrink-0 mt-0.5">
+                <div className="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 mt-0.5">
                   <AlertTriangle className="w-4.5 h-4.5" />
                 </div>
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="type-micro-legal font-mono font-semibold px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                      ACTION REQUIRED
-                    </span>
-                    <span className="type-body-strong text-zinc-900 dark:text-white font-heading">
-                      Pending Verification Challenge
-                    </span>
-                  </div>
+                  <span className="type-body-strong text-zinc-900 dark:text-white font-heading block">
+                    Pending Verification Challenge
+                  </span>
                   <p className="type-caption text-zinc-600 dark:text-[#909099]">
                     An unusual charge of <span className="text-zinc-900 dark:text-white font-semibold">{formatINR(pendingAlerts[0].amount)}</span> at <span className="text-zinc-900 dark:text-white font-semibold">{pendingAlerts[0].merchant.name}</span> requires your authorization.
                   </p>
@@ -602,7 +592,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectTransaction(pendingAlerts[0])}
-                className="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-black text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-black type-caption-strong shadow-sm transition-all cursor-pointer self-start sm:self-auto min-h-[38px] shrink-0"
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white dark:bg-indigo-500 dark:hover:bg-indigo-400 border border-indigo-600/20 dark:border-indigo-400/20 type-caption-strong shadow-xs transition-all cursor-pointer self-start sm:self-auto min-h-[38px] shrink-0"
               >
                 Review & Authorize
               </button>
@@ -651,15 +641,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               value={pendingAlerts.length}
               suffix=""
               subValue={pendingAlerts.length === 0 ? 'No actions pending' : 'Requires verification'}
-              badge={
-                pendingAlerts.length > 0
-                  ? {
-                      text: 'Review Now',
-                      color: 'rose',
-                      pulse: true,
-                    }
-                  : undefined
-              }
               icon={Clock}
             />
 
@@ -685,18 +666,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           {/* 5. INTERACTIVE SPENDING & PROTECTION STREAM GRAPH */}
-          <div className="rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.06] p-5 sm:p-6 space-y-5 shadow-xs dark:shadow-none">
+          <div className="rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] p-5 sm:p-6 space-y-5 shadow-xs dark:shadow-none">
             {/* Graph Header with Interactive Filters */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="type-tagline text-zinc-900 dark:text-white">
-                    Spending & Protection Stream
-                  </h2>
-                  <span className="type-fine-print font-mono text-zinc-600 dark:text-[#909099] px-2 py-0.5 rounded bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.05]">
-                    {formatINR(streamAggregateVolume)}
-                  </span>
-                </div>
+                <h2 className="type-tagline text-zinc-900 dark:text-white">
+                  Spending & Protection Stream
+                </h2>
                 <p className="type-caption text-zinc-500 dark:text-[#909099]">
                   Interactive authorization volume and fraud defense stream
                 </p>
@@ -705,7 +681,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {/* Filter Controls: Time Range & Status */}
               <div className="flex flex-wrap items-center gap-2.5">
                 {/* Status Filter */}
-                <div className="inline-flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.06]">
+                <div className="inline-flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.13]">
                   <Filter className="w-3 h-3 text-zinc-400 dark:text-[#909099] ml-1.5 mr-1" />
                   {(['all', 'approved', 'step-up', 'declined'] as StatusStreamFilter[]).map((status) => (
                     <button
@@ -724,7 +700,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 </div>
 
                 {/* Time Range Filter */}
-                <div className="inline-flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.06]">
+                <div className="inline-flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.13]">
                   <Calendar className="w-3 h-3 text-zinc-400 dark:text-[#909099] ml-1.5 mr-1" />
                   {(['24H', '7D', '30D'] as TimeRangeFilter[]).map((range) => (
                     <button
@@ -746,15 +722,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
             {/* Quick telemetry summary cards for selected filter */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
-              <div className="p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.07]">
+              <div className="p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.13]">
                 <span className="type-fine-print font-semibold text-zinc-500 dark:text-[#909099]">Filter volume</span>
                 <p className="type-body-strong font-heading text-zinc-900 dark:text-white mt-0.5">{formatINR(streamAggregateVolume)}</p>
               </div>
-              <div className="p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.07]">
+              <div className="p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.13]">
                 <span className="type-fine-print font-semibold text-zinc-500 dark:text-[#909099]">Transaction activity</span>
                 <p className="type-body-strong font-heading text-zinc-900 dark:text-white mt-0.5">{streamAggregateCount.toLocaleString()} events</p>
               </div>
-              <div className="col-span-2 sm:col-span-1 p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.07]">
+              <div className="col-span-2 sm:col-span-1 p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.13]">
                 <span className="type-fine-print font-semibold text-zinc-500 dark:text-[#909099]">Security status</span>
                 <p className="type-body-strong font-heading text-emerald-600 dark:text-emerald-400 mt-0.5 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -851,8 +827,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           {/* 7. RECENT SECURITY ACTIVITY TIMELINE */}
-          <div className="rounded-xl bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.08] p-5 sm:p-6 space-y-4 shadow-xs dark:shadow-none">
-            <div className="flex items-center justify-between border-b border-zinc-100 dark:border-white/[0.08] pb-3 gap-4">
+          <div className="rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] p-5 sm:p-6 space-y-4 shadow-xs dark:shadow-none">
+            <div className="flex items-center justify-between border-b border-zinc-100 dark:border-white/[0.13] pb-3 gap-4">
               <div>
                 <h2 className="type-tagline text-zinc-900 dark:text-white">
                   Recent Security Actions

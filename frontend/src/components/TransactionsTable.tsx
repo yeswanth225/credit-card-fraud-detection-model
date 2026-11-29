@@ -75,9 +75,9 @@ export const TransactionsTable: React.FC<TransactionsTableProps> = ({
   };
 
   return (
-    <div className="rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.08] overflow-hidden shadow-xs dark:shadow-none">
+    <div className="rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] overflow-hidden shadow-xs dark:shadow-none">
       {/* Table Header & Quick Filters */}
-      <div className="p-4 sm:p-5 border-b border-zinc-100 dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
+      <div className="p-4 sm:p-5 border-b border-zinc-100 dark:border-white/[0.13] flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="type-body-strong font-heading text-zinc-900 dark:text-white">
             Transaction Activity Ledger
@@ -140,7 +140,7 @@ export const TransactionsTable: React.FC<TransactionsTableProps> = ({
       <div className="hidden lg:block overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-zinc-200 dark:border-white/[0.04] bg-zinc-50 dark:bg-[#070709] type-fine-print text-zinc-500 dark:text-[#909099] font-semibold">
+            <tr className="border-b border-zinc-200 dark:border-white/[0.13] bg-zinc-50 dark:bg-[#070709] type-fine-print text-zinc-500 dark:text-[#909099] font-semibold">
               <th
                 onClick={() => toggleSort('time')}
                 className="py-3.5 px-5 cursor-pointer hover:text-zinc-900 dark:hover:text-white transition-colors"
@@ -166,7 +166,7 @@ export const TransactionsTable: React.FC<TransactionsTableProps> = ({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-zinc-100 dark:divide-white/[0.06] type-caption">
+          <tbody className="divide-y divide-zinc-100 dark:divide-white/[0.10] type-caption">
             {isLoading ? (
               Array.from({ length: 5 }).map((_, i) => (
                 <tr key={`loading-${i}`} className="animate-pulse">
@@ -252,7 +252,7 @@ export const TransactionsTable: React.FC<TransactionsTableProps> = ({
                     {/* Merchant & Category */}
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/5 flex items-center justify-center text-zinc-800 dark:text-white font-semibold text-xs shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.12] flex items-center justify-center text-zinc-800 dark:text-white font-semibold text-xs shrink-0">
                           {tx.merchant.name.charAt(0)}
                         </div>
                         <div>
@@ -346,13 +346,13 @@ export const TransactionsTable: React.FC<TransactionsTableProps> = ({
               <div
                 key={tx.id}
                 onClick={() => onSelectTransaction(tx)}
-                className={`p-4 hover:bg-zinc-50 dark:hover:bg-white/[0.02] active:bg-zinc-100 dark:active:bg-white/[0.04] transition-colors cursor-pointer space-y-2.5 min-h-[64px] border-b border-zinc-100 dark:border-white/[0.03] ${
+                className={`p-4 hover:bg-zinc-50 dark:hover:bg-white/[0.02] active:bg-zinc-100 dark:active:bg-white/[0.04] transition-colors cursor-pointer space-y-2.5 min-h-[64px] border-b border-zinc-100 dark:border-white/[0.13] ${
                   isHighlighted ? 'bg-indigo-50 dark:bg-white/[0.05]' : ''
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/5 flex items-center justify-center text-zinc-800 dark:text-white font-semibold text-xs shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.12] flex items-center justify-center text-zinc-800 dark:text-white font-semibold text-xs shrink-0">
                       {tx.merchant.name.charAt(0)}
                     </div>
                     <div className="min-w-0">

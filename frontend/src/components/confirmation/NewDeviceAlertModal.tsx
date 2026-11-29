@@ -99,10 +99,10 @@ export const NewDeviceAlertModal: React.FC<NewDeviceAlertModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 12 }}
         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full max-w-lg rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.08] p-8 shadow-2xl space-y-8 text-zinc-900 dark:text-white"
+        className="relative w-full max-w-lg rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] p-8 shadow-2xl space-y-8 text-zinc-900 dark:text-white"
       >
         {/* Header & Close Button */}
-        <div className="flex items-start justify-between gap-4 border-b border-zinc-200 dark:border-white/[0.08] pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-zinc-200 dark:border-white/[0.13] pb-4">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
               <ShieldAlert className="w-6 h-6 stroke-[2.2]" />
@@ -136,8 +136,8 @@ export const NewDeviceAlertModal: React.FC<NewDeviceAlertModalProps> = ({
         </p>
 
         {/* Real Device Information Card */}
-        <div className="rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.06] p-5 space-y-4 text-xs sm:text-sm">
-          <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.06] pb-3">
+        <div className="rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.13] p-5 space-y-4 text-xs sm:text-sm">
+          <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.13] pb-3">
             <span className="text-zinc-600 dark:text-[#909099] font-medium flex items-center gap-2">
               <Laptop className="w-4 h-4 text-blue-500" />
               Browser & Platform:
@@ -145,7 +145,7 @@ export const NewDeviceAlertModal: React.FC<NewDeviceAlertModalProps> = ({
             <span className="font-semibold text-zinc-900 dark:text-white font-mono">{device.label}</span>
           </div>
 
-          <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.06] pb-3">
+          <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.13] pb-3">
             <span className="text-zinc-600 dark:text-[#909099] font-medium flex items-center gap-2">
               <Clock className="w-4 h-4 text-zinc-400" />
               Session Login Time:
@@ -153,7 +153,7 @@ export const NewDeviceAlertModal: React.FC<NewDeviceAlertModalProps> = ({
             <span className="font-mono text-zinc-900 dark:text-white">{formattedTime}</span>
           </div>
 
-          <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.06] pb-3">
+          <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.13] pb-3">
             <span className="text-zinc-600 dark:text-[#909099] font-medium flex items-center gap-2">
               <Globe className="w-4 h-4 text-emerald-500" />
               Account Home Region:
@@ -170,7 +170,7 @@ export const NewDeviceAlertModal: React.FC<NewDeviceAlertModalProps> = ({
         </div>
 
         {/* Demo Limitation Notice */}
-        <div className="flex items-start gap-2 p-4 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/5 text-xs text-zinc-600 dark:text-zinc-400 leading-snug">
+        <div className="flex items-start gap-2 p-4 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.12] text-xs text-zinc-600 dark:text-zinc-400 leading-snug">
           <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
           <span>
             This alert recognizes the local browser storage session. Revoking access clears your active demo authentication session.

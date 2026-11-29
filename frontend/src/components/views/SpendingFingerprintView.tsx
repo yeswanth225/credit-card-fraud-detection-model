@@ -86,7 +86,7 @@ export const SpendingFingerprintView: React.FC<SpendingFingerprintViewProps> = (
   return (
     <div className="space-y-8 pb-16">
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-200 dark:border-white/[0.08] pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-200 dark:border-white/[0.13] pb-5">
         <div>
           <div className="flex items-center gap-2">
             <span className="p-2 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-400/25">
@@ -113,7 +113,7 @@ export const SpendingFingerprintView: React.FC<SpendingFingerprintViewProps> = (
               id="card-scope-select"
               value={selectedCardId}
               onChange={(e) => setSelectedCardId(e.target.value)}
-              className="appearance-none bg-zinc-100 dark:bg-[#16161D] border border-zinc-200 dark:border-white/[0.08] hover:border-zinc-300 dark:hover:border-white/[0.14] text-zinc-900 dark:text-white text-xs sm:text-sm font-medium rounded-xl pl-3 pr-9 py-2 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/20 focus:border-[#38BDF8] cursor-pointer"
+              className="appearance-none bg-zinc-100 dark:bg-[#16161D] border border-zinc-200 dark:border-white/[0.13] hover:border-zinc-300 dark:hover:border-white/[0.14] text-zinc-900 dark:text-white text-xs sm:text-sm font-medium rounded-xl pl-3 pr-9 py-2 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#38BDF8]/20 focus:border-[#38BDF8] cursor-pointer"
             >
               {cardOptions.map((opt) => (
                 <option key={opt.id} value={opt.id} className="bg-white dark:bg-[#121216] text-zinc-900 dark:text-white">
@@ -129,7 +129,7 @@ export const SpendingFingerprintView: React.FC<SpendingFingerprintViewProps> = (
       </div>
 
       {/* Scope Identity Context Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl text-xs sm:text-sm text-zinc-600 dark:text-[#A1A1AA] shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.13] rounded-2xl text-xs sm:text-sm text-zinc-600 dark:text-[#A1A1AA] shadow-xs">
         <div className="flex items-center gap-3">
           <div className="w-2.5 h-2.5 rounded-full bg-sky-500"></div>
           <div>
@@ -147,7 +147,7 @@ export const SpendingFingerprintView: React.FC<SpendingFingerprintViewProps> = (
         {/* Sample Size Status Tag */}
         <div className="flex items-center gap-2">
           {fingerprint.sampleSize === 0 ? (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-zinc-100 dark:bg-[#181822] text-zinc-600 dark:text-[#A1A1AA] border border-zinc-200 dark:border-white/[0.08]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-zinc-100 dark:bg-[#181822] text-zinc-600 dark:text-[#A1A1AA] border border-zinc-200 dark:border-white/[0.13]">
               <Info className="w-3.5 h-3.5 text-zinc-400 dark:text-[#71717A]" />
               0 Recorded Authorizations
             </span>
@@ -167,7 +167,7 @@ export const SpendingFingerprintView: React.FC<SpendingFingerprintViewProps> = (
 
       {/* Primary Amount Statistics */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-4 shadow-xs space-y-1">
+        <div className="bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.13] rounded-2xl p-4 shadow-xs space-y-1">
           <div className="type-fine-print text-zinc-500 dark:text-[#71717A] font-semibold">
             Total spend volume
           </div>
@@ -177,7 +177,7 @@ export const SpendingFingerprintView: React.FC<SpendingFingerprintViewProps> = (
           <div className="text-[11px] text-zinc-500 dark:text-[#A1A1AA]">Cumulative confirmed volume</div>
         </div>
 
-        <div className="bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-4 shadow-xs space-y-1">
+        <div className="bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.13] rounded-2xl p-4 shadow-xs space-y-1">
           <div className="type-fine-print text-zinc-500 dark:text-[#71717A] font-semibold">
             Typical amount
           </div>
@@ -187,7 +187,7 @@ export const SpendingFingerprintView: React.FC<SpendingFingerprintViewProps> = (
           <div className="text-[11px] text-zinc-500 dark:text-[#A1A1AA]">Median transaction baseline</div>
         </div>
 
-        <div className="bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-4 shadow-xs space-y-1">
+        <div className="bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.13] rounded-2xl p-4 shadow-xs space-y-1">
           <div className="type-fine-print text-zinc-500 dark:text-[#71717A] font-semibold">
             Average amount
           </div>
@@ -197,7 +197,7 @@ export const SpendingFingerprintView: React.FC<SpendingFingerprintViewProps> = (
           <div className="text-[11px] text-zinc-500 dark:text-[#A1A1AA]">Sample average</div>
         </div>
 
-        <div className="bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-4 shadow-xs space-y-1">
+        <div className="bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.13] rounded-2xl p-4 shadow-xs space-y-1">
           <div className="type-fine-print text-zinc-500 dark:text-[#71717A] font-semibold">
             Confirmed transactions
           </div>
@@ -211,9 +211,9 @@ export const SpendingFingerprintView: React.FC<SpendingFingerprintViewProps> = (
       {/* Middle Row: Category Distribution & Geographic Footprint */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Category Distribution */}
-        <div className="bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4 shadow-xs">
+        <div className="bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.13] rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4 shadow-xs">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-white/[0.08]">
+            <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-white/[0.13]">
               <div className="flex items-center gap-2">
                 <Tag className="w-4 h-4 text-sky-500 dark:text-sky-400" />
                 <h3 className="text-sm sm:text-base font-semibold text-zinc-900 dark:text-white font-heading">
@@ -255,9 +255,9 @@ export const SpendingFingerprintView: React.FC<SpendingFingerprintViewProps> = (
         </div>
 
         {/* Geographic Footprint */}
-        <div className="bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4 shadow-xs">
+        <div className="bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.13] rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4 shadow-xs">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-white/[0.08]">
+            <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-white/[0.13]">
               <div className="flex items-center gap-2">
                 <Globe className="w-4 h-4 text-emerald-500 dark:text-emerald-400" />
                 <h3 className="text-sm sm:text-base font-semibold text-zinc-900 dark:text-white font-heading">
@@ -306,7 +306,7 @@ export const SpendingFingerprintView: React.FC<SpendingFingerprintViewProps> = (
                     {fingerprint.geographic.countries.map((c) => (
                       <div
                         key={c.countryCode}
-                        className="flex items-center justify-between px-3 py-2 rounded-xl bg-zinc-50 dark:bg-[#16161D] border border-zinc-200 dark:border-white/[0.06] text-xs"
+                        className="flex items-center justify-between px-3 py-2 rounded-xl bg-zinc-50 dark:bg-[#16161D] border border-zinc-200 dark:border-white/[0.13] text-xs"
                       >
                         <div className="flex items-center gap-2 truncate">
                           <span className="font-mono font-bold text-zinc-900 dark:text-white bg-zinc-200 dark:bg-[#1E1E28] px-1.5 py-0.5 rounded text-[10px]">

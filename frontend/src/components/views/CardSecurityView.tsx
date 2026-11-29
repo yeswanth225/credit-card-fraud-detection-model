@@ -59,7 +59,7 @@ export const CardSecurityView: React.FC<CardSecurityViewProps> = ({
   return (
     <div className="space-y-8 pb-16">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-white/[0.04] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-white/[0.13] pb-5">
         <div>
           <h1 className="type-display-md text-zinc-900 dark:text-white">
             Card Security & Controls
@@ -83,8 +83,8 @@ export const CardSecurityView: React.FC<CardSecurityViewProps> = ({
       {/* Grid of 3 Card Security Feature Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* 1. Instant Card Freeze Status (Canonical Control) */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.08] space-y-3 shadow-xs dark:shadow-none">
-          <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/5 flex items-center justify-center text-zinc-800 dark:text-white">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] space-y-3 shadow-xs dark:shadow-none">
+          <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.12] flex items-center justify-center text-zinc-800 dark:text-white">
             {isCardFrozen ? <Lock className="w-4.5 h-4.5 text-rose-500 dark:text-rose-400" /> : <Unlock className="w-4.5 h-4.5 text-emerald-500 dark:text-emerald-400" />}
           </div>
           <div className="space-y-1.5">
@@ -111,8 +111,8 @@ export const CardSecurityView: React.FC<CardSecurityViewProps> = ({
         </div>
 
         {/* 2. EMV 3DS 2.0 Biometric Challenge */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.08] space-y-3 shadow-xs dark:shadow-none">
-          <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/5 flex items-center justify-center text-zinc-800 dark:text-white">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] space-y-3 shadow-xs dark:shadow-none">
+          <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.12] flex items-center justify-center text-zinc-800 dark:text-white">
             <KeyRound className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400" />
           </div>
           <div className="space-y-1.5">
@@ -130,8 +130,8 @@ export const CardSecurityView: React.FC<CardSecurityViewProps> = ({
         </div>
 
         {/* 3. Autonomous Fraud Freeze Policy */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.08] space-y-3 shadow-xs dark:shadow-none">
-          <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/5 flex items-center justify-center text-zinc-800 dark:text-white">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] space-y-3 shadow-xs dark:shadow-none">
+          <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.12] flex items-center justify-center text-zinc-800 dark:text-white">
             <ShieldAlert className="w-4.5 h-4.5 text-amber-500 dark:text-amber-400" />
           </div>
           <div className="space-y-1.5">
@@ -150,8 +150,8 @@ export const CardSecurityView: React.FC<CardSecurityViewProps> = ({
       </div>
 
       {/* Security Activity Timeline */}
-      <div className="rounded-2xl bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.08] p-5 sm:p-6 space-y-4 shadow-xs dark:shadow-none">
-        <div className="flex items-center justify-between border-b border-zinc-100 dark:border-white/[0.08] pb-3">
+      <div className="rounded-2xl bg-white dark:bg-[#121216] border border-zinc-200 dark:border-white/[0.13] p-5 sm:p-6 space-y-4 shadow-xs dark:shadow-none">
+        <div className="flex items-center justify-between border-b border-zinc-100 dark:border-white/[0.13] pb-3">
           <h2 className="type-tagline text-zinc-900 dark:text-white">
             Recent Card Security Events
           </h2>

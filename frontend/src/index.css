@@ -77,8 +77,8 @@ html.dark {
   --accent-foreground: #EDEDED;
   --destructive: #7F1D1D;
   --destructive-foreground: #EDEDED;
-  --border: rgba(255, 255, 255, 0.11);
-  --input: rgba(255, 255, 255, 0.14);
+  --border: rgba(255, 255, 255, 0.14);
+  --input: rgba(255, 255, 255, 0.16);
   --ring: #D4D4D8;
 }
 

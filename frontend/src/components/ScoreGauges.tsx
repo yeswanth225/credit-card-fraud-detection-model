@@ -132,7 +132,7 @@ export const ScoreGauges: React.FC<ScoreGaugesProps> = ({
       <div className="grid grid-cols-2 gap-4 pt-1">
         {/* Risk Score Gauge */}
         <div
-          className="flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.04] relative overflow-hidden"
+          className="flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.13] relative overflow-hidden"
           role="meter"
           aria-valuenow={riskScore}
           aria-valuemin={0}
@@ -199,7 +199,7 @@ export const ScoreGauges: React.FC<ScoreGaugesProps> = ({
 
         {/* Corroboration Score Gauge */}
         <div
-          className="flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.04] relative overflow-hidden"
+          className="flex flex-col items-center justify-center p-4 rounded-2xl bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.13] relative overflow-hidden"
           role="meter"
           aria-valuenow={corroborationScore}
           aria-valuemin={0}

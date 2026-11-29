@@ -61,13 +61,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Sidebar container */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 flex flex-col justify-between bg-white/95 dark:bg-[#0A0A0C]/95 backdrop-blur-xl border-r border-zinc-200/70 dark:border-white/[0.06] transition-transform duration-300 ease-out lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-64 flex flex-col justify-between bg-white/95 dark:bg-[#0A0A0C]/95 backdrop-blur-xl border-r border-zinc-200/70 dark:border-white/[0.13] transition-transform duration-300 ease-out lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Brand Header */}
         <div>
-          <div className="h-16 flex items-center justify-between px-5 border-b border-zinc-200/60 dark:border-white/[0.05]">
+          <div className="h-16 flex items-center justify-between px-5 border-b border-zinc-200/60 dark:border-white/[0.13]">
             <div className="flex items-center gap-3">
               <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-600 dark:bg-sky-500/15 dark:text-sky-400 border border-indigo-500/20 dark:border-sky-400/25">
                 <Shield className="w-4.5 h-4.5 stroke-[2.2]" />
@@ -77,7 +77,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <span className="font-heading text-[16px] font-semibold tracking-[-0.02em] text-zinc-900 dark:text-white">
                     FraudShield
                   </span>
-                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-zinc-100 text-zinc-600 border border-zinc-200/80 dark:bg-[#181822] dark:text-[#A1A1AA] dark:border-white/[0.08]">
+                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-zinc-100 text-zinc-600 border border-zinc-200/80 dark:bg-[#181822] dark:text-[#A1A1AA] dark:border-white/[0.13]">
                     Live
                   </span>
                 </div>
@@ -115,7 +115,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <div
                     className={`group relative flex items-center justify-between px-3.5 py-2.5 rounded-xl type-caption transition-colors duration-200 cursor-pointer ${
                       isActive
-                        ? 'bg-zinc-100/90 text-zinc-900 font-semibold border border-zinc-200/70 dark:bg-white/[0.07] dark:text-white dark:border-white/[0.07] shadow-2xs'
+                        ? 'bg-zinc-100/90 text-zinc-900 font-semibold border border-zinc-200/70 dark:bg-white/[0.07] dark:text-white dark:border-white/[0.13] shadow-2xs'
                         : 'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100/50 border border-transparent dark:text-[#909099] dark:hover:text-white dark:hover:bg-white/[0.04]'
                     }`}
                   >
@@ -155,8 +155,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Protection Telemetry Bottom Box */}
-        <div className="p-4 border-t border-zinc-200/60 dark:border-white/[0.05] space-y-3">
-          <div className="rounded-xl bg-zinc-50 dark:bg-[#121216] border border-zinc-200/70 dark:border-white/[0.06] p-3 space-y-2">
+        <div className="p-4 border-t border-zinc-200/60 dark:border-white/[0.13] space-y-3">
+          <div className="rounded-xl bg-zinc-50 dark:bg-[#121216] border border-zinc-200/70 dark:border-white/[0.13] p-3 space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="inline-flex rounded-full h-2 w-2 bg-emerald-500 dark:bg-emerald-400" />
