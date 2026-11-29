@@ -92,14 +92,14 @@ export const TopBar: React.FC<TopBarProps> = ({
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 h-16 w-full bg-white/95 dark:bg-[#0A0A0E]/95 backdrop-blur-xl border-b border-zinc-200/70 dark:border-white/[0.13] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-colors">
+    <header className="sticky top-0 z-30 h-16 w-full bg-white/95 dark:bg-[#0A0A0E]/95 backdrop-blur-xl border-b border-zinc-200/70 dark:border-white/[0.18] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-colors">
       {/* Left section: Mobile Sidebar Trigger / Mobile Brand / Active Section */}
       <div className="flex items-center gap-3 min-w-0">
         {onOpenMobileSidebar && (
           <button
             onClick={onOpenMobileSidebar}
             type="button"
-            className="lg:hidden p-2 rounded-xl bg-white hover:bg-zinc-100 text-zinc-700 dark:bg-white/[0.04] dark:text-[#EDEDED] dark:hover:bg-white/10 border border-zinc-200/80 dark:border-white/[0.13] transition-colors cursor-pointer"
+            className="lg:hidden p-2 rounded-xl bg-white hover:bg-zinc-100 text-zinc-700 dark:bg-white/[0.04] dark:text-[#EDEDED] dark:hover:bg-white/10 border border-zinc-200/80 dark:border-white/[0.18] transition-colors cursor-pointer"
             aria-label="Open navigation menu"
           >
             <Menu className="w-4 h-4" />
@@ -137,9 +137,9 @@ export const TopBar: React.FC<TopBarProps> = ({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search transactions..."
-            className="w-full bg-zinc-50 dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.13] rounded-xl pl-8 pr-8 py-1.5 text-[13px] tracking-[-0.014em] text-zinc-900 dark:text-[#EDEDED] placeholder-zinc-400 dark:placeholder-[#5E5E68] focus:outline-none focus:border-zinc-400 dark:focus:border-white/20 transition-all"
+            className="w-full bg-zinc-50 dark:bg-[#111115] border border-zinc-200 dark:border-white/[0.18] rounded-xl pl-8 pr-8 py-1.5 text-[13px] tracking-[-0.014em] text-zinc-900 dark:text-[#EDEDED] placeholder-zinc-400 dark:placeholder-[#5E5E68] focus:outline-none focus:border-zinc-400 dark:focus:border-white/20 transition-all"
           />
-          <kbd className="hidden md:inline-flex absolute right-2 top-1/2 -translate-y-1/2 px-1 py-0.2 text-[9px] font-mono text-zinc-400 dark:text-[#5E5E68] bg-zinc-100 dark:bg-[#18181E] border border-zinc-200 dark:border-white/[0.13] rounded">
+          <kbd className="hidden md:inline-flex absolute right-2 top-1/2 -translate-y-1/2 px-1 py-0.2 text-[9px] font-mono text-zinc-400 dark:text-[#5E5E68] bg-zinc-100 dark:bg-[#18181E] border border-zinc-200 dark:border-white/[0.18] rounded">
             ⌘K
           </kbd>
         </div>
@@ -204,7 +204,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         <div className="relative" ref={notifRef}>
           <button
             onClick={() => setNotificationsOpen(!notificationsOpen)}
-            className="relative p-2 rounded-xl bg-white text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-white/10 shadow-xs transition-colors cursor-pointer"
+            className="relative p-2 rounded-xl bg-white text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:bg-[#161822] dark:text-zinc-200 dark:hover:bg-[#1E2230] border border-zinc-200/90 dark:border-white/[0.18] shadow-xs transition-colors cursor-pointer"
             aria-label="View notifications"
           >
             <Bell className="w-4 h-4 text-zinc-700 dark:text-zinc-200" />
@@ -217,8 +217,8 @@ export const TopBar: React.FC<TopBarProps> = ({
 
           {/* Notifications Dropdown */}
           {notificationsOpen && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] shadow-2xl z-50 overflow-hidden text-zinc-900 dark:text-white animate-in fade-in zoom-in-95 duration-150">
-              <div className="px-4 py-3 border-b border-zinc-100 dark:border-white/[0.13] flex items-center justify-between">
+            <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.18] shadow-2xl z-50 overflow-hidden text-zinc-900 dark:text-white animate-in fade-in zoom-in-95 duration-150">
+              <div className="px-4 py-3 border-b border-zinc-100 dark:border-white/[0.18] flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="font-heading type-caption-strong text-zinc-900 dark:text-white">
                     Risk Alerts & Step-Ups
@@ -324,10 +324,10 @@ export const TopBar: React.FC<TopBarProps> = ({
         <div className="relative" ref={userRef}>
           <button
             onClick={() => setUserMenuOpen(!userMenuOpen)}
-            className="flex items-center gap-2.5 p-1 sm:pl-1.5 sm:pr-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/5 border border-transparent hover:border-zinc-200 dark:hover:border-white/5 transition-colors cursor-pointer"
+            className="flex items-center gap-2.5 p-1 sm:pl-1.5 sm:pr-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-white/5 border border-transparent hover:border-zinc-200 dark:border-white/[0.16] dark:hover:border-white/[0.16] transition-colors cursor-pointer"
             aria-label="User profile options"
           >
-            <div className="relative w-8 h-8 rounded-lg bg-zinc-900 dark:bg-white/5 border border-zinc-700 dark:border-white/10 flex items-center justify-center type-fine-print font-semibold text-white">
+            <div className="relative w-8 h-8 rounded-lg bg-indigo-600 dark:bg-indigo-500/20 border border-indigo-600/30 dark:border-indigo-400/30 flex items-center justify-center type-fine-print font-semibold text-white dark:text-indigo-200">
               EV
             </div>
             <div className="hidden sm:flex flex-col text-left">
@@ -342,8 +342,8 @@ export const TopBar: React.FC<TopBarProps> = ({
 
           {/* User Popover Menu */}
           {userMenuOpen && (
-            <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] shadow-2xl z-50 p-2 type-fine-print text-zinc-700 dark:text-[#909099] animate-in fade-in zoom-in-95 duration-150">
-              <div className="px-3 py-2 border-b border-zinc-100 dark:border-white/[0.13]">
+            <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.18] shadow-2xl z-50 p-2 type-fine-print text-zinc-700 dark:text-[#909099] animate-in fade-in zoom-in-95 duration-150">
+              <div className="px-3 py-2 border-b border-zinc-100 dark:border-white/[0.18]">
                 <p className="type-caption-strong text-zinc-900 dark:text-white">Eleanor Vance</p>
                 <p className="text-[11px] text-zinc-400 dark:text-[#5E5E68] font-mono mt-0.5">
                   eleanor.vance@fraudshield.me
@@ -369,7 +369,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                   Card Verification Settings
                 </button>
               </div>
-              <div className="pt-1 mt-1 border-t border-zinc-100 dark:border-white/[0.13]">
+              <div className="pt-1 mt-1 border-t border-zinc-100 dark:border-white/[0.18]">
                 <button
                   onClick={() => {
                     setUserMenuOpen(false);

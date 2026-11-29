@@ -46,7 +46,7 @@ export const StatCard: React.FC<StatCardProps> = ({
         delay: index * 0.04,
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="group relative flex flex-col justify-between rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] hover:border-zinc-300 dark:hover:border-white/[0.12] p-5 sm:p-6 transition-colors overflow-hidden shadow-xs dark:shadow-none"
+      className="group relative flex flex-col justify-between rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.18] hover:border-zinc-300 dark:hover:border-white/[0.18] p-5 sm:p-6 transition-colors overflow-hidden shadow-xs dark:shadow-[0_6px_22px_-6px_rgba(0,0,0,0.8)]"
     >
       {/* Top row: Title and Icon/Badge */}
       <div className="flex items-center justify-between gap-3 mb-3">
@@ -74,7 +74,7 @@ export const StatCard: React.FC<StatCardProps> = ({
           )}
 
           {Icon && (
-            <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.13] text-zinc-700 dark:text-white/80 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.18] text-zinc-700 dark:text-white/80 flex items-center justify-center">
               <Icon className="w-4 h-4" />
             </div>
           )}
@@ -110,7 +110,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       </div>
 
       {/* Bottom row: Subvalue and label */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-zinc-100 dark:border-white/[0.13]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-zinc-100 dark:border-white/[0.18]">
         {subValue && (
           <span className="type-fine-print text-zinc-500 dark:text-[#909099] truncate">
             {subValue}

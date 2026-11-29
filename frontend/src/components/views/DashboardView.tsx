@@ -474,7 +474,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <div className="space-y-8 pb-16">
       {/* 1. TOP SECURITY STATUS HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-white/[0.13] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-white/[0.18] pb-5">
         <div>
           <h1 className="type-display-md text-zinc-900 dark:text-white">
             Welcome, {ACTIVE_DEMO_CARDHOLDER_NAME.split(' ')[0]}
@@ -503,7 +503,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               onClick={fetchLiveDashboardData}
               disabled={isLoading}
               title="Refresh dashboard from backend"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:bg-white/[0.08] border border-zinc-200/90 dark:border-white/10 type-caption transition-colors cursor-pointer disabled:opacity-50 shadow-xs"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:bg-[#161822] dark:text-zinc-200 dark:hover:bg-[#1E2230] border border-zinc-200/90 dark:border-white/[0.18] type-caption transition-colors cursor-pointer disabled:opacity-50 shadow-xs"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -550,8 +550,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* GLOBAL LOADING STATE */}
       {isLoading && (
-        <div className="p-12 rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] text-center space-y-3 shadow-xs">
-          <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.12] mx-auto flex items-center justify-center">
+        <div className="p-12 rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.18] text-center space-y-3 shadow-xs">
+          <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.18] mx-auto flex items-center justify-center">
             <Loader2 className="w-6 h-6 text-[#6366F1] animate-spin" />
           </div>
           <div className="space-y-1.5">
@@ -573,7 +573,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="relative overflow-hidden p-4 sm:p-5 rounded-xl bg-amber-50/50 dark:bg-amber-500/[0.04] border border-amber-200/80 dark:border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs dark:shadow-none"
+              className="relative overflow-hidden p-4 sm:p-5 rounded-xl bg-amber-50/50 dark:bg-amber-500/[0.04] border border-amber-200/80 dark:border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs dark:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)]"
             >
               <div className="flex items-start gap-3.5">
                 <div className="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0 mt-0.5">
@@ -666,7 +666,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           {/* 5. INTERACTIVE SPENDING & PROTECTION STREAM GRAPH */}
-          <div className="rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] p-5 sm:p-6 space-y-5 shadow-xs dark:shadow-none">
+          <div className="rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.18] p-5 sm:p-6 space-y-5 shadow-xs dark:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)]">
             {/* Graph Header with Interactive Filters */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1">
@@ -681,7 +681,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {/* Filter Controls: Time Range & Status */}
               <div className="flex flex-wrap items-center gap-2.5">
                 {/* Status Filter */}
-                <div className="inline-flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.13]">
+                <div className="inline-flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.18]">
                   <Filter className="w-3 h-3 text-zinc-400 dark:text-[#909099] ml-1.5 mr-1" />
                   {(['all', 'approved', 'step-up', 'declined'] as StatusStreamFilter[]).map((status) => (
                     <button
@@ -700,7 +700,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 </div>
 
                 {/* Time Range Filter */}
-                <div className="inline-flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.13]">
+                <div className="inline-flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.18]">
                   <Calendar className="w-3 h-3 text-zinc-400 dark:text-[#909099] ml-1.5 mr-1" />
                   {(['24H', '7D', '30D'] as TimeRangeFilter[]).map((range) => (
                     <button
@@ -722,15 +722,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
             {/* Quick telemetry summary cards for selected filter */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
-              <div className="p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.13]">
+              <div className="p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.18]">
                 <span className="type-fine-print font-semibold text-zinc-500 dark:text-[#909099]">Filter volume</span>
                 <p className="type-body-strong font-heading text-zinc-900 dark:text-white mt-0.5">{formatINR(streamAggregateVolume)}</p>
               </div>
-              <div className="p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.13]">
+              <div className="p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.18]">
                 <span className="type-fine-print font-semibold text-zinc-500 dark:text-[#909099]">Transaction activity</span>
                 <p className="type-body-strong font-heading text-zinc-900 dark:text-white mt-0.5">{streamAggregateCount.toLocaleString()} events</p>
               </div>
-              <div className="col-span-2 sm:col-span-1 p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.13]">
+              <div className="col-span-2 sm:col-span-1 p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.18]">
                 <span className="type-fine-print font-semibold text-zinc-500 dark:text-[#909099]">Security status</span>
                 <p className="type-body-strong font-heading text-emerald-600 dark:text-emerald-400 mt-0.5 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -827,8 +827,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           {/* 7. RECENT SECURITY ACTIVITY TIMELINE */}
-          <div className="rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] p-5 sm:p-6 space-y-4 shadow-xs dark:shadow-none">
-            <div className="flex items-center justify-between border-b border-zinc-100 dark:border-white/[0.13] pb-3 gap-4">
+          <div className="rounded-xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.18] p-5 sm:p-6 space-y-4 shadow-xs dark:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)]">
+            <div className="flex items-center justify-between border-b border-zinc-100 dark:border-white/[0.18] pb-3 gap-4">
               <div>
                 <h2 className="type-tagline text-zinc-900 dark:text-white">
                   Recent Security Actions

@@ -38,7 +38,7 @@ export const CardSecurityHero: React.FC<CardSecurityHeroProps> = ({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] p-5 sm:p-6 transition-all shadow-xs dark:shadow-none ${className}`}
+      className={`relative overflow-hidden rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.18] p-5 sm:p-6 transition-all shadow-xs dark:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)] ${className}`}
     >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         {/* Left: Card Visual Mini-Container + Status Summary */}
@@ -119,14 +119,14 @@ export const CardSecurityHero: React.FC<CardSecurityHeroProps> = ({
 
             {/* Control Badges / Summary */}
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.12] type-fine-print text-zinc-700 dark:text-[#909099]">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.18] type-fine-print text-zinc-700 dark:text-[#909099]">
                 <Globe className="w-3 h-3 text-zinc-600 dark:text-white" />
                 <span>
                   {isGeoLocked ? `Geo-Locked: ${homeRegion}` : 'Global Purchases Allowed'}
                 </span>
               </div>
 
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.12] type-fine-print text-zinc-700 dark:text-[#909099]">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.18] type-fine-print text-zinc-700 dark:text-[#909099]">
                 <Tag className="w-3 h-3 text-zinc-600 dark:text-white" />
                 <span>
                   {blockedCategoriesCount > 0

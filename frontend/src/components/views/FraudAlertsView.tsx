@@ -229,7 +229,7 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
   return (
     <div className="space-y-8 pb-16">
       {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-white/[0.13] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-white/[0.18] pb-5">
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
             <h1 className="type-display-md text-zinc-900 dark:text-white">
@@ -325,8 +325,8 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
 
       {/* Loading State — Live mode only */}
       {isLoading && (
-        <div className="p-12 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] text-center space-y-3 shadow-xs">
-          <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.12] mx-auto flex items-center justify-center">
+        <div className="p-12 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.18] text-center space-y-3 shadow-xs">
+          <div className="w-12 h-12 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.18] mx-auto flex items-center justify-center">
             <Loader2 className="w-6 h-6 text-[#6366F1] animate-spin" />
           </div>
           <div className="space-y-1.5">
@@ -368,7 +368,7 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
       {!isLoading && !error && (
         <>
           {displayedList.length === 0 ? (
-            <div className="p-12 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.13] text-center space-y-3 shadow-xs">
+            <div className="p-12 rounded-2xl bg-white dark:bg-[#0A0A0C] border border-zinc-200 dark:border-white/[0.18] text-center space-y-3 shadow-xs">
               <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 mx-auto flex items-center justify-center text-emerald-500">
                 <ShieldCheck className="w-6 h-6" />
               </div>
@@ -403,12 +403,12 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
                   <div
                     key={tx.id}
                     onClick={() => onSelectTransaction(tx)}
-                    className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0A0A0C] hover:bg-zinc-50 dark:hover:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.13] shadow-xs transition-all cursor-pointer space-y-4"
+                    className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#0A0A0C] hover:bg-zinc-50 dark:hover:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.18] shadow-xs transition-all cursor-pointer space-y-4"
                   >
                     {/* Header Row: Merchant, Amount, Risk Pill */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-3.5">
-                        <div className="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 text-white dark:bg-white/5 dark:border-white/[0.12] dark:text-white flex items-center justify-center font-semibold text-sm shrink-0 shadow-xs">
+                        <div className="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 text-white dark:bg-white/5 dark:border-white/[0.18] dark:text-white flex items-center justify-center font-semibold text-sm shrink-0 shadow-xs">
                           {tx.merchant.name.charAt(0)}
                         </div>
                         <div>
@@ -416,7 +416,7 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
                             <span className="type-body-strong font-heading text-zinc-900 dark:text-white">
                               {tx.merchant.name}
                             </span>
-                            <span className="text-[11px] text-zinc-600 dark:text-[#909099] bg-zinc-100 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-200 dark:border-white/[0.12]">
+                            <span className="text-[11px] text-zinc-600 dark:text-[#909099] bg-zinc-100 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-200 dark:border-white/[0.18]">
                               {tx.merchant.category}
                             </span>
                           </div>
@@ -449,7 +449,7 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
                     </div>
 
                     {/* Plain-Language Explanation */}
-                    <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.13] flex items-start gap-2.5">
+                    <div className="p-3.5 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.18] flex items-start gap-2.5">
                       <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-500 dark:text-amber-400" />
                       <div className="text-xs leading-relaxed space-y-0.5">
                         <span className="font-semibold block text-zinc-900 dark:text-white">Why this was flagged:</span>
@@ -459,7 +459,7 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
 
                     {/* Action Buttons / Locked State */}
                     {tx.status === 'approved' || tx.status === 'declined' || tx.decisionLocked ? (
-                      <div className="flex items-center justify-between pt-2.5 border-t border-zinc-200 dark:border-white/[0.13] text-xs">
+                      <div className="flex items-center justify-between pt-2.5 border-t border-zinc-200 dark:border-white/[0.18] text-xs">
                         <span className="text-zinc-600 dark:text-[#909099] flex items-center gap-1.5">
                           <Lock className="w-3.5 h-3.5 text-zinc-500 dark:text-[#909099]" />
                           <span>Decision Finalized & Locked</span>
@@ -475,7 +475,7 @@ export const FraudAlertsView: React.FC<FraudAlertsViewProps> = ({
                         </span>
                       </div>
                     ) : (
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2.5 border-t border-zinc-200 dark:border-white/[0.13]">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2.5 border-t border-zinc-200 dark:border-white/[0.18]">
                         <span className="text-xs text-zinc-600 dark:text-[#5E5E68]">
                           Did you authorize this transaction?
                         </span>

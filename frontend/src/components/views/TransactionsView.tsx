@@ -181,7 +181,7 @@ export const TransactionsView: React.FC<TransactionsViewProps> = ({
       </div>
 
       {/* Filter Bar */}
-      <div className="p-4 rounded-xl bg-white dark:bg-[#131316] border border-zinc-200 dark:border-[#23232A] flex flex-wrap items-center justify-between gap-3 type-fine-print shadow-xs dark:shadow-none">
+      <div className="p-4 rounded-xl bg-white dark:bg-[#131316] border border-zinc-200 dark:border-[#23232A] flex flex-wrap items-center justify-between gap-3 type-fine-print shadow-xs dark:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)]">
         <div className="flex flex-wrap items-center gap-3">
           {/* Card Brand Filter */}
           <div className="flex items-center gap-1.5 text-zinc-500 dark:text-[#88889C]">

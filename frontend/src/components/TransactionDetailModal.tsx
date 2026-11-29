@@ -280,9 +280,9 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
           className="relative z-10 w-full sm:max-w-2xl md:max-w-3xl lg:max-w-4xl h-full sm:h-auto sm:max-h-[90vh] bg-white dark:bg-[#0A0A0C] border-0 sm:border sm:border-zinc-200 dark:sm:border-white/[0.06] sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden text-zinc-900 dark:text-white"
         >
           {/* Top Sticky Header */}
-          <div className="sticky top-0 z-30 bg-white/95 dark:bg-[#0A0A0C]/95 backdrop-blur-md px-5 sm:px-6 py-4 border-b border-zinc-200 dark:border-white/[0.13] flex items-center justify-between">
+          <div className="sticky top-0 z-30 bg-white/95 dark:bg-[#0A0A0C]/95 backdrop-blur-md px-5 sm:px-6 py-4 border-b border-zinc-200 dark:border-white/[0.18] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.12] flex items-center justify-center text-zinc-800 dark:text-white">
+              <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.18] flex items-center justify-center text-zinc-800 dark:text-white">
                 <CreditCard className="w-4.5 h-4.5" />
               </div>
               <div>
@@ -290,7 +290,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   <h2 id="tx-detail-title" className="font-heading text-sm sm:text-base font-semibold text-zinc-900 dark:text-white">
                     {activeTx ? activeTx.id : transaction.id}
                   </h2>
-                  <span className="text-[11px] font-mono text-zinc-500 dark:text-[#909099] bg-zinc-100 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-200 dark:border-white/[0.12]">
+                  <span className="text-[11px] font-mono text-zinc-500 dark:text-[#909099] bg-zinc-100 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-200 dark:border-white/[0.18]">
                     {activeTx ? `${activeTx.decisionLatencyMs}ms` : '—'}
                   </span>
                   <span
@@ -365,7 +365,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
               <>
                 {/* Pending Review Banner if status is Step-Up Pending */}
                 {activeTx.status === 'step-up' && (
-                  <div className="p-4 rounded-xl bg-amber-50/70 dark:bg-white/[0.03] border border-amber-200 dark:border-white/[0.13] flex items-center justify-between gap-3">
+                  <div className="p-4 rounded-xl bg-amber-50/70 dark:bg-white/[0.03] border border-amber-200 dark:border-white/[0.18] flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-500 dark:text-rose-400 shrink-0">
                         <AlertTriangle className="w-4 h-4" />
@@ -386,7 +386,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                 )}
 
                 {/* TOP SECTION: Merchant, Category, Amount, Timestamp, Location, Large Status Pill */}
-                <div className="rounded-2xl bg-zinc-50 dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.13] p-5 space-y-4">
+                <div className="rounded-2xl bg-zinc-50 dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.18] p-5 space-y-4">
                   {/* Row 1: Amount & Large Status Pill */}
                   <div className="flex items-start justify-between gap-4">
                     <div>
@@ -416,14 +416,14 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   </div>
 
                   {/* Row 2: Merchant, Category, Timestamp, and Location */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-zinc-200 dark:border-white/[0.13]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-zinc-200 dark:border-white/[0.18]">
                     {/* Merchant & Category */}
                     <div className="space-y-1">
                       <span className="type-fine-print text-zinc-500 dark:text-[#5E5E68] block font-semibold">Merchant</span>
                       <p className="type-body-strong text-zinc-900 dark:text-white font-heading">
                         {activeTx.merchant.name}
                       </p>
-                      <span className="inline-block type-fine-print text-zinc-600 dark:text-[#909099] bg-zinc-200/70 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-300/60 dark:border-white/[0.12]">
+                      <span className="inline-block type-fine-print text-zinc-600 dark:text-[#909099] bg-zinc-200/70 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-300/60 dark:border-white/[0.18]">
                         {activeTx.merchant.category}
                       </span>
                     </div>
@@ -447,14 +447,14 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   </div>
 
                   {/* Row 3: Cardholder instrument & authentication info */}
-                  <div className="pt-3 border-t border-zinc-200 dark:border-white/[0.13] flex flex-wrap items-center justify-between type-fine-print text-zinc-500 dark:text-[#909099] gap-2">
+                  <div className="pt-3 border-t border-zinc-200 dark:border-white/[0.18] flex flex-wrap items-center justify-between type-fine-print text-zinc-500 dark:text-[#909099] gap-2">
                     <div className="flex items-center gap-2">
                       <span className="text-zinc-900 dark:text-white font-semibold">{activeTx.cardholder.name}</span>
                       <span className="font-mono text-zinc-500 dark:text-[#909099]">
                         ({activeTx.cardholder.cardBrand} {activeTx.cardholder.maskedCard})
                       </span>
                     </div>
-                    <div className="flex items-center gap-1.5 type-fine-print font-mono bg-zinc-200/60 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-300/60 dark:border-white/[0.12] text-zinc-700 dark:text-[#EDEDED]">
+                    <div className="flex items-center gap-1.5 type-fine-print font-mono bg-zinc-200/60 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-300/60 dark:border-white/[0.18] text-zinc-700 dark:text-[#EDEDED]">
                       <Lock className="w-3 h-3 text-zinc-600 dark:text-white" />
                       <span>{activeTx.authMethod}</span>
                     </div>
@@ -481,10 +481,10 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                 <TransactionTimeline events={timelineEvents} />
 
                 {/* Essential Security & Device Signals Card */}
-                <div className="rounded-2xl bg-zinc-50 dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.13] p-5 space-y-4 text-xs">
-                  <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.13] pb-3">
+                <div className="rounded-2xl bg-zinc-50 dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.18] p-5 space-y-4 text-xs">
+                  <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.18] pb-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.12] flex items-center justify-center text-zinc-800 dark:text-white">
+                      <div className="w-7 h-7 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.18] flex items-center justify-center text-zinc-800 dark:text-white">
                         <ShieldCheck className="w-4 h-4" />
                       </div>
                       <div>
@@ -505,7 +505,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   {/* 4 Essential Info Tiles */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {/* 1. Device Used */}
-                    <div className="p-3.5 rounded-xl bg-white dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.13] space-y-1">
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.18] space-y-1">
                       <div className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-500 dark:text-[#909099]">
                         <Laptop className="w-3.5 h-3.5" />
                         <span>Authorized Device</span>
@@ -519,7 +519,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                     </div>
 
                     {/* 2. Origin Location & Network */}
-                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#16161D] border border-zinc-200 dark:border-white/[0.13] space-y-1">
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#16161D] border border-zinc-200 dark:border-white/[0.18] space-y-1">
                       <div className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-500 dark:text-[#A1A1AA]">
                         <Globe className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
                         <span>Origin Network</span>
@@ -533,7 +533,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                     </div>
 
                     {/* 3. Payment Protection Method */}
-                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#16161D] border border-zinc-200 dark:border-white/[0.13] space-y-1">
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#16161D] border border-zinc-200 dark:border-white/[0.18] space-y-1">
                       <div className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-500 dark:text-[#A1A1AA]">
                         <Lock className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" />
                         <span>Payment Channel</span>
@@ -547,7 +547,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                     </div>
 
                     {/* 4. Real-Time Decision Speed */}
-                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#16161D] border border-zinc-200 dark:border-white/[0.13] space-y-1">
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-[#16161D] border border-zinc-200 dark:border-white/[0.18] space-y-1">
                       <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500 dark:text-[#A1A1AA]">
                         <Clock className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
                         <span>Inspection Latency</span>
@@ -562,7 +562,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   </div>
 
                   {/* Progressive Disclosure Toggle for Raw Forensics */}
-                  <div className="pt-2 border-t border-zinc-200 dark:border-white/[0.13]">
+                  <div className="pt-2 border-t border-zinc-200 dark:border-white/[0.18]">
                     <button
                       type="button"
                       onClick={() => setShowTechnicalDetails(!showTechnicalDetails)}
@@ -587,7 +587,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                           transition={{ duration: 0.2 }}
                           className="mt-3 space-y-2.5 overflow-hidden"
                         >
-                          <div className="p-3 rounded-xl bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.13] space-y-2 font-mono text-[11px]">
+                          <div className="p-3 rounded-xl bg-white dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.18] space-y-2 font-mono text-[11px]">
                             <div>
                               <span className="text-zinc-500 dark:text-[#71717A] block">Raw Routing IP Node:</span>
                               <span className="text-zinc-900 dark:text-white break-all">{activeTx.ipAddress}</span>
@@ -597,7 +597,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                               <span className="text-zinc-900 dark:text-white break-all">{activeTx.deviceType}</span>
                             </div>
                             {activeTx.rawFraudProbability !== undefined && (
-                              <div className="pt-1 border-t border-zinc-200 dark:border-white/[0.13]">
+                              <div className="pt-1 border-t border-zinc-200 dark:border-white/[0.18]">
                                 <span className="text-zinc-500 dark:text-[#71717A] block">Phase 1 XGBoost Probability:</span>
                                 <span className="text-indigo-600 dark:text-indigo-400 font-semibold">
                                   {(activeTx.rawFraudProbability * 100).toFixed(2)}% ({activeTx.rawFraudProbability.toFixed(5)})
@@ -627,7 +627,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
           {activeTx && (activeTx.status === 'approved' || activeTx.status === 'declined') ? (
             /* LOCKED AUDIT TRAIL STATE */
             <div className="sticky bottom-0 bg-white/95 dark:bg-[#0C0C0F]/95 backdrop-blur-md border-t border-zinc-200 dark:border-[#1F1F28] p-4 sm:px-6 z-20">
-              <div className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.13]">
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.18]">
                 <div className="flex items-center gap-2.5">
                   <Lock className="w-4 h-4 text-zinc-500 dark:text-[#909099]" />
                   <div>

@@ -21,11 +21,11 @@ export const CorroborationBreakdown: React.FC<CorroborationBreakdownProps> = ({ 
   };
 
   return (
-    <div className="rounded-2xl bg-zinc-50 dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.13] p-5 space-y-4">
+    <div className="rounded-2xl bg-zinc-50 dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.18] p-5 space-y-4">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.13] pb-3">
+      <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.18] pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-zinc-200/70 dark:bg-white/5 border border-zinc-300/60 dark:border-white/[0.12] flex items-center justify-center text-zinc-900 dark:text-white">
+          <div className="w-7 h-7 rounded-lg bg-zinc-200/70 dark:bg-white/5 border border-zinc-300/60 dark:border-white/[0.18] flex items-center justify-center text-zinc-900 dark:text-white">
             <Layers className="w-4 h-4 text-zinc-900 dark:text-white" />
           </div>
           <div>
@@ -38,7 +38,7 @@ export const CorroborationBreakdown: React.FC<CorroborationBreakdownProps> = ({ 
           </div>
         </div>
 
-        <span className="type-fine-print font-mono text-zinc-500 dark:text-[#909099] bg-zinc-200/70 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-300/60 dark:border-white/[0.12]">
+        <span className="type-fine-print font-mono text-zinc-500 dark:text-[#909099] bg-zinc-200/70 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-300/60 dark:border-white/[0.18]">
           4 Sub-Gauges
         </span>
       </div>
@@ -52,10 +52,10 @@ export const CorroborationBreakdown: React.FC<CorroborationBreakdownProps> = ({ 
           return (
             <div
               key={signal.id}
-              className="p-3 rounded-xl bg-white dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.13] flex items-center justify-between gap-3 hover:bg-zinc-100/70 dark:hover:bg-white/[0.04] transition-colors"
+              className="p-3 rounded-xl bg-white dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.18] flex items-center justify-between gap-3 hover:bg-zinc-100/70 dark:hover:bg-white/[0.04] transition-colors"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-7 h-7 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.12] flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/[0.18] flex items-center justify-center shrink-0">
                   {icon}
                 </div>
                 <div className="min-w-0">
@@ -69,7 +69,7 @@ export const CorroborationBreakdown: React.FC<CorroborationBreakdownProps> = ({ 
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <span className="type-micro-legal font-mono px-2 py-0.5 rounded-lg bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-[#909099] border border-zinc-200 dark:border-white/[0.12]">
+                <span className="type-micro-legal font-mono px-2 py-0.5 rounded-lg bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-[#909099] border border-zinc-200 dark:border-white/[0.18]">
                   Weight {signal.weight}
                 </span>
                 <span className={`type-fine-print font-mono font-semibold px-2 py-0.5 rounded-lg border ${badgeStyle}`}>

@@ -39,11 +39,11 @@ export const ExplainableDecisionTrail: React.FC<ExplainableDecisionTrailProps> =
   };
 
   return (
-    <div className="rounded-2xl bg-zinc-50 dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.13] p-5 space-y-4">
+    <div className="rounded-2xl bg-zinc-50 dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.18] p-5 space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-zinc-200/70 dark:bg-white/5 border border-zinc-300/60 dark:border-white/[0.12] flex items-center justify-center text-zinc-900 dark:text-white">
+          <div className="w-7 h-7 rounded-lg bg-zinc-200/70 dark:bg-white/5 border border-zinc-300/60 dark:border-white/[0.18] flex items-center justify-center text-zinc-900 dark:text-white">
             <ShieldCheck className="w-4 h-4 text-zinc-900 dark:text-white" />
           </div>
           <div>
@@ -56,13 +56,13 @@ export const ExplainableDecisionTrail: React.FC<ExplainableDecisionTrailProps> =
           </div>
         </div>
 
-        <span className="type-micro-legal font-mono text-zinc-500 dark:text-[#5E5E68] bg-zinc-200/70 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-300/60 dark:border-white/[0.12]">
+        <span className="type-micro-legal font-mono text-zinc-500 dark:text-[#5E5E68] bg-zinc-200/70 dark:bg-white/5 px-2 py-0.5 rounded-lg border border-zinc-300/60 dark:border-white/[0.18]">
           Attribution Engine
         </span>
       </div>
 
       {/* Plain Language Reasoning String */}
-      <div className="p-3.5 rounded-xl bg-white dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.13] type-caption text-zinc-700 dark:text-[#EDEDED]">
+      <div className="p-3.5 rounded-xl bg-white dark:bg-white/[0.02] border border-zinc-200 dark:border-white/[0.18] type-caption text-zinc-700 dark:text-[#EDEDED]">
         <span className="font-semibold text-zinc-900 dark:text-white mr-1.5">Decision Summary:</span>
         {summary}
       </div>

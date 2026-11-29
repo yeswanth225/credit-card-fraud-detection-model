@@ -254,7 +254,7 @@ export default function SwitchButton({
       className={cn(
         "group/switch relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center rounded-xl font-medium",
         "border border-zinc-200/90 bg-white text-zinc-700 shadow-xs hover:bg-zinc-100 hover:text-zinc-900",
-        "dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-white/20 dark:hover:bg-zinc-800/70",
+        "dark:border-white/[0.18] dark:bg-[#161822] dark:text-zinc-100 dark:hover:border-white/[0.18] dark:hover:bg-[#1E2230]",
         "active:bg-zinc-100 dark:active:bg-zinc-800",
         "transition-[background-color,border-color,transform] duration-150 ease-out active:scale-95",
         "outline-none focus-visible:ring-2 focus-visible:ring-emerald-500",

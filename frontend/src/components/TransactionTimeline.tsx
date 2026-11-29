@@ -17,11 +17,11 @@ export const TransactionTimeline: React.FC<TransactionTimelineProps> = ({ events
   const lineAnimDuration = prefersReducedMotion.current ? 0 : Math.max(0.6, events.length * 0.15);
 
   return (
-    <div className="rounded-2xl bg-zinc-50 dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.13] p-5 sm:p-6 space-y-5">
+    <div className="rounded-2xl bg-zinc-50 dark:bg-[#0E0E12] border border-zinc-200 dark:border-white/[0.18] p-5 sm:p-6 space-y-5">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.13] pb-3">
+      <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/[0.18] pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-zinc-200/70 dark:bg-white/5 border border-zinc-300/60 dark:border-white/[0.12] flex items-center justify-center text-zinc-900 dark:text-white">
+          <div className="w-7 h-7 rounded-lg bg-zinc-200/70 dark:bg-white/5 border border-zinc-300/60 dark:border-white/[0.18] flex items-center justify-center text-zinc-900 dark:text-white">
             <Activity className="w-4 h-4 text-zinc-900 dark:text-white" />
           </div>
           <div>
@@ -34,7 +34,7 @@ export const TransactionTimeline: React.FC<TransactionTimelineProps> = ({ events
           </div>
         </div>
 
-        <span className="type-fine-print font-mono text-zinc-500 dark:text-[#909099] bg-zinc-200/70 dark:bg-white/5 px-2.5 py-0.5 rounded-lg border border-zinc-300/60 dark:border-white/[0.12]">
+        <span className="type-fine-print font-mono text-zinc-500 dark:text-[#909099] bg-zinc-200/70 dark:bg-white/5 px-2.5 py-0.5 rounded-lg border border-zinc-300/60 dark:border-white/[0.18]">
           Event Stream
         </span>
       </div>
